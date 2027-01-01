@@ -1,0 +1,30 @@
+{
+  "linhas_na_fonte": 99224,
+  "avaliacoes_unicas": 98410,
+  "avaliacoes_em_mais_de_um_pedido": 789,
+  "sem_titulo_nem_mensagem": 56040,
+  "texto_sem_nenhuma_letra": 232,
+  "documentos": 42138,
+  "textos_distintos": 34947,
+  "palavras_mediana": 9.0,
+  "palavras_maximo": 48,
+  "avaliacoes_por_nota": {
+    "1": 11282,
+    "2": 3114,
+    "3": 8097,
+    "4": 19007,
+    "5": 56910
+  },
+  "documentos_por_nota": {
+    "1": 8711,
+    "2": 2134,
+    "3": 3600,
+    "4": 6185,
+    "5": 21508
+  },
+  "documentos_por_entrega": {
+    "no_prazo": 36420,
+    "atrasado": 3829,
+    "sem_entrega_registrada": 1889
+  }
+}
