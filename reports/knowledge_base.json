@@ -1,0 +1,30 @@
+{
+  "source_rows": 99224,
+  "unique_reviews": 98410,
+  "reviews_with_multiple_orders": 789,
+  "without_title_or_message": 56040,
+  "text_without_letters": 232,
+  "documents": 42138,
+  "distinct_texts": 34947,
+  "median_words": 9.0,
+  "max_words": 48,
+  "reviews_by_score": {
+    "1": 11282,
+    "2": 3114,
+    "3": 8097,
+    "4": 19007,
+    "5": 56910
+  },
+  "documents_by_score": {
+    "1": 8711,
+    "2": 2134,
+    "3": 3600,
+    "4": 6185,
+    "5": 21508
+  },
+  "documents_by_delivery_status": {
+    "on_time": 36420,
+    "late": 3829,
+    "not_delivered": 1889
+  }
+}
