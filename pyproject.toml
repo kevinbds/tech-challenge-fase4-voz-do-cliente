@@ -8,11 +8,16 @@ version = "0.1.0"
 description = "Perguntas em português sobre as avaliações da Olist, com respostas baseadas em evidências"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+  "bm25s>=0.2,<1",
+  "chromadb>=1,<2",
+  "numpy>=2,<3",
   "pandas>=2.2,<3",
   "pyarrow>=26.0.1,<27",
+  "pystemmer>=2.2,<4",
 ]
 
 [project.optional-dependencies]
+models = ["sentence-transformers>=5,<6", "torch>=2.7,<3"]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
 
 [project.scripts]
@@ -31,3 +36,11 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cuda", marker = "sys_platform == 'win32'" }]

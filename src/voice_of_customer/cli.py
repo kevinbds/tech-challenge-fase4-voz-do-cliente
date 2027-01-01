@@ -24,6 +24,20 @@ def _prepare(_: argparse.Namespace) -> None:
     print(text)
 
 
+def _index(args: argparse.Namespace) -> None:
+    import pandas as pd
+
+    from voice_of_customer.models import encoder
+    from voice_of_customer.retrieval.vector import VectorSearch
+
+    documents = pd.read_parquet(paths.DOCUMENTS)
+    search = VectorSearch(documents, paths.INDEXES, args.model, encoder(args.model))
+    added = search.index(documents)
+    if len(search) != len(documents):
+        raise SystemExit(f"Índice com {len(search)} itens para {len(documents)} documentos")
+    print(f"Índice {args.model}: {len(search)} documentos, {added} novos")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="voc", description="Voz do cliente nas avaliações da Olist"
@@ -34,6 +48,9 @@ def main() -> None:
     download.set_defaults(func=_download)
     prepare = commands.add_parser("prepare", help="gera os documentos a partir da base")
     prepare.set_defaults(func=_prepare)
+    index = commands.add_parser("index", help="gera os embeddings e o índice vetorial")
+    index.add_argument("--model", choices=["bge-m3", "minilm"], default="bge-m3")
+    index.set_defaults(func=_index)
     args = parser.parse_args()
     args.func(args)
 
