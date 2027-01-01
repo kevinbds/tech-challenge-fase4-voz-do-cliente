@@ -7,7 +7,8 @@ Assistente para explorar as avaliações de clientes da Olist. O gestor pergunta
 recebe uma resposta apoiada nos comentários dos clientes, com as evidências à vista. Quando a
 base não sustenta a resposta, o assistente informa isso.
 
-O projeto está em construção. Esta versão contém a preparação da base de conhecimento.
+O projeto está em construção. Esta versão contém a base de conhecimento e a busca
+de avaliações.
 
 ## Dados
 
@@ -40,14 +41,32 @@ Decisões da preparação:
 Cada documento leva nota, data, categoria, estado e situação da entrega. As contagens completas
 estão em [reports/knowledge_base.json](reports/knowledge_base.json).
 
+## Busca
+
+1. **Filtros** por nota, situação da entrega, categoria, estado e período da compra, aplicados
+   antes das duas buscas.
+2. **Busca por palavras** (BM25), com acentos removidos e palavras reduzidas ao radical. A negação
+   é mantida.
+3. **Busca por significado**, com embeddings BGE-M3 guardados no ChromaDB.
+4. **Fusão** das duas listas por Reciprocal Rank Fusion, que usa a posição e dispensa comparar
+   pontuações de escalas diferentes.
+5. **Reordenação** dos 50 primeiros pelo BGE Reranker v2-m3, que lê pergunta e comentário juntos.
+6. **Textos iguais aparecem uma vez**, para dar lugar a evidências diferentes.
+
+O MiniLM multilíngue também pode ser indexado, para comparação (`voc index --model minilm`).
+
 ## Como executar
 
 Requer [uv](https://docs.astral.sh/uv/), que instala o Python 3.12 se necessário.
 
 ```bash
-uv sync --frozen
+uv sync --frozen --extra models
 uv run voc download
 uv run voc prepare
+uv run voc index
 ```
+
+A indexação usa a placa de vídeo quando há uma com CUDA. Em uma RTX 4080 SUPER, levou cerca de
+6 minutos, com o download do modelo.
 
 Testes: `uv sync --frozen --extra dev` e `uv run pytest`.
