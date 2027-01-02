@@ -114,7 +114,9 @@ def main() -> None:
     )
     label.set_defaults(func=_label)
     evaluate = commands.add_parser("evaluate", help="mede os temas, a busca ou as respostas")
-    evaluate.add_argument("part", choices=["topics", "search", "limits", "answers", "challenge"])
+    evaluate.add_argument(
+        "part", choices=["topics", "search", "limits", "answers", "challenge", "hard"]
+    )
     evaluate.set_defaults(func=_evaluate)
     analyze = commands.add_parser("analyze", help="cruza os temas com a entrega e as categorias")
     analyze.set_defaults(func=_analyze)

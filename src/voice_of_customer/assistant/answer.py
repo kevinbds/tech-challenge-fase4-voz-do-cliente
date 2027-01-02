@@ -17,14 +17,21 @@ from voice_of_customer.topics.taxonomy import TOPICS
 OUT_OF_SCOPE = "out_of_scope"
 NO_REPORTS = "no_reports"
 NOT_ENOUGH = "not_enough"
+OUT_OF_PERIOD = "out_of_period"
 REFUSALS = {
     OUT_OF_SCOPE: "Os comentários dos clientes não respondem a essa pergunta. Posso ajudar com "
     "o que eles contam sobre entrega, produtos e atendimento.",
     NO_REPORTS: "Não encontrei comentários sobre esse assunto. Se houver filtros marcados, tente "
     "tirar algum.",
-    NOT_ENOUGH: "Encontrei poucos comentários parecidos, e eles não bastam para responder com "
-    "segurança.",
+    NOT_ENOUGH: "Os comentários que encontrei não bastam para responder com segurança.",
+    OUT_OF_PERIOD: "Só tenho comentários de compras feitas entre 2016 e 2018.",
 }
+# Aparece junto da contagem quando o modelo diz que os exemplos não respondem à pergunta.
+COUNT_WARNING = (
+    "Talvez isto não responda ao que você perguntou. Eu só conto os temas da lista, com os "
+    "filtros ao lado. Não comparo grupos nem calculo médias."
+)
+_YEAR = re.compile(r"\b(?:ano|até|de|desde|e|em) (?:19|20)\d\d\b(?! reais)")
 INSTRUCTIONS = """Você responde a gestores de uma loja online usando só os comentários numerados de
 clientes. Devolva JSON.
 
@@ -90,6 +97,7 @@ class Answer:
     frequency: pd.DataFrame = field(default_factory=pd.DataFrame)
     total_comments: int = 0
     context: str = ""
+    warning: str = ""
 
     @property
     def text(self) -> str:
@@ -137,6 +145,11 @@ def check_statements(
     return tuple(checked)
 
 
+def outside_period(question: str) -> bool:
+    """A pergunta só cita anos que não estão na base?"""
+    return bool(_YEAR.search(question.lower())) and not re.search(r"\b201[678]\b", question)
+
+
 def topics_in_focus(focus: str) -> tuple[str, ...]:
     return tuple(
         code
@@ -174,6 +187,8 @@ class Assistant:
             plan = replace(plan, filters=filters)
         if plan.kind == OUT_OF_SCOPE:
             return Answer(question, plan, refusal=OUT_OF_SCOPE)
+        if outside_period(question):
+            return Answer(question, plan, refusal=OUT_OF_PERIOD)
         total = int(plan.filters.mask(self.documents).sum())
         if total == 0:
             return Answer(question, plan, refusal=NO_REPORTS)
@@ -201,16 +216,19 @@ class Assistant:
         if len(useful) < self._min_evidence:
             return Answer(question, plan, refusal=NOT_ENOUGH, **base)
         context = build_context(evidence, plan.filters)
-        statements = self._write(question, context, evidence)
+        _, statements = self._write(question, context, evidence)
         refusal = None if statements else NOT_ENOUGH
         return Answer(question, plan, statements, refusal, context=context, **base)
 
-    def _write(self, question: str, context: str, evidence: pd.DataFrame) -> tuple[Statement, ...]:
+    def _write(
+        self, question: str, context: str, evidence: pd.DataFrame
+    ) -> tuple[bool, tuple[Statement, ...]]:
+        """Diz se os comentários respondem à pergunta e devolve as frases conferidas."""
         user = f"Comentários:\n{context}\n\nPergunta: {question}"
         answer = self._model.ask_json(INSTRUCTIONS, user, _SCHEMA, 900)
         if not answer["supported"]:
-            return ()
-        return check_statements(answer["statements"], evidence, question)
+            return False, ()
+        return True, check_statements(answer["statements"], evidence, question)
 
     def _examples(self, topic: str, filters: Filters, size: int, used: set[int]) -> list[Evidence]:
         """Comentários do tema, dos mais claros aos menos, sem repetir os de outro tema."""
@@ -237,7 +255,9 @@ class Assistant:
             numbers.append(tuple(range(first, len(examples) + 1)))
         evidence = self._table(examples)
         context = build_context(evidence, plan.filters)
-        written = self._write(question, context, evidence) if examples else ()
+        supported, written = True, ()
+        if examples:
+            supported, written = self._write(question, context, evidence)
         statements = [
             self._with_count(row, total, cited, written)
             for row, cited in zip(table.itertuples(), numbers, strict=True)
@@ -250,6 +270,7 @@ class Assistant:
             frequency=table,
             total_comments=total,
             context=context,
+            warning="" if supported else COUNT_WARNING,
         )
 
     @staticmethod
