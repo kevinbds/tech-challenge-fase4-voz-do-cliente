@@ -66,9 +66,13 @@ def _label(args: argparse.Namespace) -> None:
 
 
 def _evaluate(args: argparse.Namespace) -> None:
+    from voice_of_customer.assistant.load import MissingStep
     from voice_of_customer.evaluation.run import EVALUATIONS
 
-    EVALUATIONS[args.part]()
+    try:
+        EVALUATIONS[args.part]()
+    except MissingStep as error:
+        raise SystemExit(str(error)) from error
 
 
 def _analyze(_: argparse.Namespace) -> None:
@@ -110,7 +114,7 @@ def main() -> None:
     )
     label.set_defaults(func=_label)
     evaluate = commands.add_parser("evaluate", help="mede os temas, a busca ou as respostas")
-    evaluate.add_argument("part", choices=["topics", "search", "limits", "answers"])
+    evaluate.add_argument("part", choices=["topics", "search", "limits", "answers", "challenge"])
     evaluate.set_defaults(func=_evaluate)
     analyze = commands.add_parser("analyze", help="cruza os temas com a entrega e as categorias")
     analyze.set_defaults(func=_analyze)
