@@ -21,10 +21,22 @@ def rrf(rankings: list[list[int]], k: int = 60) -> list[int]:
     return sorted(points, key=lambda d: -points[d])
 
 
+def without_duplicates(documents: pd.DataFrame, positions: list[int]) -> list[int]:
+    """Mantém só o primeiro de cada texto igual, para dar lugar a evidências diferentes."""
+    seen: dict[str, int] = {}
+    for p in positions:
+        seen.setdefault(documents["duplicate_key"].iat[p], p)
+    return list(seen.values())
+
+
 @dataclass(frozen=True)
 class Evidence:
+    """Comentário escolhido e a posição dele na busca por palavras e na por significado."""
+
     position: int
     relevance: float | None
+    word_rank: int | None = None
+    meaning_rank: int | None = None
 
 
 class HybridSearch:
@@ -42,25 +54,36 @@ class HybridSearch:
         self._rerank = rerank
         self._candidates = candidates
 
-    def _without_duplicates(self, positions: list[int]) -> list[int]:
-        """Mantém só o primeiro de cada texto igual, para dar lugar a evidências diferentes."""
-        seen: dict[str, int] = {}
-        for p in positions:
-            seen.setdefault(self.documents["duplicate_key"].iat[p], p)
-        return list(seen.values())
-
-    def search(self, question: str, k: int = 12, filters: Filters = NO_FILTERS) -> list[Evidence]:
+    def search(
+        self, question: str, k: int = 12, filters: Filters = NO_FILTERS, rewrite: str = ""
+    ) -> list[Evidence]:
+        """Com "rewrite", busca também por esse texto. A reordenação usa sempre a pergunta."""
         # Repetidos ocupam vagas, então cada busca traz o dobro do necessário.
         rankings = [
-            self._without_duplicates(engine.search(question, 2 * self._candidates, filters))
+            without_duplicates(self.documents, engine.search(text, 2 * self._candidates, filters))[
+                : self._candidates
+            ]
+            for text in filter(None, (question, rewrite))
             for engine in (self._lexical, self._vector)
         ]
-        positions = self._without_duplicates(
-            rrf([ranking[: self._candidates] for ranking in rankings])
-        )
-        if not self._rerank or not positions:
-            return [Evidence(p, None) for p in positions[:k]]
-        positions = positions[: self._candidates]
-        scores = self._rerank(question, [self.documents["text"].iat[p] for p in positions])
-        order = sorted(zip(positions, scores, strict=True), key=lambda pair: -pair[1])
-        return [Evidence(p, float(score)) for p, score in order[:k]]
+        positions = without_duplicates(self.documents, rrf(rankings))
+        words, meanings = (self._best_ranks(rankings[i::2]) for i in (0, 1))
+        scores: list[float | None] = [None] * len(positions)
+        if self._rerank and positions:
+            positions = positions[: self._candidates]
+            texts = [self.documents["text"].iat[p] for p in positions]
+            scores = [float(s) for s in self._rerank(question, texts)]
+            order = sorted(range(len(positions)), key=lambda i: -scores[i])
+            positions, scores = [positions[i] for i in order], [scores[i] for i in order]
+        return [
+            Evidence(p, score, words.get(p), meanings.get(p))
+            for p, score in zip(positions[:k], scores[:k], strict=True)
+        ]
+
+    @staticmethod
+    def _best_ranks(rankings: list[list[int]]) -> dict[int, int]:
+        best: dict[int, int] = {}
+        for ranking in rankings:
+            for rank, position in enumerate(ranking, 1):
+                best[position] = min(rank, best.get(position, rank))
+        return best

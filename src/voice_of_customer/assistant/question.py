@@ -11,32 +11,38 @@ from voice_of_customer.topics.taxonomy import TOPICS
 KINDS = ("reports", "frequency", "out_of_scope")
 DELIVERY = ("on_time", "late", "not_delivered")
 STATES = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split()
+_TOPICS = tuple(code for code in TOPICS if code != "other")
 INSTRUCTIONS = """Você prepara perguntas de gestores para uma busca em comentários de clientes
 de uma loja online brasileira, escritos entre 2016 e 2018. Devolva JSON.
 
 "kind":
-- "frequency": pergunta pelo que é mais comum, pelos principais problemas ou elogios, por padrões,
-  temas ou por quantos clientes dizem algo.
-- "reports": pergunta o que os clientes contam sobre um assunto específico, ou pede exemplos.
-- "out_of_scope": comentários de clientes não respondem. Exemplos: lucro, faturamento, estoque,
-  previsão do futuro, concorrentes, conhecimento geral, pedido para escrever código ou texto.
-Dúvida sobre um assunto que um cliente poderia comentar é "reports", mesmo que pareça raro.
+- "out_of_scope": comentários de clientes não têm como responder. São dados internos da empresa
+  (lucro, faturamento, estoque), previsões, concorrentes, conhecimento geral e pedidos de tarefa,
+  como escrever código ou texto. Veja isto primeiro.
+- "frequency": a resposta é uma lista dos assuntos mais comuns ou uma contagem. Exemplos: "quais os
+  principais problemas?", "o que mais elogiam?", "há padrões nas notas baixas?", "quantos reclamam
+  de atraso?".
+- "reports": a resposta é o que os clientes contam sobre um assunto. Exemplos: "o que acham da
+  embalagem?", "há relatos de produto usado?", "quais comentários mostram problema de prazo?".
+Assunto que um cliente poderia comentar é "reports", mesmo que pareça raro.
 
 "search": a pergunta reescrita em poucas palavras, do jeito que um cliente escreveria o comentário.
 
 "focus": "complaints" se a pergunta quer problemas ou reclamações, "praise" se quer elogios ou o que
 agrada, "all" se quer os dois ou não diz.
 
-"topics": só para "frequency". Os temas a que a pergunta se limita. Lista vazia quando ela não cita
-um assunto específico. Temas: {topics}
+"topics": só para "frequency", e só se a pergunta citar um assunto. "Reclamações de entrega" são
+"not_received" e "late_delivery". "Qual a reclamação mais comum?" não cita assunto: lista vazia.
+Temas: {topics}
 
 Filtros. Preencha só o que a pergunta diz, e deixe vazio o resto:
 - "scores": notas de 1 a 5. Nota baixa ou cliente insatisfeito: [1, 2]. Nota alta ou cliente
-  satisfeito: [4, 5].
+  satisfeito: [4, 5]. Pedir problemas ou elogios, sem citar nota nem satisfação, não é filtro.
 - "delivery_status": "late" para pedidos que chegaram atrasados, "on_time" para os que chegaram no
   prazo, "not_delivered" para os sem entrega registrada. Use só quando a pergunta separa os pedidos
   por isso. Perguntar sobre atraso não é filtro.
-- "categories": só quando a pergunta fala de um tipo de produto que corresponde a uma categoria.
+- "categories": quando a pergunta fala de um setor ou tipo de produto da lista. Categorias:
+  {categories}
 - "states": siglas dos estados citados.
 - "from" e "to": datas da compra, no formato AAAA-MM-DD."""
 
@@ -58,7 +64,7 @@ def _schema(categories: list[str]) -> dict:
         "kind": {"type": "string", "enum": list(KINDS)},
         "search": {"type": "string"},
         "focus": {"type": "string", "enum": ["complaints", "praise", "all"]},
-        "topics": many(TOPICS),
+        "topics": many(_TOPICS),
         "scores": many(range(1, 6), "integer"),
         "delivery_status": many(DELIVERY),
         "categories": many(categories),
@@ -83,9 +89,14 @@ def _unique(values: list, allowed) -> tuple:
 
 
 def plan_question(question: str, categories: list[str], model: ChatModel) -> QuestionPlan:
-    topics = "; ".join(f'"{code}" ({topic.label})' for code, topic in TOPICS.items())
+    topics = "; ".join(f'"{code}" ({TOPICS[code].label})' for code in _TOPICS)
     answer = json.loads(
-        model.ask(INSTRUCTIONS.format(topics=topics), question, _schema(categories), 400)
+        model.ask(
+            INSTRUCTIONS.format(topics=topics, categories=", ".join(categories)),
+            question,
+            _schema(categories),
+            400,
+        )
     )
     filters = Filters(
         scores=_unique(answer["scores"], range(1, 6)),
@@ -99,6 +110,6 @@ def plan_question(question: str, categories: list[str], model: ChatModel) -> Que
         kind=answer["kind"],
         search=answer["search"].strip() or question,
         focus=answer["focus"],
-        topics=_unique(answer["topics"], TOPICS) if answer["kind"] == "frequency" else (),
+        topics=_unique(answer["topics"], _TOPICS) if answer["kind"] == "frequency" else (),
         filters=filters,
     )

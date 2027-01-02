@@ -45,6 +45,17 @@ class VectorSearch:
             )
         return len(ids)
 
+    def vectors(self) -> np.ndarray:
+        """Vetores guardados, na ordem dos documentos."""
+        result = np.zeros((len(self), 0), np.float32)
+        for start in range(0, len(self), _BATCH):
+            page = self._collection.get(limit=_BATCH, offset=start, include=["embeddings"])
+            values = np.asarray(page["embeddings"], np.float32)
+            if start == 0:
+                result = np.zeros((len(self), values.shape[1]), np.float32)
+            result[[self._position[id_] for id_ in page["ids"]]] = values
+        return result
+
     def __len__(self) -> int:
         return self._collection.count()
 

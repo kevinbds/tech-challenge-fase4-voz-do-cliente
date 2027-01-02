@@ -53,6 +53,32 @@ def _label(_: argparse.Namespace) -> None:
             print(f"{done} comentários lidos agora, de {len(texts)} no total", flush=True)
 
 
+def _evaluate(args: argparse.Namespace) -> None:
+    from voice_of_customer.evaluation.run import EVALUATIONS
+
+    EVALUATIONS[args.part]()
+
+
+def _analyze(_: argparse.Namespace) -> None:
+    import pandas as pd
+
+    from voice_of_customer.evaluation.run import save
+    from voice_of_customer.management import analyze
+    from voice_of_customer.topics.frequency import add_topics
+    from voice_of_customer.topics.labeling import read_labels
+
+    documents = add_topics(pd.read_parquet(paths.DOCUMENTS), read_labels(paths.TOPIC_LABELS))
+    save("management", analyze(documents, pd.read_parquet(paths.REVIEWS)))
+
+
+def _app(_: argparse.Namespace) -> None:
+    import subprocess
+    import sys
+
+    script = str(paths.ROOT / "src" / "voice_of_customer" / "app.py")
+    raise SystemExit(subprocess.call([sys.executable, "-m", "streamlit", "run", script]))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="voc", description="Voz do cliente nas avaliações da Olist"
@@ -68,6 +94,13 @@ def main() -> None:
     index.set_defaults(func=_index)
     label = commands.add_parser("label", help="marca os temas de cada comentário")
     label.set_defaults(func=_label)
+    evaluate = commands.add_parser("evaluate", help="mede os temas, a busca ou as respostas")
+    evaluate.add_argument("part", choices=["topics", "search", "answers"])
+    evaluate.set_defaults(func=_evaluate)
+    analyze = commands.add_parser("analyze", help="cruza os temas com a entrega e as categorias")
+    analyze.set_defaults(func=_analyze)
+    app = commands.add_parser("app", help="abre a tela do assistente")
+    app.set_defaults(func=_app)
     args = parser.parse_args()
     args.func(args)
 

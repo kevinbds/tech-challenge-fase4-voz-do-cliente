@@ -1,0 +1,93 @@
+"""Roda cada avaliação e grava o resultado em reports/."""
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from voice_of_customer import paths
+from voice_of_customer.evaluation import answers, retrieval, topics
+from voice_of_customer.evaluation.questions import load_questions
+from voice_of_customer.llm import ChatModel
+from voice_of_customer.models import encoder, reranker
+from voice_of_customer.retrieval.lexical import LexicalSearch
+from voice_of_customer.retrieval.vector import VectorSearch
+
+
+def save(name: str, content: dict) -> None:
+    path: Path = paths.REPORTS / f"{name}.json"
+    text = json.dumps(content, ensure_ascii=False, indent=2)
+    path.write_text(text + "\n", encoding="utf-8", newline="\n")
+    print(f"Resultado gravado em {path.relative_to(paths.ROOT)}")
+
+
+def run_topics() -> None:
+    from voice_of_customer.topics.labeling import read_labels
+
+    documents = pd.read_parquet(paths.DOCUMENTS)
+    vectors = VectorSearch(documents, paths.INDEXES, "bge-m3", encoder("bge-m3")).vectors()
+    save("topics", topics.evaluate_topics(documents, vectors, read_labels(paths.TOPIC_LABELS)))
+
+
+def run_search() -> None:
+    from voice_of_customer.assistant.question import plan_question
+
+    documents = pd.read_parquet(paths.DOCUMENTS)
+    categories = sorted(documents["category"].unique())
+    questions = [q for q in load_questions() if q.kind == "reports" and q.split != "final"]
+    rewrites = {q.id: plan_question(q.text, categories, ChatModel()).search for q in questions}
+    vectors = {
+        name: VectorSearch(documents, paths.INDEXES, name, encoder(name))
+        for name in ("minilm", "bge-m3")
+    }
+    engines = retrieval.engines(documents, LexicalSearch(documents), vectors, reranker(), rewrites)
+    results = {name: {q.id: find(q) for q in questions} for name, find in engines.items()}
+    pool = {q.id: sorted(set().union(*[r[q.id] for r in results.values()])) for q in questions}
+    for q in questions:  # comentário fora do filtro pedido já vale zero, sem precisar de nota
+        allowed = q.filters.mask(documents)
+        pool[q.id] = [p for p in pool[q.id] if allowed.iat[p]]
+    judgments = retrieval.read_judgments(paths.JUDGMENTS)
+    judge = ChatModel(model=retrieval.JUDGE)
+    judged = sum(retrieval.judge_missing(questions, pool, documents, judgments, judge))
+    retrieval.write_judgments(paths.JUDGMENTS, judgments)
+    print(f"{judged} pares avaliados agora, {len(judgments)} no total")
+    scores = retrieval.score(questions, results, documents, judgments)
+    filtered = scores[scores["filtered"]]
+    save(
+        "search",
+        {
+            "k": retrieval.K,
+            "judge": retrieval.JUDGE,
+            "pairs": len(judgments),
+            "judge_check": retrieval.agreement(
+                retrieval.read_judgments(paths.JUDGMENTS_CHECK), judgments
+            ),
+            "dev": retrieval.summarize(scores[scores["split"] == "dev"]),
+            "test": retrieval.summarize(scores[scores["split"] == "test"]),
+            "questions_with_filters": retrieval.summarize(filtered),
+            "inside_filters": filtered.groupby("engine", sort=False)["inside_filters"]
+            .mean()
+            .round(3)
+            .to_dict(),
+            "rewrites": rewrites,
+        },
+    )
+
+
+def run_answers() -> None:
+    from voice_of_customer.assistant.load import load_assistant
+
+    assistant = load_assistant()
+    texts = assistant.documents.set_index("id")["text"].to_dict()
+    records = answers.run(load_questions(), assistant)
+    for done, _ in enumerate(
+        answers.grade_answers(records, texts, ChatModel(model=retrieval.JUDGE)), 1
+    ):
+        if done % 20 == 0:
+            print(f"{done} respostas avaliadas", flush=True)
+    splits = dict.fromkeys(r["split"] for r in records)
+    summary = {s: answers.summarize([r for r in records if r["split"] == s]) for s in splits}
+    save("answers", {"judge": retrieval.JUDGE, "summary": summary, "answers": records})
+
+
+EVALUATIONS = {"topics": run_topics, "search": run_search, "answers": run_answers}

@@ -8,8 +8,9 @@ import pandas as pd
 
 from voice_of_customer.assistant.question import QuestionPlan, plan_question
 from voice_of_customer.filters import Filters
+from voice_of_customer.formatting import percent, thousands
 from voice_of_customer.llm import ChatModel
-from voice_of_customer.retrieval.hybrid import HybridSearch
+from voice_of_customer.retrieval.hybrid import Evidence, HybridSearch
 from voice_of_customer.topics.frequency import topic_frequency
 from voice_of_customer.topics.taxonomy import TOPICS
 
@@ -100,14 +101,6 @@ def check_statements(raw: list[dict], evidence: pd.DataFrame) -> tuple[Statement
     return tuple(checked)
 
 
-def percent(value: float) -> str:
-    return f"{100 * value:.1f}%".replace(".", ",")
-
-
-def thousands(value: int) -> str:
-    return f"{value:,}".replace(",", ".")
-
-
 def topics_in_focus(focus: str) -> tuple[str, ...]:
     return tuple(
         code
@@ -150,14 +143,19 @@ class Assistant:
             return self._answer_frequency(question, plan, total)
         return self._answer_reports(question, plan, total)
 
-    def _table(self, positions: list[int], relevance: list[float]) -> pd.DataFrame:
-        table = self.documents.iloc[positions].assign(relevance=relevance)
+    def _table(self, found: list[Evidence]) -> pd.DataFrame:
+        """Comentários numerados a partir de 1, com a posição que tiveram em cada busca."""
+        table = self.documents.iloc[[e.position for e in found]].assign(
+            relevance=[e.relevance for e in found],
+            word_rank=[e.word_rank for e in found],
+            meaning_rank=[e.meaning_rank for e in found],
+        )
         return table.set_axis(range(1, len(table) + 1))
 
     def _answer_reports(self, question: str, plan: QuestionPlan, total: int) -> Answer:
         found = self._search.search(question, self._evidence_size, plan.filters)
         useful = [e for e in found if e.relevance is None or e.relevance >= self._min_relevance]
-        evidence = self._table([e.position for e in useful], [e.relevance for e in useful])
+        evidence = self._table(useful)
         base = {"evidence": evidence, "total_comments": total}
         if not useful:
             return Answer(question, plan, refusal=NO_REPORTS, **base)
@@ -173,15 +171,10 @@ class Assistant:
         answer = json.loads(self._model.ask(INSTRUCTIONS, user, _SCHEMA, 900))
         return check_statements(answer["statements"], evidence) if answer["supported"] else ()
 
-    def _examples(self, topic: str, filters: Filters, size: int) -> list[tuple[int, float]]:
+    def _examples(self, topic: str, filters: Filters, size: int) -> list[Evidence]:
         """Comentários do tema, começando pelos que falam dele com mais clareza."""
         found = self._search.search(TOPICS[topic].description, 50, filters)
-        matches = [
-            (e.position, e.relevance)
-            for e in found
-            if topic in self.documents["topics"].iat[e.position]
-        ]
-        return matches[:size]
+        return [e for e in found if topic in self.documents["topics"].iat[e.position]][:size]
 
     def _answer_frequency(self, question: str, plan: QuestionPlan, total: int) -> Answer:
         table = topic_frequency(self.documents, self.reviews, plan.filters)
@@ -189,18 +182,16 @@ class Assistant:
         table = table[table["topic"].isin(wanted)].head(5).reset_index(drop=True)
         if table.empty:
             return Answer(question, plan, refusal=NO_REPORTS, total_comments=total)
-        positions, relevance, statements = [], [], []
+        examples, statements = [], []
         for row in table.itertuples():
-            examples = self._examples(row.topic, plan.filters, 3)
-            first = len(positions) + 1
-            positions += [p for p, _ in examples]
-            relevance += [r for _, r in examples]
+            first = len(examples) + 1
+            examples += self._examples(row.topic, plan.filters, 3)
             text = (
                 f"{TOPICS[row.topic].label}: {percent(row.share)} dos comentários "
                 f"({thousands(row.comments)} de {thousands(total)})."
             )
-            statements.append(Statement(text, tuple(range(first, len(positions) + 1))))
-        evidence = self._table(positions, relevance)
+            statements.append(Statement(text, tuple(range(first, len(examples) + 1))))
+        evidence = self._table(examples)
         context = build_context(evidence)
         statements += self._write(question, context, evidence)
         return Answer(
