@@ -7,7 +7,7 @@ O gestor pergunta em português, e o sistema responde com o que os clientes da O
 frase da resposta aponta os comentários que a sustentam. Quando eles não bastam, o sistema avisa e
 não responde.
 
-![Tela com os problemas mais citados pelos clientes](docs/telas/frequencia.png)
+![Resposta com os comentários que o sistema usou](docs/telas/relatos.png)
 
 - [Relatório técnico](docs/relatorio.pdf)
 - [Apresentação](docs/apresentacao.pdf)
@@ -56,10 +56,25 @@ flowchart LR
 
 Tudo roda no próprio computador. Nenhum comentário sai dele.
 
+### Por que cada escolha
+
+| Escolha | Motivo |
+| --- | --- |
+| BGE-M3 nos embeddings | Entende português e acertou mais que o MiniLM: 0,764 contra 0,668 de precisão. Não testei um modelo só de português, como o BERTimbau |
+| ChromaDB | Guarda os vetores em disco, roda sem servidor e filtra pelos dados do pedido na própria busca. Usa cosseno, com índice HNSW |
+| BM25 junto com embeddings | Um acha o termo exato, e o outro acha a mesma ideia em outras palavras |
+| Qwen 3.5 9B na resposta | Cabe na placa de 16 GB com os outros modelos e devolve a resposta em um formato fixo. Não comparei com outro modelo |
+| Gemma 4 12B nas notas | É de outra família, para o Qwen não dar nota a si mesmo |
+| 50 candidatos e 12 comentários | Foram escolhas minhas, sem teste. Doze textos curtos o gestor consegue ler |
+| Temperatura 0 e semente fixa | Para a resposta variar pouco |
+| Sem LangChain | O caminho é curto e fixo. Com funções simples, cada etapa pode ser testada sozinha |
+
 ## Base de conhecimento
 
 Os dados vêm do
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+Uso cinco tabelas: avaliações, pedidos, clientes, itens e produtos. Pagamentos, localização e o
+cadastro de vendedores ficaram de fora, porque não ajudam a entender um comentário.
 
 | Etapa | Avaliações |
 | --- | ---: |
@@ -113,16 +128,18 @@ parte dos comentários úteis conhecidos que apareceu. nDCG@10 também dá valor
 | Juntas e reordenadas, sem filtros | 0,716 | 0,320 | 0,661 |
 
 - **Os dados do pedido ajudam muito.** Nas 7 perguntas de teste com filtro, a precisão cai de 0,957
-  para 0,400 quando os filtros saem. Comentário de outro estado ou categoria conta como erro. Sem
-  filtro, só 43% do que a busca traz é do grupo pedido.
-- **A pergunta reescrita não melhorou a ordem.** Ela ficou porque evita recusa por engano: nas
-  perguntas de ajuste, foram 2 de 11 sem ela e nenhuma com ela.
+  para 0,400 quando os filtros saem. Comentário de outro estado ou categoria conta como erro. A
+  comparação é na versão sem reescrita. A que está em uso, com filtros, fez 0,914.
+- **A pergunta reescrita não melhorou a ordem.** Com a nota mínima de relevância que uso, ela evita
+  recusas por engano: foram 2 de 11 sem ela e nenhuma com ela. Sem a nota mínima, essas recusas somem
+  mesmo sem a reescrita. Na próxima versão, eu testaria sem as duas.
 - Nesta medida, a busca recebe os filtros certos. A leitura dos filtros é medida em "Respostas".
 
 ### Temas
 
 Quatro formas de marcar temas foram comparadas em 200 comentários de teste. O F1 junta acerto e
-cobertura, e 1 é perfeito.
+cobertura, e 1 é perfeito. O agrupamento é um K-means sobre os embeddings, e o classificador é uma
+regressão logística. O modelo de linguagem recebe só a lista de temas e as regras.
 
 | Forma | F1 |
 | --- | ---: |
@@ -145,8 +162,13 @@ As 24 perguntas inéditas só foram usadas depois que o sistema ficou pronto.
 | Frases com apoio completo nos comentários | 88,9% | 90,8% |
 | Respostas que tratam do que foi perguntado | 11 de 13 | 29 de 32 |
 
-O ponto fraco é ler os filtros. Por isso eles aparecem na tela, e o gestor pode corrigir e refazer a
-busca. Os intervalos de cada medida estão no [relatório](docs/relatorio.pdf).
+O ponto fraco é ler os filtros. Em "Quais temas aparecem nas avaliações de pedidos entregues com
+atraso?", por exemplo, o sistema esqueceu o filtro e contou a base toda. Por isso os filtros aparecem
+na tela, e o gestor pode corrigir e refazer a busca. Os intervalos de cada medida estão no
+[relatório](docs/relatorio.pdf).
+
+As 17 perguntas citadas no enunciado também foram respondidas, e estão em
+[challenge.json](reports/challenge.json). A resposta típica leva cerca de 4 segundos.
 
 ## Exemplos de respostas
 
@@ -161,20 +183,20 @@ os comentários, que a tela mostra logo abaixo.
 - Defeito, avaria ou baixa qualidade: 16,9% dos comentários (1.829 de 10.845). Outros mencionam que o produto veio quebrado ou com defeito de funcionamento. [10][11][12]
 - Errado ou diferente do anunciado: 16,0% dos comentários (1.730 de 10.845). Há relatos de que chegou um item diferente do que foi comprado ou da foto. [13][14][15]
 
-**Há relatos de pedidos que chegaram com itens faltando?**
+**Quem comprou perfumaria e deu nota baixa reclama do cheiro, da fixação ou de o perfume ser falso?**
 
-- Há clientes que dizem que o pedido chegou faltando um item. [1][2][3][4][5][6][8]
-- Algumas pessoas relatam que os produtos chegaram incompletos na entrega. [7][9][10][11][12]
-- Existem relatos de pedidos entregues parcialmente com itens faltando. [6][8][11]
-- Há clientes que mencionam que o pedido veio sem alguns produtos. [2][3][5][7][9]
+- Há clientes que dizem que a fragrância é muito fraca. [1]
+- Há clientes que afirmam que o perfume parece ser falsificado ou falso. [3][6][7][9][10][11]
+- Alguns clientes reclamam que o produto não tem fixação e o cheiro sai logo. [4][5][8][12]
+- Outros mencionam que a embalagem é diferente da foto do site ou que a tampa veio solta. [7][8][9][10]
 
 **O que acham de comprar pela assistente de voz?**
 
-- Recusou: encontrou poucos comentários parecidos, e eles não bastam.
+- Encontrei poucos comentários parecidos, e eles não bastam para responder com segurança.
 
 **Quanto a empresa gastou com propaganda?**
 
-- Recusou: os comentários não respondem a essa pergunta.
+- Os comentários dos clientes não respondem a essa pergunta. Posso ajudar com o que eles contam sobre entrega, produtos e atendimento.
 
 ## O que os comentários mostram para a gestão
 
@@ -183,7 +205,7 @@ os comentários, que a tela mostra logo abaixo.
 2. **Cobrar um plano de dois vendedores.** Um tem 88 dos 115 casos de defeito em móveis de
    escritório. O outro tem 34 dos 36 casos de produto errado em eletrodomésticos.
 3. **Conferir as entregas que o cliente diz não ter recebido.** São até 1.127 comentários em pedidos
-   registrados como entregues.
+   registrados como entregues no prazo.
 4. **Dar prazo de resposta no atendimento.** O tema está em 32,5% dos comentários de nota 1 e 2.
 5. **Preparar um plano para os meses de pico.** De novembro de 2017 a março de 2018, 26,2% das
    entregas no Rio atrasaram, contra 9,6% no resto do país.
@@ -215,8 +237,9 @@ Para marcar os temas de novo, use `uv run voc label`. Leva cerca de uma hora e c
 se for interrompido. Se você mudar a lista de temas ou a instrução, apague antes
 `data/topic_labels.jsonl`, porque o comando só marca o que falta.
 
-O endereço e o modelo podem ser trocados pelas variáveis `VOC_LLM_URL` e `VOC_LLM_MODEL`. Serve
-qualquer servidor compatível com a API da OpenAI.
+O endereço, o modelo e a chave podem ser trocados pelas variáveis `VOC_LLM_URL`, `VOC_LLM_MODEL` e
+`VOC_LLM_KEY`. O servidor precisa seguir o formato da API da OpenAI e aceitar resposta em JSON Schema.
+Se ele ficar fora do seu computador, os comentários vão para ele.
 
 ### Repetir as medidas
 
@@ -227,16 +250,24 @@ uv run voc evaluate topics
 uv run voc evaluate search
 uv run voc evaluate limits
 uv run voc evaluate answers
+uv run voc evaluate challenge
 uv run voc analyze
 ```
 
-Os resultados vão para [reports/](reports), e os slides e o relatório leem os números de lá. Os
-modelos podem mudar um pouco a resposta de uma rodada para outra.
+Os resultados vão para [reports/](reports). Os modelos podem mudar um pouco a resposta de uma rodada
+para outra. Os slides e o relatório leem os números de lá. Para gerar os dois de novo:
+
+```bash
+uv run python docs/build_slides.py
+uv run python docs/build_report.py
+uv run --with playwright playwright install chromium
+uv run --with playwright python docs/build_pdf.py
+```
 
 ### Testes
 
 ```bash
-uv sync --frozen --extra dev --extra app
+uv sync --frozen --extra dev --extra models --extra app
 uv run pytest
 ```
 
@@ -247,6 +278,7 @@ uv run pytest
 | Seleção, limpeza e dados ausentes | [prepare.py](src/voice_of_customer/knowledge_base/prepare.py), [knowledge_base.json](reports/knowledge_base.json) |
 | Organização, embeddings e indexação | [vector.py](src/voice_of_customer/retrieval/vector.py), [lexical.py](src/voice_of_customer/retrieval/lexical.py) |
 | Transformação da pergunta | [question.py](src/voice_of_customer/assistant/question.py) |
+| Justificativa das decisões | [Por que cada escolha](#por-que-cada-escolha), [relatório](docs/relatorio.pdf) |
 | Recuperação e seleção | [hybrid.py](src/voice_of_customer/retrieval/hybrid.py), [search.json](reports/search.json) |
 | Montagem do contexto e geração | [answer.py](src/voice_of_customer/assistant/answer.py) |
 | Respostas com evidências | Citações na tela, [answers.json](reports/answers.json) |
@@ -262,10 +294,15 @@ uv run pytest
 - O avaliador também erra. Ele deu nota máxima a uma frase que trocou quem avisou quem.
 - O sistema mostra o que os clientes contam. Ele não prova a causa de um problema.
 
-### Segurança
+### Segurança e dados pessoais
 
+- Alguns comentários trazem telefone do cliente. Por isso tudo roda no computador, e os textos não
+  estão no repositório. Em uso real, eu esconderia esses dados antes de montar o índice, como pede a
+  LGPD.
 - O ChromaDB tem alertas abertos sobre o modo servidor. Aqui ele só lê uma pasta local e nenhum
-  servidor é ligado, então essa parte do código não é usada.
+  servidor é ligado, então essa parte do código não é usada. Há alertas também em orjson, pillow,
+  setuptools e torch, que vêm de outras bibliotecas. Atualizo quando houver versão corrigida que
+  não mude os modelos medidos.
 - Os comentários entram no modelo como dados. A instrução manda ignorar ordens escritas neles, e a
   conferência das citações é feita por código.
 - A tela foi feita para uso local e não tem login.
@@ -273,6 +310,6 @@ uv run pytest
 ## Licença dos dados
 
 A base da Olist usa a licença CC BY-NC-SA 4.0. Ela não é copiada para este repositório,
-mas as imagens da tela mostram alguns comentários. O arquivo
+mas as imagens da tela e o relatório mostram alguns comentários. O arquivo
 [topic_labels.csv](reports/topic_labels.csv) tem só o código da avaliação e os temas, e segue a mesma
 licença.

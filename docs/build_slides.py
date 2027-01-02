@@ -70,11 +70,11 @@ def knowledge_base() -> str:
 
 def architecture() -> str:
     steps = [
-        ("1. Pergunta", "O modelo de linguagem lê o tipo da pergunta e os filtros."),
-        ("2. Duas buscas", "Por palavras (BM25) e por significado (embeddings BGE-M3)."),
+        ("1. Pergunta", "O Qwen lê o tipo e os filtros, e reescreve o assunto."),
+        ("2. Duas buscas", "Por palavras (BM25) e por significado (BGE-M3 no ChromaDB)."),
         ("3. Seleção", "Junto as listas, e outro modelo reordena os 50 melhores."),
         ("4. Contexto", "Até 12 comentários diferentes, numerados."),
-        ("5. Resposta", "O Qwen escreve e cita o número de cada comentário."),
+        ("5. Resposta", "O Qwen escreve e cita os comentários que usou."),
         ("6. Conferência", "Frase sem comentário válido sai. Sem base, o sistema recusa."),
     ]
     body = "".join(f'<div class="step"><b>{name}</b><p>{text}</p></div>' for name, text in steps)
@@ -86,7 +86,8 @@ traz os comentários do assunto.</p></div>
 <div class="card"><b>“Qual é o problema mais comum?”</b><p>Pede contagem. Doze comentários não
 medem isso, então o sistema conta os temas em toda a base.</p></div>
 </div>
-<p class="clear muted" style="margin-top:36px">Tudo roda no meu computador, sem serviço pago.</p>"""
+<p class="clear muted" style="margin-top:36px">Escolhi modelos abertos que cabem em uma placa de 16
+GB. Tudo roda no meu computador, sem serviço pago.</p>"""
 
 
 def search() -> str:
@@ -110,7 +111,7 @@ def search() -> str:
         }
         for code, name in names.items()
     ]
-    refused = report("limits")["without_rewrite"]["refused_by_mistake"]
+    refused = report("limits")["without_rewrite"]["0.02"]["refused_by_mistake"]
     filtered = data["test_with_filters"]
     with_filters = filtered["hybrid_rerank"]["precision"]["mean"] * 10
     without = filtered["hybrid_rerank_unfiltered"]["precision"]["mean"] * 10
@@ -119,13 +120,14 @@ def search() -> str:
 teste; o traço é a margem de erro.</p>
 <div class="split" style="margin-top:30px">
 <div>{bars(rows, "Comentários úteis em cada 10", 880, 370)}
-<p style="margin-top:34px">Reescrever a pergunta não melhorou a ordem. Ficou porque evitou
-{refused["hits"]} recusas por engano em {refused["total"]} perguntas de ajuste.</p></div>
+<p style="margin-top:34px">Reescrever a pergunta não melhorou a ordem. Só evitou
+{refused["hits"]} recusas por engano em {refused["total"]} perguntas. Na próxima versão, eu testaria
+sem ela.</p></div>
 <div class="card"><b>Os filtros fazem diferença</b><p>O cliente quase nunca escreve o estado ou a
 categoria. Isso vem do pedido.</p>
 <p style="margin-top:18px"><span class="big">{decimal(without)} → {decimal(with_filters)}</span></p>
-<p>úteis em cada 10, sem e com filtros, em 7 perguntas. Comentário de outro estado ou categoria
-conta como erro.</p></div></div>"""
+<p>úteis em cada 10, sem e com filtros, em 7 perguntas e sem reescrita. Comentário de outro estado
+ou categoria conta como erro.</p></div></div>"""
 
 
 def topics() -> str:
@@ -184,7 +186,8 @@ def demo_refusal() -> str:
     return demo(
         "Demonstração: e quando não há resposta?",
         "recusa",
-        "O Pix ainda não existia em 2018. O sistema procura, não acha e avisa.",
+        "O Pix ainda não existia em 2018. O sistema procura, só acha comentários parecidos e "
+        "avisa que não bastam.",
     )
 
 
@@ -234,9 +237,9 @@ def findings() -> str:
 pode ter mais de um tema.</p>
 <div class="split" style="margin-top:30px">
 <div>{bars(chart, "Temas nas notas 1 e 2", 880, 370)}</div>
-<div><p class="big">{percent(scores["on_time"]["low_scores"], 0)} e
-{percent(scores["late"]["low_scores"], 0)}</p><p>das avaliações têm nota 1 ou 2, no prazo e com
-atraso</p>
+<div><p class="big">{percent(scores["on_time"]["low_scores"], 0)} →
+{percent(scores["late"]["low_scores"], 0)}</p><p>das avaliações têm nota 1 ou 2: a primeira taxa é
+no prazo, a segunda é com atraso</p>
 <p class="big" style="margin-top:36px">{percent(low["on_time"], 0)}</p><p>das notas 1 e 2 são de
 pedidos que chegaram no prazo, porque eles são a maioria</p></div></div>"""
 
@@ -266,11 +269,10 @@ def limits() -> str:
     ]
     return f"""<h2>O que deu trabalho e o que ainda é limite</h2>
 <div class="clear">{table(["Desafio", "Decisão"], rows, "roomy")}</div>
-<p class="clear" style="margin-top:40px"><b>Limites.</b> Os comentários são de 2016 a 2018. Os
-rótulos e as notas dos testes foram feitos por IA, e falta a revisão de pessoas. O tema
-“atendimento” acerta
-{percent(service["precision"], 0)} do que marca. Os números mostram o que aparece junto, e
-não a causa.</p>"""
+<p class="clear" style="margin-top:28px"><b>Limites.</b> Os comentários são de 2016 a 2018. Os
+rótulos e as notas dos testes foram feitos por IA, e falta a revisão de pessoas. No tema
+“atendimento”, {percent(service["precision"], 0)} do que o sistema marca está certo. Os números
+mostram o que aparece junto, e não a causa.</p>"""
 
 
 def seller_part(data: dict, topic: str, category: str) -> tuple[int, int]:
@@ -292,7 +294,7 @@ def recommendations() -> str:
             "Atendimento",
             "Avisar o cliente no dia em que o prazo vence, antes de pedir a avaliação.",
             f"Nos atrasados, quem avalia antes de receber dá "
-            f"{decimal(scores['late_before_arrival']['mean_score'])}. Depois, "
+            f"{decimal(scores['late_before_arrival']['mean_score'])}. Quem avalia depois dá "
             f"{decimal(scores['late_after_arrival']['mean_score'])}.",
         ),
         (
@@ -308,7 +310,7 @@ def recommendations() -> str:
             "Logística",
             "Conferir com a transportadora as entregas que o cliente diz não ter recebido.",
             f"Até {thousands(timing['on_time']['after_delivery'])} comentários a conferir, em "
-            "pedidos dados como entregues.",
+            "pedidos dados como entregues no prazo.",
         ),
         (
             "4",
