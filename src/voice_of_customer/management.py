@@ -17,6 +17,8 @@ DELIVERY = ["not_received", "late_delivery"]
 PRODUCT = ["defect_or_quality", "wrong_item", "incomplete_order"]
 MIN_COMMENTS = 300
 PEAK = ("2017-11-01", "2018-03-31")  # compras dos meses com mais atraso
+SUMMER_BEFORE = ("2017-01-01", "2017-03-31")  # os mesmos meses, um ano antes
+SAME_DELAY = (4, 5)  # dias de atraso em que há muita gente que avaliou antes e depois de receber
 
 
 def _flags(documents: pd.DataFrame) -> pd.DataFrame:
@@ -89,6 +91,7 @@ def low_scores(
     documents: pd.DataFrame, reviews: pd.DataFrame, flags: pd.DataFrame
 ) -> dict[str, float]:
     """O que está por trás das notas 1 e 2."""
+    on_time = flags[(documents["score"] <= 2) & (documents["delivery_status"] == "on_time")]
     flags = flags[documents["score"] <= 2]
     low = reviews[reviews["score"] <= 2]
     return {
@@ -102,6 +105,7 @@ def low_scores(
             float(flags.loc[flags["service_or_refund"], [*DELIVERY, *PRODUCT]].any(axis=1).mean()),
             4,
         ),
+        "on_time_topics": {code: _share(on_time[code]) for code in COMPLAINTS},
     }
 
 
@@ -163,6 +167,7 @@ def late_peak(reviews: pd.DataFrame) -> dict:
     delivered = reviews[reviews["delivery_status"] != "not_delivered"]
     late = delivered["delivery_status"] == "late"
     peak, rio = delivered["purchase_date"].between(*PEAK), delivered["state"] == "RJ"
+    before = delivered["purchase_date"].between(*SUMMER_BEFORE)
     return {
         "from": PEAK[0],
         "to": PEAK[1],
@@ -170,6 +175,8 @@ def late_peak(reviews: pd.DataFrame) -> dict:
         "others_in_peak": _share(late[peak & ~rio]),
         "rio_outside": _share(late[~peak & rio]),
         "others_outside": _share(late[~peak & ~rio]),
+        "rio_summer_before": _share(late[before & rio]),
+        "others_summer_before": _share(late[before & ~rio]),
     }
 
 
@@ -185,9 +192,12 @@ def by_status(reviews: pd.DataFrame) -> dict[str, dict]:
 
     result = {status: scores(rows) for status, rows in reviews.groupby("delivery_status")}
     late = reviews[reviews["delivery_status"] == "late"]
+    same = late[late["days_late"].between(*SAME_DELAY)]
     for name, rows in (
         ("late_before_arrival", late[~late["written_after_delivery"]]),
         ("late_after_arrival", late[late["written_after_delivery"]]),
+        ("same_delay_before_arrival", same[~same["written_after_delivery"]]),
+        ("same_delay_after_arrival", same[same["written_after_delivery"]]),
     ):
         if len(rows):
             result[name] = scores(rows)

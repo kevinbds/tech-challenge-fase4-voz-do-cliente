@@ -27,6 +27,7 @@ def documents():
     table = pd.DataFrame(rows, columns=columns)
     table["purchase_date"] = pd.to_datetime(table["purchase_date"])
     table["item_count"] = 1
+    table["days_late"] = [4, 0, 0, 0, 5]
     table["written_after_delivery"] = [True, True, True, True, False]
     table["written_after_deadline"] = [True, False, False, False, True]
     table["seller"] = ["v1", "v2", "v1", "v1", "v1"]

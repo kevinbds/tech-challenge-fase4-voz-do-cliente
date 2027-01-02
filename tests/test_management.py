@@ -23,6 +23,12 @@ def test_reports_are_crossed_with_real_delivery(documents):
     scores = result["scores_by_delivery"]
     assert scores["late_before_arrival"]["reviews"] + scores["late_after_arrival"]["reviews"] == 2
     assert result["low_scores"]["delivery_topics"] == pytest.approx(2 / 3, abs=1e-4)
+    assert scores["same_delay_after_arrival"]["reviews"] == 1
+    on_time = result["low_scores"]["on_time_topics"]
+    assert on_time["defect_or_quality"] == on_time["defect_or_quality"] | {
+        "comments": 1,
+        "total": 1,
+    }
     first = result["topics"][0]
     assert first["comments"] == 2
 
