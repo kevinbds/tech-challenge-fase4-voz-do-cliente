@@ -1,0 +1,510 @@
+{
+  "k": 10,
+  "judge": "gemma4:12b",
+  "pairs": 1138,
+  "judge_check": {
+    "pairs": 120,
+    "same": 0.867,
+    "kappa": 0.637
+  },
+  "dev": {
+    "bm25": {
+      "precision": {
+        "mean": 0.673,
+        "low": 0.518,
+        "high": 0.818
+      },
+      "recall": {
+        "mean": 0.294,
+        "low": 0.23,
+        "high": 0.349
+      },
+      "ndcg": {
+        "mean": 0.647,
+        "low": 0.497,
+        "high": 0.794
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.225,
+        "low": -0.382,
+        "high": -0.092
+      }
+    },
+    "minilm": {
+      "precision": {
+        "mean": 0.636,
+        "low": 0.436,
+        "high": 0.818
+      },
+      "recall": {
+        "mean": 0.267,
+        "low": 0.188,
+        "high": 0.334
+      },
+      "ndcg": {
+        "mean": 0.557,
+        "low": 0.364,
+        "high": 0.743
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.315,
+        "low": -0.524,
+        "high": -0.136
+      }
+    },
+    "bge-m3": {
+      "precision": {
+        "mean": 0.836,
+        "low": 0.664,
+        "high": 0.973
+      },
+      "recall": {
+        "mean": 0.352,
+        "low": 0.292,
+        "high": 0.406
+      },
+      "ndcg": {
+        "mean": 0.8,
+        "low": 0.618,
+        "high": 0.94
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.072,
+        "low": -0.167,
+        "high": -0.009
+      }
+    },
+    "hybrid": {
+      "precision": {
+        "mean": 0.845,
+        "low": 0.745,
+        "high": 0.936
+      },
+      "recall": {
+        "mean": 0.371,
+        "low": 0.329,
+        "high": 0.417
+      },
+      "ndcg": {
+        "mean": 0.814,
+        "low": 0.705,
+        "high": 0.92
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.059,
+        "low": -0.158,
+        "high": 0.025
+      }
+    },
+    "hybrid_rerank": {
+      "precision": {
+        "mean": 0.891,
+        "low": 0.773,
+        "high": 0.982
+      },
+      "recall": {
+        "mean": 0.385,
+        "low": 0.35,
+        "high": 0.425
+      },
+      "ndcg": {
+        "mean": 0.873,
+        "low": 0.756,
+        "high": 0.964
+      }
+    },
+    "hybrid_rerank_rewrite": {
+      "precision": {
+        "mean": 0.918,
+        "low": 0.836,
+        "high": 0.982
+      },
+      "recall": {
+        "mean": 0.403,
+        "low": 0.373,
+        "high": 0.44
+      },
+      "ndcg": {
+        "mean": 0.885,
+        "low": 0.795,
+        "high": 0.962
+      },
+      "ndcg_minus_baseline": {
+        "mean": 0.013,
+        "low": -0.011,
+        "high": 0.047
+      }
+    },
+    "hybrid_rerank_unfiltered": {
+      "precision": {
+        "mean": 0.745,
+        "low": 0.527,
+        "high": 0.927
+      },
+      "recall": {
+        "mean": 0.316,
+        "low": 0.228,
+        "high": 0.397
+      },
+      "ndcg": {
+        "mean": 0.74,
+        "low": 0.536,
+        "high": 0.923
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.132,
+        "low": -0.28,
+        "high": 0.0
+      }
+    }
+  },
+  "test": {
+    "bm25": {
+      "precision": {
+        "mean": 0.656,
+        "low": 0.556,
+        "high": 0.748
+      },
+      "recall": {
+        "mean": 0.311,
+        "low": 0.266,
+        "high": 0.355
+      },
+      "ndcg": {
+        "mean": 0.605,
+        "low": 0.5,
+        "high": 0.701
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.21,
+        "low": -0.33,
+        "high": -0.091
+      }
+    },
+    "minilm": {
+      "precision": {
+        "mean": 0.668,
+        "low": 0.536,
+        "high": 0.792
+      },
+      "recall": {
+        "mean": 0.299,
+        "low": 0.246,
+        "high": 0.349
+      },
+      "ndcg": {
+        "mean": 0.598,
+        "low": 0.466,
+        "high": 0.723
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.217,
+        "low": -0.351,
+        "high": -0.096
+      }
+    },
+    "bge-m3": {
+      "precision": {
+        "mean": 0.764,
+        "low": 0.648,
+        "high": 0.86
+      },
+      "recall": {
+        "mean": 0.356,
+        "low": 0.299,
+        "high": 0.408
+      },
+      "ndcg": {
+        "mean": 0.723,
+        "low": 0.608,
+        "high": 0.822
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.092,
+        "low": -0.183,
+        "high": -0.01
+      }
+    },
+    "hybrid": {
+      "precision": {
+        "mean": 0.812,
+        "low": 0.724,
+        "high": 0.888
+      },
+      "recall": {
+        "mean": 0.391,
+        "low": 0.342,
+        "high": 0.441
+      },
+      "ndcg": {
+        "mean": 0.774,
+        "low": 0.695,
+        "high": 0.849
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.041,
+        "low": -0.115,
+        "high": 0.033
+      }
+    },
+    "hybrid_rerank": {
+      "precision": {
+        "mean": 0.872,
+        "low": 0.812,
+        "high": 0.924
+      },
+      "recall": {
+        "mean": 0.424,
+        "low": 0.382,
+        "high": 0.468
+      },
+      "ndcg": {
+        "mean": 0.815,
+        "low": 0.739,
+        "high": 0.884
+      }
+    },
+    "hybrid_rerank_rewrite": {
+      "precision": {
+        "mean": 0.888,
+        "low": 0.832,
+        "high": 0.936
+      },
+      "recall": {
+        "mean": 0.434,
+        "low": 0.39,
+        "high": 0.481
+      },
+      "ndcg": {
+        "mean": 0.835,
+        "low": 0.762,
+        "high": 0.9
+      },
+      "ndcg_minus_baseline": {
+        "mean": 0.02,
+        "low": -0.016,
+        "high": 0.071
+      }
+    },
+    "hybrid_rerank_unfiltered": {
+      "precision": {
+        "mean": 0.716,
+        "low": 0.592,
+        "high": 0.824
+      },
+      "recall": {
+        "mean": 0.347,
+        "low": 0.281,
+        "high": 0.41
+      },
+      "ndcg": {
+        "mean": 0.663,
+        "low": 0.536,
+        "high": 0.779
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.152,
+        "low": -0.284,
+        "high": -0.044
+      }
+    }
+  },
+  "test_with_filters": {
+    "bm25": {
+      "precision": {
+        "mean": 0.629,
+        "low": 0.443,
+        "high": 0.8
+      },
+      "recall": {
+        "mean": 0.267,
+        "low": 0.191,
+        "high": 0.365
+      },
+      "ndcg": {
+        "mean": 0.579,
+        "low": 0.406,
+        "high": 0.738
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.33,
+        "low": -0.521,
+        "high": -0.128
+      }
+    },
+    "minilm": {
+      "precision": {
+        "mean": 0.786,
+        "low": 0.614,
+        "high": 0.943
+      },
+      "recall": {
+        "mean": 0.33,
+        "low": 0.286,
+        "high": 0.4
+      },
+      "ndcg": {
+        "mean": 0.678,
+        "low": 0.467,
+        "high": 0.877
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.232,
+        "low": -0.469,
+        "high": 0.007
+      }
+    },
+    "bge-m3": {
+      "precision": {
+        "mean": 0.857,
+        "low": 0.714,
+        "high": 0.971
+      },
+      "recall": {
+        "mean": 0.368,
+        "low": 0.311,
+        "high": 0.436
+      },
+      "ndcg": {
+        "mean": 0.84,
+        "low": 0.741,
+        "high": 0.933
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.07,
+        "low": -0.21,
+        "high": 0.075
+      }
+    },
+    "hybrid": {
+      "precision": {
+        "mean": 0.914,
+        "low": 0.829,
+        "high": 0.986
+      },
+      "recall": {
+        "mean": 0.399,
+        "low": 0.341,
+        "high": 0.462
+      },
+      "ndcg": {
+        "mean": 0.865,
+        "low": 0.772,
+        "high": 0.952
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.044,
+        "low": -0.159,
+        "high": 0.075
+      }
+    },
+    "hybrid_rerank": {
+      "precision": {
+        "mean": 0.957,
+        "low": 0.914,
+        "high": 0.986
+      },
+      "recall": {
+        "mean": 0.43,
+        "low": 0.342,
+        "high": 0.524
+      },
+      "ndcg": {
+        "mean": 0.91,
+        "low": 0.814,
+        "high": 0.984
+      }
+    },
+    "hybrid_rerank_rewrite": {
+      "precision": {
+        "mean": 0.957,
+        "low": 0.929,
+        "high": 0.986
+      },
+      "recall": {
+        "mean": 0.431,
+        "low": 0.341,
+        "high": 0.526
+      },
+      "ndcg": {
+        "mean": 0.908,
+        "low": 0.812,
+        "high": 0.976
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.002,
+        "low": -0.054,
+        "high": 0.047
+      }
+    },
+    "hybrid_rerank_unfiltered": {
+      "precision": {
+        "mean": 0.4,
+        "low": 0.157,
+        "high": 0.671
+      },
+      "recall": {
+        "mean": 0.156,
+        "low": 0.069,
+        "high": 0.255
+      },
+      "ndcg": {
+        "mean": 0.366,
+        "low": 0.132,
+        "high": 0.629
+      },
+      "ndcg_minus_baseline": {
+        "mean": -0.544,
+        "low": -0.798,
+        "high": -0.273
+      }
+    }
+  },
+  "inside_filters": {
+    "bm25": 1.0,
+    "minilm": 1.0,
+    "bge-m3": 1.0,
+    "hybrid": 1.0,
+    "hybrid_rerank": 1.0,
+    "hybrid_rerank_rewrite": 1.0,
+    "hybrid_rerank_unfiltered": 0.429
+  },
+  "rewrites": {
+    "r01": "problemas com a entrega",
+    "r02": "atraso na entrega",
+    "r03": "embalagem do produto",
+    "r04": "produto chegou quebrado",
+    "r05": "montagem moveis escritorio",
+    "r06": "produto falsificado ou não original",
+    "r07": "buscar pedido correios",
+    "r08": "reclamação sobre o relógio",
+    "r09": "troca do produto",
+    "r10": "valor do frete",
+    "r11": "greve",
+    "r12": "cheiro do produto",
+    "r13": "falta de nota fiscal",
+    "r14": "produto veio na cor errada",
+    "r15": "pedidos com itens faltando",
+    "r16": "tentativa de falar com a loja",
+    "r17": "dinheiro de volta",
+    "r18": "cartucho toner",
+    "r19": "elogio produto cama mesa banho",
+    "r20": "qualidade do tecido lençol",
+    "r21": "manual de instruções",
+    "r22": "bateria nao dura",
+    "r23": "pedido chegou natal a tempo",
+    "r24": "pedido entregue mas nao chegou",
+    "r25": "atraso sp nota 1",
+    "r26": "entrega novembro 2017",
+    "r27": "brinquedo veio com defeito",
+    "r28": "produto validade vencido",
+    "r29": "o que acham da perfumaria",
+    "r30": "produto usado",
+    "r31": "entrega deixou com vizinho porteiro",
+    "r32": "produto menor que o anunciado",
+    "r33": "rapidez da entrega",
+    "r34": "pedido atrasou nota 5",
+    "r35": "barulho produto eletronico",
+    "r36": "garantia estendida seguro"
+  }
+}

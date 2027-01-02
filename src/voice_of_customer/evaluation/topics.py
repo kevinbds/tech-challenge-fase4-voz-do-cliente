@@ -80,7 +80,7 @@ def by_classifier(
     from sklearn.linear_model import LogisticRegression
 
     columns = [
-        LogisticRegression(C=10, class_weight="balanced", max_iter=1000)
+        LogisticRegression(alpha=0.1, class_weight="balanced", max_iter=1000)
         .fit(vectors[train], flags[:, i])
         .predict(vectors[test])
         for i in range(len(CODES) - 1)
