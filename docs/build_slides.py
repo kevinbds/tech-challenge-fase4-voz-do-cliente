@@ -5,7 +5,7 @@ from pathlib import Path
 
 from charts import bars
 
-from voice_of_customer.formatting import category_name, percent, thousands
+from voice_of_customer.formatting import percent, thousands
 
 HERE = Path(__file__).parent
 REPORTS = HERE.parent / "reports"
@@ -17,7 +17,7 @@ def report(name: str) -> dict:
 
 
 def decimal(value: float, places: int = 1) -> str:
-    return f"{value:.{places}f}".replace(".", ",")
+    return f"{value:.{places}f}".replace(".", ",").replace("-", "−")
 
 
 def table(head: list[str], rows: list[tuple], style: str = "") -> str:
@@ -93,7 +93,7 @@ def search() -> str:
         "bge-m3": "Só significado (BGE-M3)",
         "hybrid": "As duas juntas",
         "hybrid_rerank": "+ reordenação",
-        "hybrid_rerank_rewrite": "+ pergunta reescrita",
+        "hybrid_rerank_rewrite": "+ pergunta reescrita (em uso)",
     }
     rows = [
         {
@@ -112,7 +112,10 @@ def search() -> str:
     return f"""<h2>Juntar as duas buscas e reordenar traz mais comentários úteis</h2>
 <p class="muted">De cada 10 comentários trazidos, quantos ajudam a responder. 25 perguntas de
 teste; o traço é a margem de erro.</p>
-<div class="split" style="margin-top:30px"><div>{bars(rows, "Comentários úteis em cada 10")}</div>
+<div class="split" style="margin-top:30px">
+<div>{bars(rows, "Comentários úteis em cada 10", 880, 370)}
+<p style="margin-top:34px">Reescrever a pergunta não melhorou a ordem no teste. Ficou porque, no
+ajuste, evitou uma recusa por engano.</p></div>
 <div class="card"><b>Os filtros fazem diferença</b><p>Em “reclamações de atraso no Rio”, o estado
 não está no texto. Ele vem do pedido.</p>
 <p style="margin-top:18px"><span class="big">{decimal(without)} → {decimal(with_filters)}</span></p>
@@ -141,7 +144,8 @@ def topics() -> str:
     return f"""<h2>Para contar, o sistema marcou o tema dos 42 mil comentários</h2>
 <p class="muted">Nota F1 em 200 comentários de teste. Ela junta acerto e cobertura, e 1 é
 perfeito.</p>
-<div class="clear" style="margin-top:40px">{bars(rows, "F1 de cada forma de marcar temas")}</div>
+<div class="clear" style="margin-top:40px">
+{bars(rows, "F1 de cada forma de marcar temas", 960)}</div>
 <p class="clear" style="margin-top:44px">Testei quatro formas com os mesmos comentários. Escolhi a
 que mais acertou. O ponto fraco é o tema “atendimento”: de cada 10 marcados, cerca de 7 estão
 certos.</p>"""
@@ -155,25 +159,26 @@ def demo(title: str, image: str, note: str) -> str:
 
 def demo_frequency() -> str:
     return demo(
-        "Demonstração: quais são os principais problemas?",
+        "Demonstração: quais são os problemas nas notas baixas?",
         "frequencia",
-        "A conta usa todos os comentários. Os exemplos mostram o que está por trás de cada número.",
+        "O filtro de nota veio da pergunta. A conta usa todos os comentários de nota 1 e 2.",
     )
 
 
 def demo_reports() -> str:
     return demo(
-        "Demonstração: o que relatam sobre a entrega?",
+        "Demonstração: o que dizem da greve no Rio de Janeiro?",
         "relatos",
-        "Cada frase traz o número dos comentários que a sustentam.",
+        "Os comentários não citam o Rio. O estado vem do pedido. Cada frase aponta o comentário "
+        "de onde saiu.",
     )
 
 
 def demo_refusal() -> str:
     return demo(
-        "Demonstração: qual foi o lucro?",
+        "Demonstração: e quando não há resposta?",
         "recusa",
-        "Comentário de cliente não fala de lucro. O sistema avisa e não inventa.",
+        "O Pix ainda não existia em 2018. O sistema procura, não acha e avisa.",
     )
 
 
@@ -183,7 +188,7 @@ def answers() -> str:
 
     def show(part: dict, key: str) -> str:
         value = part[key]
-        return value.replace("/", " de ") if isinstance(value, str) else percent(value["mean"])
+        return value.replace("/", " de ") if isinstance(value, str) else percent(value["mean"], 0)
 
     questions = [
         ("Entendeu o tipo da pergunta", "kind_ok"),
@@ -196,8 +201,10 @@ def answers() -> str:
     ]
     rows = [(name, f"<b>{show(final, key)}</b>", show(test, key)) for name, key in questions]
     head = ["", f"{final['questions']} perguntas inéditas", f"{test['questions']} de teste"]
-    return f"""<h2>As respostas em perguntas que o sistema nunca tinha visto</h2>
-<div class="clear">{table(head, rows, "numbers")}</div>"""
+    return f"""<h2>Como o sistema foi em perguntas que nunca tinha visto</h2>
+<div class="clear">{table(head, rows, "numbers")}</div>
+<p class="clear" style="margin-top:40px">O ponto fraco é ler os filtros. Por isso eles aparecem na
+tela, e o gestor pode corrigir e refazer a busca.</p>"""
 
 
 def findings() -> str:
@@ -217,10 +224,11 @@ def findings() -> str:
         for t in rows
     ]
     late = data["late_reviews"]
-    return f"""<h2>Entregar no prazo resolve parte das notas baixas, mas não todas</h2>
+    return f"""<h2>O atraso pesa nas notas baixas, mas não explica todas</h2>
 <p class="muted">Temas nos {thousands(low["comments"])} comentários de nota 1 ou 2. Um comentário
 pode ter mais de um tema.</p>
-<div class="split" style="margin-top:30px"><div>{bars(chart, "Temas nas notas 1 e 2")}</div>
+<div class="split" style="margin-top:30px">
+<div>{bars(chart, "Temas nas notas 1 e 2", 880, 370)}</div>
 <div><p class="big">{decimal(late["late"]["mean_score"])} e
 {decimal(late["on_time"]["mean_score"])}</p><p>são as notas médias de quem recebeu com atraso e de
 quem recebeu no prazo</p>
@@ -294,7 +302,7 @@ def recommendations() -> str:
         (
             "4",
             "Compras",
-            f"Conferir as peças de {category_name('moveis_escritorio').lower()} antes do envio.",
+            "Conferir as peças de móveis de escritório antes do envio.",
             f"Defeito em {percent(office['defect_or_quality']['share'], 0)} dos comentários. A "
             f"média é {percent(data['categories']['defect_or_quality']['average'], 0)}.",
         ),
@@ -302,8 +310,8 @@ def recommendations() -> str:
             "5",
             "Atendimento",
             "Dar prazo de resposta e avisar o cliente até resolver.",
-            f"{percent(low['service_topic'], 0)} das notas 1 e 2 citam atendimento, quase sempre "
-            "junto de outro problema.",
+            f"{percent(low['service_topic'], 0)} das notas 1 e 2 citam atendimento, a maioria "
+            "junto com outro problema.",
         ),
     ]
     return f"""<h2>O que eu faria primeiro, e com qual prova</h2>

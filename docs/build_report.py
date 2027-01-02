@@ -20,6 +20,14 @@ ENGINES = {
     "hybrid_rerank_rewrite": "Juntas, reordenadas, com a pergunta reescrita",
     "hybrid_rerank_unfiltered": "Juntas e reordenadas, sem filtros",
 }
+CATEGORIES = {
+    "moveis_escritorio": "Móveis de escritório",
+    "moveis_decoracao": "Móveis e decoração",
+    "informatica_acessorios": "Informática e acessórios",
+    "relogios_presentes": "Relógios e presentes",
+    "cama_mesa_banho": "Cama, mesa e banho",
+    "ferramentas_jardim": "Ferramentas de jardim",
+}
 EXAMPLES = ("f08", "r15", "n10", "o08")
 
 
@@ -42,7 +50,7 @@ quais foram usados e avisa quando eles não bastam.</p>
 relatos, e a resposta vem dos comentários encontrados pela busca. “Qual é o problema mais comum?”
 pede uma contagem. Doze comentários não servem para isso, então a resposta vem dos temas contados
 em toda a base.</p>
-<p>Em {final["questions"]} perguntas escritas depois que o sistema ficou pronto,
+<p>Em {final["questions"]} perguntas que só foram usadas depois que o sistema ficou pronto,
 {percent(final["fully_supported"]["mean"])} das frases tiveram apoio completo nos comentários
 citados. O sistema recusou {final["refused_no_evidence"].replace("/", " de ")} perguntas sem relato
 na base e {final["refused_out_of_scope"].replace("/", " de ")} perguntas que fogem do que um
@@ -156,8 +164,11 @@ Gemma (kappa {decimal(check["kappa"], 2)}).</p>
 comentários úteis conhecidos que apareceu entre os 10. nDCG@10 também dá valor à ordem. Entre
 colchetes, intervalo de 95%.</p>
 <p>Juntar as buscas e reordenar foi melhor que usar só palavras ou só significado. A pergunta
-reescrita deu resultado parecido no teste (diferença de {with_interval(difference)} no nDCG). Ela
-ficou porque deixa a nota de relevância coerente, e é essa nota que decide a recusa.</p>
+reescrita não melhorou a ordem. No ajuste ela empatou, e no teste ficou um pouco abaixo (diferença
+de {with_interval(difference)} no nDCG, que pode ser acaso). Ela continua em uso por outro
+motivo: sem ela, o reordenador dava relevância quase zero a comentários certos, e é essa nota
+que decide a recusa. No ajuste, as recusas por engano caíram de 2 para 1 em 11 perguntas. Decidi só
+com as perguntas de ajuste.</p>
 <p>Os dados do pedido têm efeito claro. Nas 7 perguntas de teste com filtro, a precisão cai de
 {decimal(filtered["hybrid_rerank"]["precision"]["mean"], 3)} para
 {decimal(filtered["hybrid_rerank_unfiltered"]["precision"]["mean"], 3)} quando os filtros saem. O
@@ -244,14 +255,16 @@ def answers() -> str:
 ficou pronto. Nas {test["questions"]} de teste, eu tinha visto como o sistema lia as perguntas antes
 de corrigir uma instrução, então elas servem só de comparação.</p>
 {table(head, rows, "num")}
-<p class="caption">O Gemma conferiu cada frase contra os comentários que ela cita. De
-{final["statements"]} frases nas perguntas inéditas, {final["unsupported"]} não tinham apoio nenhum.
+<p class="caption">O Gemma conferiu cada frase contra os comentários que ela cita. Nas
+perguntas inéditas, {final["unsupported"]} de {final["statements"]} frases ficou sem apoio nenhum.
 </p>
 <h3>Quando recusar</h3>
 <p>O sistema recusa em três casos: a pergunta foge do que um comentário conta, a busca não acha nada
 relevante, ou o que ela acha não basta. Escolhi a relevância mínima só com as perguntas de
-ajuste:</p>
-{table(limit_head, tried, "num")}"""
+ajuste. De 0 a 0,05 o resultado é igual, e fiquei com 0,02:</p>
+{table(limit_head, tried, "num")}
+<p>A pergunta de ajuste que o sistema respondeu sem ser esperado foi sobre agendar a entrega. Um
+cliente fala mesmo disso, e a resposta cita esse comentário.</p>"""
 
 
 def examples() -> str:
@@ -289,7 +302,7 @@ def findings() -> str:
     categories = [
         (
             TOPICS[topic].label,
-            category_name(c["category"]),
+            CATEGORIES.get(c["category"]) or category_name(c["category"]),
             percent(c["share"]),
             percent(found["average"]),
             thousands(c["comments"]),
@@ -315,7 +328,7 @@ dizem “não recebi” depois da data de entrega. Desses,
 {thousands(timing["on_time"]["after_delivery_several_items"])} são de pedidos com mais de um item,
 e parte pode ser entrega incompleta.</p>
 <h3>Categorias acima da média</h3>
-{table(["Tema", "Categoria", "Na categoria", "Média", "Comentários"], categories, "num")}
+{table(["Tema", "Categoria", "Na categoria", "Média", "Comentários"], categories, "num two")}
 <p class="caption">Só entram diferenças que continuam claras depois da correção para muitas
 comparações (Benjamini-Hochberg).</p>
 <h3>Estados com mais atraso</h3>
@@ -332,8 +345,8 @@ def recommendations() -> str:
 do produto. Abrir um chamado no mesmo dia dá tempo de avisar o cliente. Para acompanhar: nota média
 dos pedidos atrasados, hoje em {decimal(data["late_reviews"]["late"]["mean_score"], 2)}.</li>
 <li><b>Logística: cobrar prova de entrega.</b> São
-{thousands(timing["on_time"]["after_delivery"])} clientes que negam uma entrega já registrada. Vale
-começar por uma amostra, separando os pedidos com mais de um item.</li>
+{thousands(timing["on_time"]["after_delivery"])} comentários que negam uma entrega já registrada.
+Vale começar por uma amostra, separando os pedidos com mais de um item.</li>
 <li><b>Logística: rever as rotas do Rio de Janeiro.</b> O estado tem {percent(rio["share"])} das
 avaliações com atraso e soma {thousands(rio["comments"])} casos. Alagoas e Maranhão têm taxa maior,
 mas muito menos pedidos.</li>
