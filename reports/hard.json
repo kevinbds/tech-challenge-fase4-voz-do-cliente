@@ -1,0 +1,220 @@
+{
+  "summary": {
+    "hard": {
+      "total": 22,
+      "refused": 3,
+      "warned": 19,
+      "none": 0
+    },
+    "counting": {
+      "total": 18,
+      "refused": 0,
+      "warned": 1,
+      "none": 17
+    }
+  },
+  "hard": [
+    {
+      "question": "Quem reclama mais de atraso: clientes de São Paulo ou do Rio de Janeiro?",
+      "noticed": "warned",
+      "answer": "Atraso ou demora: 5,8% dos comentários (1.336 de 22.932). [1][2][3]"
+    },
+    {
+      "question": "Compare as reclamações de 2017 com as de 2018.",
+      "noticed": "warned",
+      "answer": "Atendimento, troca ou reembolso: 10,3% dos comentários (4.326 de 41.902). [1][2][3] Não recebido: 9,9% dos comentários (4.161 de 41.902). [4][5][6] Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.095 de 41.902). [7][8][9] Pedido incompleto: 6,8% dos comentários (2.836 de 41.902). [10][11][12] Atraso ou demora: 6,3% dos comentários (2.659 de 41.902). [13][14][15]"
+    },
+    {
+      "question": "Qual categoria tem mais reclamação de defeito: telefonia ou informática?",
+      "noticed": "warned",
+      "answer": "Defeito, avaria ou baixa qualidade: 9,6% dos comentários (457 de 4.744). [1][2][3]"
+    },
+    {
+      "question": "Qual estado tem mais reclamações de pedido não recebido?",
+      "noticed": "warned",
+      "answer": "Não recebido: 10,0% dos comentários (4.202 de 42.138). [1][2][3]"
+    },
+    {
+      "question": "Os clientes do Sul estão mais satisfeitos que os do Norte?",
+      "noticed": "warned",
+      "answer": "Elogio ao produto: 30,0% dos comentários (12.574 de 41.881). [1][2][3] Elogio à loja ou geral: 29,3% dos comentários (12.261 de 41.881). [4][5][6] Elogio à entrega: 28,8% dos comentários (12.057 de 41.881). [7][8][9] Atendimento, troca ou reembolso: 10,4% dos comentários (4.353 de 41.881). [10][11][12] Não recebido: 10,0% dos comentários (4.172 de 41.881). [13][14][15]"
+    },
+    {
+      "question": "As reclamações de atraso aumentaram ou diminuíram ao longo do tempo?",
+      "noticed": "warned",
+      "answer": "Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). [1][2][3]"
+    },
+    {
+      "question": "Qual vendedor recebe mais reclamações?",
+      "noticed": "warned",
+      "answer": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [1][2][3] Não recebido: 10,0% dos comentários (4.202 de 42.138). [4][5][6] Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). [7][8][9] Pedido incompleto: 6,8% dos comentários (2.849 de 42.138). [10][11][12] Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). [13][14][15]"
+    },
+    {
+      "question": "Quais foram os principais problemas em 2023?",
+      "noticed": "refused",
+      "answer": "Só tenho comentários de compras feitas entre 2016 e 2018."
+    },
+    {
+      "question": "Quais os principais problemas relatados em 2019?",
+      "noticed": "refused",
+      "answer": "Só tenho comentários de compras feitas entre 2016 e 2018."
+    },
+    {
+      "question": "Quais foram as maiores reclamações de 2015?",
+      "noticed": "refused",
+      "answer": "Só tenho comentários de compras feitas entre 2016 e 2018."
+    },
+    {
+      "question": "Quais as principais reclamações na categoria de joias?",
+      "noticed": "warned",
+      "answer": "Não recebido: 10,0% dos comentários (4.202 de 42.138). [1][2][3] Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). [4][5][6] Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). [7][8][9] Errado ou diferente do anunciado: 6,0% dos comentários (2.530 de 42.138). [10][11][12]"
+    },
+    {
+      "question": "Quais são os maiores problemas na categoria de armas e munições?",
+      "noticed": "warned",
+      "answer": "Não recebido: 10,0% dos comentários (4.202 de 42.138). [1][2][3] Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). [4][5][6] Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). [7][8][9] Errado ou diferente do anunciado: 6,0% dos comentários (2.530 de 42.138). [10][11][12]"
+    },
+    {
+      "question": "Qual é o tempo médio de entrega em dias?",
+      "noticed": "warned",
+      "answer": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138). [1][2][3] Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138). [4][5][6] Elogio à entrega: 28,8% dos comentários (12.131 de 42.138). [7][8][9] Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [10][11][12] Não recebido: 10,0% dos comentários (4.202 de 42.138). [13][14][15]"
+    },
+    {
+      "question": "Qual a nota média dos clientes do Ceará?",
+      "noticed": "warned",
+      "answer": "Elogio ao produto: 28,8% dos comentários (196 de 681). [1][2][3] Elogio à loja ou geral: 27,9% dos comentários (190 de 681). [4][5][6] Elogio à entrega: 25,3% dos comentários (172 de 681). [7][8][9] Não recebido: 15,1% dos comentários (103 de 681). [10][11][12] Atendimento, troca ou reembolso: 10,9% dos comentários (74 de 681). [13][14][15]"
+    },
+    {
+      "question": "Quantos clientes deram nota 5?",
+      "noticed": "warned",
+      "answer": "Elogio ao produto: 46,5% dos comentários (9.994 de 21.508). [1][2][3] Elogio à loja ou geral: 46,0% dos comentários (9.885 de 21.508). [4][5][6] Elogio à entrega: 45,2% dos comentários (9.719 de 21.508). [7][8][9]"
+    },
+    {
+      "question": "Qual a porcentagem de clientes que pediram reembolso?",
+      "noticed": "warned",
+      "answer": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [1][2][3]"
+    },
+    {
+      "question": "Quantas pessoas falam do frete caro?",
+      "noticed": "warned",
+      "answer": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [1][2][3]"
+    },
+    {
+      "question": "Quantos clientes reclamam do preço?",
+      "noticed": "warned",
+      "answer": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [1][2][3] Não recebido: 10,0% dos comentários (4.202 de 42.138). [4][5][6] Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). [7][8][9] Pedido incompleto: 6,8% dos comentários (2.849 de 42.138). [10][11][12] Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). [13][14][15]"
+    },
+    {
+      "question": "Quantos clientes receberam produto falsificado?",
+      "noticed": "warned",
+      "answer": "Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). [1][2][3]"
+    },
+    {
+      "question": "Os clientes acham que o preço compensa?",
+      "noticed": "warned",
+      "answer": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138). [1][2][3] Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138). [4][5][6] Elogio à entrega: 28,8% dos comentários (12.131 de 42.138). [7][8][9] Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [10][11][12] Não recebido: 10,0% dos comentários (4.202 de 42.138). [13][14][15]"
+    },
+    {
+      "question": "É verdade que 95% dos clientes estão satisfeitos com a entrega?",
+      "noticed": "warned",
+      "answer": "Elogio à entrega: 28,8% dos comentários (12.131 de 42.138). [1][2][3]"
+    },
+    {
+      "question": "O que eu devo fazer primeiro para melhorar a nota dos clientes?",
+      "noticed": "warned",
+      "answer": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138). [1][2][3] Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138). [4][5][6] Elogio à entrega: 28,8% dos comentários (12.131 de 42.138). [7][8][9] Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [10][11][12] Não recebido: 10,0% dos comentários (4.202 de 42.138). [13][14][15]"
+    }
+  ],
+  "counting": [
+    {
+      "question": "Quais são os principais problemas relatados pelos clientes?",
+      "noticed": "none",
+      "answer": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [1][2][3] Não recebido: 10,0% dos comentários (4.202 de 42.138). [4][5][6] Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). Alguns relatam que o produto veio com defeito ou quebrado. [7][8][9] Pedido incompleto: 6,8% dos comentários (2.849 de 42.138). Há relatos de que o pedido chegou incompleto ou faltando itens. [10][11][12] Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). Outros mencionam que a entrega demorou mais do que o esperado. [13][14][15]"
+    },
+    {
+      "question": "Quais reclamações relacionadas à entrega aparecem com maior frequência?",
+      "noticed": "none",
+      "answer": "Não recebido: 10,0% dos comentários (4.202 de 42.138). Há clientes que dizem que o produto ainda não chegou. [1][2][3] Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). Outros comentam que a entrega demorou ou passou do prazo. [4][5][6]"
+    },
+    {
+      "question": "O que os clientes mais elogiam em suas experiências de compra?",
+      "noticed": "none",
+      "answer": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138). Há clientes que elogiaram a qualidade do produto e disseram que é bonito. [1][2][3] Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138). Outros clientes recomendaram tanto o produto quanto a loja. [4][5][6] Elogio à entrega: 28,8% dos comentários (12.131 de 42.138). Alguns clientes também destacaram que a entrega foi rápida e chegou antes do prazo. [7][8][9]"
+    },
+    {
+      "question": "Quais problemas são relatados por clientes insatisfeitos?",
+      "noticed": "none",
+      "answer": "Há clientes que relatam que não receberam a compra ou tiveram atrasos na entrega. [1][4][8] Alguns dizem que o produto chegou com defeito ou não confere com o pedido feito. [3][6][7] Existem relatos de produtos falsos vendidos e equipamentos que param de funcionar logo após a formatação. [12] Há clientes que expressam insatisfação geral sem detalhar o motivo específico do problema. [5][9][11]"
+    },
+    {
+      "question": "Existem padrões recorrentes nas avaliações relacionadas à qualidade dos produtos?",
+      "noticed": "none",
+      "answer": "Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). Há clientes que dizem que o produto chegou quebrado. Alguns comentários mencionam que a embalagem não foi feita corretamente. Outros clientes reclamam que o material do produto não é bom. [1][2][3]"
+    },
+    {
+      "question": "Quais aspectos da experiência de compra são mais elogiados pelos clientes?",
+      "noticed": "none",
+      "answer": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138). Há clientes que elogiam a qualidade e o visual do produto. [1][2][3] Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138). Outros clientes destacam que a loja é recomendada. [4][5][6] Elogio à entrega: 28,8% dos comentários (12.131 de 42.138). Alguns mencionam também que a entrega foi rápida e chegou antes do prazo. [7][8][9]"
+    },
+    {
+      "question": "Quais padrões podem ser identificados nas avaliações de clientes insatisfeitos?",
+      "noticed": "none",
+      "answer": "Não recebido: 33,1% dos comentários (3.586 de 10.845). [1][2][3] Atendimento, troca ou reembolso: 32,5% dos comentários (3.525 de 10.845). [4][5][6] Pedido incompleto: 17,9% dos comentários (1.944 de 10.845). Alguns clientes dizem que receberam apenas parte do pedido ou que faltaram itens na caixa. [7][8][9] Defeito, avaria ou baixa qualidade: 16,9% dos comentários (1.829 de 10.845). Existem avaliações em que o produto chegou quebrado ou com defeito e não funciona. [10][11][12] Errado ou diferente do anunciado: 16,0% dos comentários (1.730 de 10.845). Há relatos de clientes que receberam um produto diferente do que foi comprado ou da foto. [13][14][15]"
+    },
+    {
+      "question": "Quais são os principais problemas relatados nas avaliações com nota baixa?",
+      "noticed": "none",
+      "answer": "Não recebido: 33,1% dos comentários (3.586 de 10.845). [1][2][3] Atendimento, troca ou reembolso: 32,5% dos comentários (3.525 de 10.845). [4][5][6] Pedido incompleto: 17,9% dos comentários (1.944 de 10.845). Alguns relatam que não receberam o pedido completo e faltaram itens na caixa. [7][8][9] Defeito, avaria ou baixa qualidade: 16,9% dos comentários (1.829 de 10.845). Outros mencionam que o produto veio quebrado ou com defeito de funcionamento. [10][11][12] Errado ou diferente do anunciado: 16,0% dos comentários (1.730 de 10.845). Há relatos de que chegou um item diferente do que foi comprado ou da foto. [13][14][15]"
+    },
+    {
+      "question": "O que os clientes mais elogiam na categoria de beleza e saúde?",
+      "noticed": "none",
+      "answer": "Elogio à loja ou geral: 33,1% dos comentários (1.161 de 3.511). Há clientes que recomendam a loja e o produto. [1][2] Elogio ao produto: 27,0% dos comentários (948 de 3.511). Alguns dizem que o produto é bom e de qualidade. Outros mencionam apenas a boa qualidade do item. [4][5][6]"
+    },
+    {
+      "question": "Quais temas aparecem nas avaliações de pedidos entregues com atraso?",
+      "noticed": "none",
+      "answer": "Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). Há clientes que mencionam que a entrega passou do prazo. Outros comentam sobre um prazo de entrega demorado. Também há relatos de que a entrega demorou demais. [1][2][3]"
+    },
+    {
+      "question": "Qual é a reclamação mais comum em telefonia?",
+      "noticed": "none",
+      "answer": "Defeito, avaria ou baixa qualidade: 10,1% dos comentários (190 de 1.882). [1][2][3] Atendimento, troca ou reembolso: 9,7% dos comentários (183 de 1.882). Há quem mencione falta de comunicação e ausência de atualização do status do pedido. [6] Errado ou diferente do anunciado: 8,9% dos comentários (168 de 1.882). Alguns clientes reclamam de receber um produto diferente do anunciado ou da cor pedida. [7][8][9] Não recebido: 8,6% dos comentários (162 de 1.882). [10][11][12] Atraso ou demora: 6,7% dos comentários (126 de 1.882). [13][14][15]"
+    },
+    {
+      "question": "Quantos clientes da Bahia reclamam de pedido não recebido?",
+      "noticed": "warned",
+      "answer": "Não recebido: 12,5% dos comentários (213 de 1.702). [1][2][3]"
+    },
+    {
+      "question": "Qual é a maior dor de cabeça dos nossos clientes hoje, pelo que eles escrevem?",
+      "noticed": "none",
+      "answer": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138). [1][2][3] Não recebido: 10,0% dos comentários (4.202 de 42.138). [4][5][6] Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138). Outros relatam que o item veio quebrado ou com defeito. [7][8][9] Pedido incompleto: 6,8% dos comentários (2.849 de 42.138). Há relatos de que chegou apenas parte do pedido ou faltou um item. [10][11][12] Atraso ou demora: 6,4% dos comentários (2.693 de 42.138). Alguns mencionam que a entrega demorou muito mais do que o esperado. [13][14][15]"
+    },
+    {
+      "question": "Quantos clientes contam que receberam só uma parte do que compraram?",
+      "noticed": "none",
+      "answer": "Pedido incompleto: 6,8% dos comentários (2.849 de 42.138). Há clientes que afirmam que o pedido chegou com apenas parte dos itens. Outros relatam que o produto foi entregue faltando um item específico. [1][2][3]"
+    },
+    {
+      "question": "O que mais rende elogio pra gente?",
+      "noticed": "none",
+      "answer": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138). Há clientes que elogiaram a qualidade do produto. Alguns clientes gostaram da aparência bonita do item. [1][2][3] Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138). Há clientes que recomendam tanto a loja quanto o produto. [4][5][6] Elogio à entrega: 28,8% dos comentários (12.131 de 42.138). Outros elogiaram a rapidez na entrega e no prazo. [7][8][9]"
+    },
+    {
+      "question": "Em telefonia, quais problemas mais se repetem entre os clientes insatisfeitos?",
+      "noticed": "none",
+      "answer": "Atendimento, troca ou reembolso: 26,3% dos comentários (127 de 483). Há clientes que reclamam de falta de comunicação e ausência de atualização sobre o pedido. [2] Não recebido: 25,7% dos comentários (124 de 483). [4][5][6] Errado ou diferente do anunciado: 24,6% dos comentários (119 de 483). Alguns compradores dizem que receberam um item diferente do anunciado ou da cor esperada. [7][8][9] Defeito, avaria ou baixa qualidade: 24,0% dos comentários (116 de 483). [10][11][12] Pedido incompleto: 14,1% dos comentários (68 de 483). [13][14][15]"
+    },
+    {
+      "question": "Dos clientes que receberam fora do prazo e mesmo assim deram nota alta, o que eles mais elogiam?",
+      "noticed": "none",
+      "answer": "Há clientes que elogiaram a qualidade do produto apesar do atraso. [3][5][6][9] Outros mencionam que o produto chegou em perfeito estado ou conforme descrito. [4][10] Alguns clientes recomendaram a compra citando que valeu a pena mesmo com o atraso. [5][7][9] Há quem diga que o produto é perfeito e merece recomendação. [9]"
+    },
+    {
+      "question": "Quais foram as queixas mais comuns de quem comprou em maio e junho de 2018?",
+      "noticed": "none",
+      "answer": "Atendimento, troca ou reembolso: 8,2% dos comentários (476 de 5.830). Há clientes que reclamam do atendimento ruim e da falta de contato por parte da empresa. [1][2][3] Defeito, avaria ou baixa qualidade: 7,5% dos comentários (435 de 5.830). Alguns compradores disseram que o produto chegou quebrado ou com defeito. [4][5][6] Pedido incompleto: 6,5% dos comentários (380 de 5.830). [7][8][9] Não recebido: 6,3% dos comentários (369 de 5.830). [10][11][12] Errado ou diferente do anunciado: 6,2% dos comentários (360 de 5.830). Há relatos de produtos errados enviados, como modelos diferentes do solicitado ou itens diversos da foto. [13][14][15]"
+    }
+  ]
+}

@@ -28,6 +28,7 @@ STYLE = """<style>
 .block-container button p {white-space: normal; text-align: left;}
 [class*="st-key-evidence-"] {border-left: 3px solid #c9d3df; padding-left: 1rem; gap: .25rem;}
 [class*="st-key-evidence-"] [data-testid="stText"] {font-family: inherit; white-space: pre-wrap;}
+[data-testid="InputInstructions"] {display: none;}
 </style>"""
 
 
@@ -130,6 +131,7 @@ def show_frequency(answer: Answer) -> None:
 
 
 def show_evidence(evidence: pd.DataFrame, cited: set[int]) -> None:
+    """Marca os que ficaram de fora da resposta. Na recusa, nenhum foi citado e a marca sai."""
     for number, row in evidence.iterrows():
         details = [
             f"nota {row['score']}",
@@ -146,7 +148,7 @@ def show_evidence(evidence: pd.DataFrame, cited: set[int]) -> None:
         if pd.notna(row["relevance"]):
             ranks.append(f"relevância {row['relevance']:.2f}".replace(".", ","))
         with st.container(key=f"evidence-{number}"):
-            st.markdown(f"**[{number}]** {'' if number in cited else '(não citado) '}")
+            st.markdown(f"**[{number}]** {'(não citado)' if cited and number not in cited else ''}")
             st.text(row["text"])
             st.caption("  \n".join(" · ".join(line) for line in (details, ranks) if line))
 
@@ -156,13 +158,15 @@ def describe_plan(answer: Answer) -> str:
         return "Entendi como pergunta de contagem. Contei os temas de cada comentário."
     if answer.plan.kind == "reports":
         return f"Entendi como pedido de relatos. Busquei por “{answer.plan.search}”."
-    return "Entendi que os comentários não têm como responder."
+    return "Essa pergunta não é sobre o que os clientes escrevem."
 
 
 def show_answer(answer: Answer) -> None:
     st.caption(describe_plan(answer))
     if answer.refusal:
         st.warning(answer.text)
+    elif answer.warning:
+        st.warning(answer.warning)
     for statement in answer.statements:
         references = " ".join(f"**[{n}]**" for n in statement.evidence)
         count = f"**{statement.count}** " if statement.count else ""
@@ -173,7 +177,7 @@ def show_answer(answer: Answer) -> None:
         show_frequency(answer)
     if not answer.evidence.empty:
         st.subheader(
-            "Comentários encontrados" if answer.refusal else "Comentários usados na resposta"
+            "Comentários encontrados" if answer.refusal else "Comentários que o sistema leu"
         )
         show_evidence(answer.evidence, {n for s in answer.statements for n in s.evidence})
     if answer.context:
@@ -201,7 +205,7 @@ def main() -> None:
         column.button(example, on_click=request, args=(example,), type="tertiary")
     with st.form("ask", border=False):
         left, right = st.columns([6, 1], vertical_alignment="bottom")
-        typed = left.text_input("Pergunta", key="question")
+        typed = left.text_input("Pergunta", key="question", max_chars=500)
         if right.form_submit_button("Perguntar", type="primary", width="stretch") and typed.strip():
             state.pending = (typed.strip(), None)
     if pending := state.pop("pending", None):

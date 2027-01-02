@@ -32,8 +32,8 @@ def table(head: list[str], rows: list[tuple], style: str = "") -> str:
 
 def cover() -> str:
     return """<h1 style="margin-top:230px">Voz do cliente</h1>
-<p class="lead">O gestor pergunta em português. A resposta vem do que os clientes escreveram, com
-os comentários ao lado para conferir.</p>
+<p class="lead">O gestor pergunta em português. A resposta vem do que os clientes escreveram, e
+os comentários ficam logo abaixo para conferir.</p>
 <p class="muted" style="margin-top:60px">Tech Challenge, fase 4 · FIAP Pós-Tech AI Scientist</p>"""
 
 
@@ -57,7 +57,7 @@ def knowledge_base() -> str:
     rows = [
         ("Seleção", "Entram as avaliações com texto. As outras contam só nos totais por nota."),
         ("Limpeza", "Corrijo espaços e caracteres. Acentos e “não” ficam, porque mudam o sentido."),
-        ("Dados ausentes", "Não invento valor. Produto sem categoria fica marcado assim."),
+        ("Dados ausentes", "Não invento valor. O produto aparece como “sem categoria”."),
         ("Divisão", "Uma avaliação é um documento. Os textos são curtos demais para dividir."),
         ("Repetidos", "Contam na frequência, mas aparecem uma vez só entre as provas."),
         ("Dados do pedido", "Nota, data, categoria, estado e situação da entrega viram filtros."),
@@ -115,7 +115,7 @@ def search() -> str:
     filtered = data["test_with_filters"]
     with_filters = filtered["hybrid_rerank"]["precision"]["mean"] * 10
     without = filtered["hybrid_rerank_unfiltered"]["precision"]["mean"] * 10
-    return f"""<h2>Juntar as duas buscas traz mais comentários úteis</h2>
+    return f"""<h2>Juntar as buscas e reordenar traz mais comentários úteis</h2>
 <p class="muted">De cada 10 comentários trazidos, quantos ajudam a responder. 25 perguntas de
 teste; o traço é a margem de erro.</p>
 <div class="split" style="margin-top:30px">
@@ -126,8 +126,8 @@ sem ela.</p></div>
 <div class="card"><b>Os filtros fazem diferença</b><p>O cliente quase nunca escreve o estado ou a
 categoria. Isso vem do pedido.</p>
 <p style="margin-top:18px"><span class="big">{decimal(without)} → {decimal(with_filters)}</span></p>
-<p>úteis em cada 10, sem e com filtros, em 7 perguntas e sem reescrita. Comentário de outro estado
-ou categoria conta como erro.</p></div></div>"""
+<p>úteis em cada 10: primeiro sem filtro, depois com filtro. Foram 7 perguntas, sem reescrever.
+Comentário de outro estado ou categoria conta como erro.</p></div></div>"""
 
 
 def topics() -> str:
@@ -150,8 +150,8 @@ def topics() -> str:
         for code, name in names.items()
     ]
     return f"""<h2>Para contar, o sistema marcou o tema dos 42 mil comentários</h2>
-<p class="muted">Nota F1 em 200 comentários de teste. Ela junta acerto e cobertura, e 1 é
-perfeito.</p>
+<p class="muted">Nota F1 média de nove temas, em 200 comentários de teste. Ela junta acerto e
+cobertura, e 1 é perfeito.</p>
 <div class="clear" style="margin-top:40px">
 {bars(rows, "F1 de cada forma de marcar temas", 960)}</div>
 <p class="clear" style="margin-top:44px">Testei quatro formas com os mesmos comentários. Escolhi a
@@ -232,26 +232,30 @@ def findings() -> str:
         for t in rows
     ]
     scores = data["scores_by_delivery"]
+    praise = {t["topic"]: percent(t["share"], 0) for t in data["topics"]}
+    service = low["on_time_topics"]["service_or_refund"]["share"]
     return f"""<h2>A nota baixa aparece junto do atraso, mas ele não explica tudo</h2>
 <p class="muted">Temas nos {thousands(low["comments"])} comentários de nota 1 ou 2. Um comentário
 pode ter mais de um tema.</p>
 <div class="split" style="margin-top:30px">
-<div>{bars(chart, "Temas nas notas 1 e 2", 880, 370)}</div>
+<div>{bars(chart, "Temas nas notas 1 e 2", 880, 370)}
+<p style="margin-top:34px"><b>E os elogios?</b> Em toda a base, {praise["praise_product"]} dos
+comentários elogiam o produto, {praise["praise_store"]} a loja e {praise["praise_delivery"]} a
+entrega.</p></div>
 <div><p class="big">{percent(scores["on_time"]["low_scores"], 0)} →
-{percent(scores["late"]["low_scores"], 0)}</p><p>das avaliações têm nota 1 ou 2: a primeira taxa é
-no prazo, a segunda é com atraso</p>
+{percent(scores["late"]["low_scores"], 0)}</p><p>das avaliações têm nota 1 ou 2: primeiro, as de
+pedidos no prazo, e depois, as de pedidos atrasados</p>
 <p class="big" style="margin-top:36px">{percent(low["on_time"], 0)}</p><p>das notas 1 e 2 são de
-pedidos que chegaram no prazo, porque eles são a maioria</p></div></div>"""
+pedidos que chegaram no prazo, porque eles são a maioria. Neles, a maior queixa é o atendimento
+({percent(service, 0)})</p></div></div>"""
 
 
 def limits() -> str:
-    data = report("topics")["llm_by_topic"]
     check = report("search")["judge_check"]
-    service = next(t for t in data if t["topic"] == "service_or_refund")
     rows = [
         (
             "A busca sozinha não sabia contar",
-            "Separei perguntas de contagem e de relato.",
+            "Separei perguntas de contagem e de relato. Se a conta não responde, a tela avisa.",
         ),
         (
             "O modelo escrevia “muitos clientes”",
@@ -267,67 +271,83 @@ def limits() -> str:
             f"{percent(check['same'], 0)}.",
         ),
     ]
-    return f"""<h2>O que deu trabalho e o que ainda é limite</h2>
+    return f"""<h2>O que deu trabalho e o que ainda falta</h2>
 <div class="clear">{table(["Desafio", "Decisão"], rows, "roomy")}</div>
-<p class="clear" style="margin-top:28px"><b>Limites.</b> Os comentários são de 2016 a 2018. Os
-rótulos e as notas dos testes foram feitos por IA, e falta a revisão de pessoas. No tema
-“atendimento”, {percent(service["precision"], 0)} do que o sistema marca está certo. Os números
-mostram o que aparece junto, e não a causa.</p>"""
+<p class="clear" style="margin-top:28px"><b>Limites.</b> O sistema só conta os temas da lista
+e não compara grupos, como dois estados. Os rótulos e as notas dos testes foram feitos por IA, e
+ninguém revisou ainda. Atraso e nota baixa andam juntos, mas isso não prova a causa.</p>"""
 
 
-def seller_part(data: dict, topic: str, category: str) -> tuple[int, int]:
-    """Casos do maior vendedor da categoria e total de casos dela."""
-    rows = data["categories"][topic]["above_average"]
-    row = next(r for r in rows if r["category"] == category)
-    return row["top_seller"]["comments"], row["comments"]
+def heavy_sellers(data: dict) -> dict[str, dict]:
+    """Categorias em que o maior vendedor tem pelo menos o dobro da taxa dos outros."""
+    found = {}
+    for topic, part in data["categories"].items():
+        for row in part["above_average"]:
+            top, others = row["top_seller"], row["without_top_seller"]["share"]
+            share = top["comments"] / top["total"]
+            if share >= 2 * others:
+                found[row["category"]] = {
+                    "topic": topic,
+                    "comments": top["comments"],
+                    "total": top["total"],
+                    "share": share,
+                    "others": others,
+                }
+    return found
 
 
 def recommendations() -> str:
     data = report("management")
     timing, low, peak = data["not_received_timing"], data["low_scores"], data["late_peak"]
     scores = data["scores_by_delivery"]
-    chairs, all_chairs = seller_part(data, "defect_or_quality", "moveis_escritorio")
-    wrong, all_wrong = seller_part(data, "wrong_item", "eletrodomesticos")
+    sellers = heavy_sellers(data)
+    assert set(sellers) == {
+        "relogios_presentes",
+        "eletrodomesticos",
+        "moveis_decoracao",
+        "ferramentas_jardim",
+    }
+    watches = sellers["relogios_presentes"]
     rows = [
         (
             "1",
             "Atendimento",
             "Avisar o cliente no dia em que o prazo vence, antes de pedir a avaliação.",
-            f"Nos atrasados, quem avalia antes de receber dá "
-            f"{decimal(scores['late_before_arrival']['mean_score'])}. Quem avalia depois dá "
-            f"{decimal(scores['late_after_arrival']['mean_score'])}.",
+            f"Com atraso, a nota média é {decimal(scores['late_before_arrival']['mean_score'])} "
+            f"antes de receber e {decimal(scores['late_after_arrival']['mean_score'])} depois.",
         ),
         (
             "2",
             "Gestão de vendedores",
-            "Cobrar um plano de dois vendedores: um de móveis de escritório e um de "
-            "eletrodomésticos.",
-            f"Um tem {chairs} dos {all_chairs} defeitos da categoria. O outro, {wrong} dos "
-            f"{all_wrong} produtos errados.",
+            "Pedir um plano a quatro vendedores: de relógios, eletrodomésticos, decoração e "
+            "jardim.",
+            f"Têm ao menos o dobro de queixas dos outros da categoria. Em relógios, "
+            f"{percent(watches['share'], 0)} contra {percent(watches['others'], 0)}.",
         ),
         (
             "3",
             "Logística",
             "Conferir com a transportadora as entregas que o cliente diz não ter recebido.",
-            f"Até {thousands(timing['on_time']['after_delivery'])} comentários a conferir, em "
-            "pedidos dados como entregues no prazo.",
+            f"São até {thousands(timing['on_time']['after_delivery'])} casos em pedidos dados como "
+            "entregues no prazo.",
         ),
         (
             "4",
             "Atendimento",
             "Dar prazo de resposta e avisar o cliente até resolver.",
-            f"O tema está em {percent(low['service_topic'])} dos comentários de nota 1 e 2.",
+            f"O tema está em cerca de {percent(low['service_topic'], 0)} dos comentários de nota "
+            "1 e 2.",
         ),
         (
             "5",
             "Logística",
-            "Preparar um plano para os meses de pico, começando pelo Rio de Janeiro.",
+            "Descobrir o que travou as entregas no fim de 2017, começando pelo Rio.",
             f"De novembro a março, o Rio teve {percent(peak['rio_in_peak']['share'], 0)} de "
             f"atraso, e o resto do país, {percent(peak['others_in_peak']['share'], 0)}.",
         ),
     ]
-    return f"""<h2>O que eu faria primeiro, e com qual prova</h2>
-<div class="clear">{table(["", "Quem", "O que fazer", "Prova"], rows, "actions")}</div>"""
+    return f"""<h2>O que eu faria primeiro, e por quê</h2>
+<div class="clear">{table(["", "Quem", "O que fazer", "Por quê"], rows, "actions")}</div>"""
 
 
 SLIDES = [

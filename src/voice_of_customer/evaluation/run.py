@@ -151,10 +151,37 @@ def run_challenge() -> None:
     save("challenge", {"median_seconds": times[len(times) // 2], "answers": records})
 
 
+def run_hard() -> None:
+    """Perguntas que a contagem de temas não sabe responder: o sistema recusa ou avisa?
+
+    Confere também se o aviso aparece à toa nas perguntas de contagem que ele sabe responder.
+    """
+    from voice_of_customer.assistant.load import load_assistant
+
+    assistant = load_assistant()
+
+    def reaction(question: str) -> dict:
+        answer = assistant.ask(question)
+        noticed = "refused" if answer.refusal else "warned" if answer.warning else "none"
+        return {"question": question, "noticed": noticed, "answer": answer.text}
+
+    hard = json.loads(paths.HARD_QUESTIONS.read_text(encoding="utf-8"))
+    counting = [q.text for q in load_questions() if q.kind == "frequency"]
+    groups = {"hard": [reaction(q) for q in hard], "counting": [reaction(q) for q in counting]}
+    summary = {
+        name: {"total": len(rows)}
+        | {kind: sum(r["noticed"] == kind for r in rows) for kind in ("refused", "warned", "none")}
+        for name, rows in groups.items()
+    }
+    print(summary)
+    save("hard", {"summary": summary, **groups})
+
+
 EVALUATIONS = {
     "topics": run_topics,
     "search": run_search,
     "limits": run_limits,
     "answers": run_answers,
     "challenge": run_challenge,
+    "hard": run_hard,
 }

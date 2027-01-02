@@ -3,7 +3,12 @@ import json
 import pytest
 from test_topics import LABELS
 
-from voice_of_customer.assistant.answer import Assistant, check_statements, without_quantity
+from voice_of_customer.assistant.answer import (
+    Assistant,
+    check_statements,
+    outside_period,
+    without_quantity,
+)
 from voice_of_customer.assistant.question import plan_question
 from voice_of_customer.llm import ChatModel
 from voice_of_customer.retrieval.hybrid import HybridSearch
@@ -88,6 +93,29 @@ def test_frequency_numbers_come_from_the_count(documents, vector):
     assert "Elogio" not in answer.text
     for statement in answer.statements:
         assert set(statement.evidence) <= set(answer.evidence.index)
+
+
+def test_count_warns_when_it_may_not_answer(documents, vector):
+    question, plan = "Qual a nota média?", {"kind": "frequency"}
+    answer = build(documents, vector, FakeModel(plan=plan)).ask(question)
+    assert answer.warning and answer.statements and answer.refusal is None
+    model = FakeModel(plan=plan, answer={"supported": True, "statements": []})
+    assert build(documents, vector, model).ask(question).warning == ""
+
+
+@pytest.mark.parametrize(
+    ("question", "outside"),
+    [
+        ("Quais os problemas em 2023?", True),
+        ("E as reclamações de 2015?", True),
+        ("Compare 2018 com o ano 2019", False),
+        ("E em 2017?", False),
+        ("Produto de 2000 reais veio com defeito?", False),
+        ("O que dizem da entrega?", False),
+    ],
+)
+def test_year_outside_the_data_is_noticed(question, outside):
+    assert outside_period(question) is outside
 
 
 @pytest.mark.parametrize(

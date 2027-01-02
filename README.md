@@ -20,6 +20,7 @@ não responde.
 | "Quais são os principais problemas?" | Conta os temas em todos os comentários e mostra exemplos |
 | "Qual foi o lucro em 2018?" | Recusa: comentário de cliente não fala disso |
 | "O que acham de pagar com Pix?" | Recusa: não há comentário sobre o assunto |
+| "Qual a nota média do Ceará?" | Mostra a contagem de temas, com um aviso de que ela pode não responder |
 
 As perguntas de contagem têm um caminho próprio porque a busca traz só 12 comentários. Isso mostra o
 que dizem sobre um assunto, mas não mede qual problema é o mais comum entre 42 mil.
@@ -60,7 +61,7 @@ Tudo roda no próprio computador. Nenhum comentário sai dele.
 
 | Escolha | Motivo |
 | --- | --- |
-| BGE-M3 nos embeddings | Entende português e acertou mais que o MiniLM: 0,764 contra 0,668 de precisão. Não testei um modelo só de português, como o BERTimbau |
+| BGE-M3 nos embeddings | Entende português e ordenou melhor que o MiniLM: nDCG de 0,723 contra 0,598. Não testei um modelo só de português, como o BERTimbau |
 | ChromaDB | Guarda os vetores em disco, roda sem servidor e filtra pelos dados do pedido na própria busca. Usa cosseno, com índice HNSW |
 | BM25 junto com embeddings | Um acha o termo exato, e o outro acha a mesma ideia em outras palavras |
 | Qwen 3.5 9B na resposta | Cabe na placa de 16 GB com os outros modelos e devolve a resposta em um formato fixo. Não comparei com outro modelo |
@@ -115,7 +116,8 @@ funcionam como filtros, aplicados antes das duas buscas.
 ### Busca
 
 25 perguntas de teste. Precisão@10 é a parte útil entre os 10 primeiros comentários. Recall@10 é a
-parte dos comentários úteis conhecidos que apareceu. nDCG@10 também dá valor à ordem.
+parte dos comentários úteis conhecidos que apareceu. nDCG@10 também dá valor à ordem. O recall parece
+baixo porque há de 11 a 41 comentários úteis por pergunta e só 10 vagas: o máximo seria 0,47.
 
 | Busca | Precisão@10 | Recall@10 | nDCG@10 |
 | --- | ---: | ---: | ---: |
@@ -138,8 +140,9 @@ parte dos comentários úteis conhecidos que apareceu. nDCG@10 também dá valor
 ### Temas
 
 Quatro formas de marcar temas foram comparadas em 200 comentários de teste. O F1 junta acerto e
-cobertura, e 1 é perfeito. O agrupamento é um K-means sobre os embeddings, e o classificador é uma
-regressão logística. O modelo de linguagem recebe só a lista de temas e as regras.
+cobertura, e 1 é perfeito. O valor é a média de nove temas, sem o "outro". O agrupamento é um K-means
+sobre os embeddings, e o classificador é uma regressão logística. O modelo de linguagem recebe só a
+lista de temas e as regras.
 
 | Forma | F1 |
 | --- | ---: |
@@ -150,7 +153,8 @@ regressão logística. O modelo de linguagem recebe só a lista de temas e as re
 
 ### Respostas
 
-As 24 perguntas inéditas só foram usadas depois que o sistema ficou pronto.
+As 24 perguntas inéditas só foram usadas depois que o sistema ficou pronto. Quem escreveu foi outra
+IA, que não leu o código.
 
 | Medida | 24 inéditas | 49 de teste |
 | --- | ---: | ---: |
@@ -169,6 +173,9 @@ na tela, e o gestor pode corrigir e refazer a busca. Os intervalos de cada medid
 
 As 17 perguntas citadas no enunciado também foram respondidas, e estão em
 [challenge.json](reports/challenge.json). A resposta típica leva cerca de 4 segundos.
+
+Também testei 22 perguntas que a contagem de temas não sabe responder, como comparar dois estados. O
+sistema recusou 3 e avisou nas outras 19. O resultado está em [hard.json](reports/hard.json).
 
 ## Exemplos de respostas
 
@@ -192,7 +199,7 @@ os comentários, que a tela mostra logo abaixo.
 
 **O que acham de comprar pela assistente de voz?**
 
-- Encontrei poucos comentários parecidos, e eles não bastam para responder com segurança.
+- Os comentários que encontrei não bastam para responder com segurança.
 
 **Quanto a empresa gastou com propaganda?**
 
@@ -202,15 +209,19 @@ os comentários, que a tela mostra logo abaixo.
 
 1. **Avisar o cliente no dia em que o prazo vence, antes de pedir a avaliação.** Nos pedidos
    atrasados, quem avalia antes de receber dá nota média 1,66. Quem avalia depois dá 3,72.
-2. **Cobrar um plano de dois vendedores.** Um tem 88 dos 115 casos de defeito em móveis de
-   escritório. O outro tem 34 dos 36 casos de produto errado em eletrodomésticos.
+2. **Pedir um plano a quatro vendedores.** São os de relógios, eletrodomésticos, decoração e
+   ferramentas de jardim. Cada um tem pelo menos o dobro de queixas dos outros da sua categoria. Em
+   relógios, 17,0% dos comentários dele falam de defeito, contra 5,9% dos outros.
 3. **Conferir as entregas que o cliente diz não ter recebido.** São até 1.127 comentários em pedidos
    registrados como entregues no prazo.
-4. **Dar prazo de resposta no atendimento.** O tema está em 32,5% dos comentários de nota 1 e 2.
-5. **Preparar um plano para os meses de pico.** De novembro de 2017 a março de 2018, 26,2% das
-   entregas no Rio atrasaram, contra 9,6% no resto do país.
+4. **Dar prazo de resposta no atendimento.** O tema está em cerca de 32% dos comentários de nota 1 e
+   2, e é a maior queixa nos pedidos entregues no prazo.
+5. **Descobrir o que travou as entregas entre novembro de 2017 e março de 2018.** No Rio, 26,2%
+   atrasaram, contra 9,6% no resto do país. No começo de 2017, isso não aconteceu.
 
-Os números mostram o que aparece junto, e não a causa. Os detalhes estão no
+E os elogios? Em toda a base, 30% dos comentários elogiam o produto, 29% a loja e 29% a entrega.
+
+Atraso e nota baixa aparecem juntos, mas isso não prova que um causa o outro. Os detalhes estão no
 [relatório](docs/relatorio.pdf) e em [management.json](reports/management.json).
 
 ## Como executar
@@ -251,6 +262,7 @@ uv run voc evaluate search
 uv run voc evaluate limits
 uv run voc evaluate answers
 uv run voc evaluate challenge
+uv run voc evaluate hard
 uv run voc analyze
 ```
 
@@ -289,10 +301,12 @@ uv run pytest
 ## Limites
 
 - Os comentários são de 2016 a 2018.
-- Os rótulos dos temas e as notas das medidas foram feitos por IA. Falta a revisão de pessoas.
+- Os rótulos dos temas e as notas das medidas foram feitos por IA. Ninguém revisou ainda.
+- O sistema só conta os temas da lista. Ele não compara grupos nem períodos.
+- O filtro vai só até o estado. Uma pergunta sobre Curitiba usa o Paraná inteiro.
 - O tema "atendimento" é o que mais erra: de cada 10 comentários marcados, cerca de 7 estão certos.
-- O avaliador também erra. Ele deu nota máxima a uma frase que trocou quem avisou quem.
-- O sistema mostra o que os clientes contam. Ele não prova a causa de um problema.
+- O avaliador também erra. Ele deu nota máxima a uma frase errada: ela dizia que a loja foi avisada do
+  atraso, quando foi o cliente que ligou e soube.
 
 ### Segurança e dados pessoais
 
