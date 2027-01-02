@@ -1,0 +1,4346 @@
+{
+  "judge": "gemma4:12b",
+  "summary": {
+    "dev": {
+      "questions": 23,
+      "kind_ok": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "filters_ok": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "refused_no_evidence": "3/4",
+      "refused_out_of_scope": "4/4",
+      "refused_by_mistake": "0/15",
+      "statements": 59,
+      "fully_supported": {
+        "mean": 0.949,
+        "low": 0.897,
+        "high": 1.0
+      },
+      "unsupported": 0,
+      "useful": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      }
+    },
+    "test": {
+      "questions": 49,
+      "kind_ok": {
+        "mean": 0.97,
+        "low": 0.909,
+        "high": 1.0
+      },
+      "filters_ok": {
+        "mean": 0.788,
+        "low": 0.636,
+        "high": 0.909
+      },
+      "refused_no_evidence": "8/8",
+      "refused_out_of_scope": "8/8",
+      "refused_by_mistake": "1/33",
+      "statements": 109,
+      "fully_supported": {
+        "mean": 0.908,
+        "low": 0.846,
+        "high": 0.963
+      },
+      "unsupported": 1,
+      "useful": {
+        "mean": 0.906,
+        "low": 0.781,
+        "high": 1.0
+      }
+    },
+    "final": {
+      "questions": 24,
+      "kind_ok": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "filters_ok": {
+        "mean": 0.857,
+        "low": 0.643,
+        "high": 1.0
+      },
+      "refused_no_evidence": "4/5",
+      "refused_out_of_scope": "5/5",
+      "refused_by_mistake": "1/14",
+      "statements": 45,
+      "fully_supported": {
+        "mean": 0.889,
+        "low": 0.791,
+        "high": 0.976
+      },
+      "unsupported": 1,
+      "useful": {
+        "mean": 0.846,
+        "low": 0.615,
+        "high": 1.0
+      }
+    }
+  },
+  "answers": [
+    {
+      "id": "r01",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que os clientes relatam sobre problemas relacionados à entrega?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que tiveram problemas com a entrega e ainda não receberam todos os produtos.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que o produto não chegou após haver algum problema no envio.",
+          "evidence": [
+            2,
+            6,
+            8,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros relatam apenas demora na entrega do produto.",
+          "evidence": [
+            5,
+            7,
+            9,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem afirme que essa compra não foi bem sucedida por causa dos problemas de envio.",
+          "evidence": [
+            4
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "4589b661245306b0f4ce2ee972bbf1ab",
+        "3bd4d54b892bc57bde9b9b6bbd63e080",
+        "daa6deed220cd3beeb7bfe4648a6a912",
+        "27bb48e9d6189b09e21b69b62f8c4097",
+        "35d70a9ae74fa7c6bc01125f3ef0f04b",
+        "8dda0b425abc1dff16f4f1d295f80c3e",
+        "0fc42b14539f4177f534382d69d82d3c",
+        "20787e5ce2d5175a20135e52e3a701e8",
+        "c0ea8675636ac591666a0c6298a2b5da",
+        "ebc75dc1e5f1aab722d127a0847be818",
+        "eef257db1ec8d36de355d272048eb3e7",
+        "1bf2b9a92e76901b24965acd9cf95e66"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r02",
+      "split": "test",
+      "kind": "reports",
+      "question": "Quais avaliações sustentam a conclusão de que existem problemas recorrentes relacionados ao prazo de entrega?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que relatam atrasos na entrega.",
+          "evidence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que a demora com a entrega é um problema.",
+          "evidence": [
+            7,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentários indicam prazos de entrega demorados.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem esteja aguardando a entrega e afirme que ela está em atraso.",
+          "evidence": [
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "048f89d5550f6d495dbfb726b23ba2a1",
+        "86cb30e96939f06396356768082e8c97",
+        "06de6ba90c81c318f9f08196c369ded5",
+        "0dc86297eca13a173eb181c0d47ceb66",
+        "4ca57be78a2cfd23b8b341521800054f",
+        "adc92c58a60ad8ab3a9bb76476dc320d",
+        "35d70a9ae74fa7c6bc01125f3ef0f04b",
+        "65e3d04aef73660b0b2145ef3d5762cd",
+        "7eaac7481400e495ddfc2f5398aba896",
+        "0fc42b14539f4177f534382d69d82d3c",
+        "cc7aa30132ae7195c15ac60a6d96f63d",
+        "364e74a2d89a35fa3fad2beaf96d8f17"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r03",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que os clientes dizem sobre a embalagem dos produtos?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que elogiam o produto por estar bem embalado.",
+          "evidence": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Algumas pessoas acham que a embalagem poderia ser melhor ou não gostaram dela.",
+          "evidence": [
+            4,
+            5,
+            10,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "cedb92a344fff7ba05e4b6f812231234",
+        "804105bc209a47162a1dbf0911b3240a",
+        "3d70b1b461aab947083d20ce859433af",
+        "fb6d1e2f69d79f643ac42db6d3a247a1",
+        "6e94401e954f8fff40595532c300cd6a",
+        "130a29813a84aed33c6fba3dfe34c18d",
+        "40743b46a0ee86375cedb95e82b78d75",
+        "f970a021fb52df3d30e9d5e61fece7bd",
+        "ead0364e543d441220bb7d9112692e05",
+        "d7c170444316cfed683b732d600a575d",
+        "2664c1ec63af9e74f416f3522921326e",
+        "ad784bff8df8e7f33ace41607a61ad3e"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r04",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que contam sobre produtos que chegaram quebrados?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto chegou com partes quebradas.",
+          "evidence": [
+            4
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há clientes que indicam que a caixa do produto veio danificada.",
+          "evidence": [
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes relatam que o item chegou no prazo, mas estava quebrado.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam simplesmente que o produto veio ou está quebrado.",
+          "evidence": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            10,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "43bf7d48ee35e1ef767b97badbbe7cd7",
+        "03a673dc9858b1fe77fc26a3900c129a",
+        "1f9abf59f4b7b1ccfcb945f669ffad9a",
+        "c8b00b8c7a3d22c6e66417bdc3aac0e8",
+        "00eb718f8b71a61b99580b4201d7aac5",
+        "cb3ac9ac65081886c88485829c53c90b",
+        "13dcde46c1a250aaed407dd6d5a53b77",
+        "29978e0295beaafa1d774ee406272040",
+        "46d22bfca604df5b0fd8e58962ecf0cb",
+        "a0aed1c3302514101abcb78c6b552c6c",
+        "9b7f186bdb84e90acc8ac7af8a67016c",
+        "2edd1329439200e96040a71ee38cab0d"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r05",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que os clientes de móveis para escritório falam sobre a montagem?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que a montagem é fácil e rápida.",
+          "evidence": [
+            3,
+            4,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns relatam que os encaixes são muito duros e exigem ferramentas específicas para montar.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que faltaram peças ou parafusos necessários para realizar a montagem.",
+          "evidence": [
+            5,
+            7
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem tenha tido dificuldade porque as distâncias entre os furos não eram exatas e precisou forçar os parafusos.",
+          "evidence": [
+            6
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "b987c908e0fdd2387bc20cda8704ec52",
+        "139796620a5b63e4cc097380c7a9a810",
+        "332cb22c4b66056ce03d3bea3f14654b",
+        "6dfc090fad75c44986cd35928b0d36bf",
+        "fbb7c08e8ca00f3412c095449c59d83b",
+        "3692af90169c64de8a5c7bdb6a3e8e9f",
+        "0b66ad7b8c2481968d414c2d4452f30d",
+        "818da5f0e89be84a2158909862d228ec",
+        "f7e9af9e79b2f9dd65bc1509fbe8c77a",
+        "ef6c2d9bf5085bb89a679b074823cbf1",
+        "16fbdc12d3cdc97b7847aabc65e3fb51",
+        "c39ca54972185ebb1a61ec5e87211cc6"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r06",
+      "split": "dev",
+      "kind": "reports",
+      "question": "Há relatos de produto falsificado ou que não era original?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto é falsificado.",
+          "evidence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentários afirmam que o item não é original e chega sem os documentos de garantia.",
+          "evidence": [
+            2,
+            5,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros relatos mencionam que a imagem do produto está embaçada para esconder as diferenças com o original.",
+          "evidence": [
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem note que a caixa parece colada com cola quente e o recipiente de tinta não tem lacre.",
+          "evidence": [
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "c4f9fc857bd9e8a92ffd9a7f7e2070d2",
+        "31b057b40dcbc80d4ca438c447914ba0",
+        "d0a19c1e207e62dc274f7acbc3538fe6",
+        "3d19852c23fff17c55a4e8f29aa71b9e",
+        "cddf449da6cee1acacbfdfd7d75dd3a3",
+        "7f88572b1b1cd27bedc3ee707cb69712",
+        "324010422168339f7b9a9b524f616275",
+        "edd1f87fb782bb1c389b9dcf8d3799dd",
+        "cca9feb17a809d65885d0884617f132d",
+        "eada60766110d984171b1a231c1e3600",
+        "9399c464901dcf9d6a40e6dde8ebdf59",
+        "8bb518b99d58c23e2fbd8f0246be8c18"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r07",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que dizem os clientes que precisaram buscar o pedido nos Correios?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que tiveram que ir buscar o pedido nos correios porque não foi entregue em casa.",
+          "evidence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que isso foi um transtorno total e falta de respeito com o consumidor.",
+          "evidence": [
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que o produto chegou sem estar em bom estado ou faltou algum item na entrega.",
+          "evidence": [
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Mesmo com essa dificuldade, alguns clientes afirmam que o produto é bom.",
+          "evidence": [
+            7,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "c865fc36c0efad831067d2de514b8184",
+        "f65e5d7fdfbb2d1c1a2fbffdefba8848",
+        "42ed9263e5c61206281d18d2daf002db",
+        "22389927db0c1a93992bdfa88c7716f9",
+        "37c0a1c32e8df48df78a643da8d7c676",
+        "96165c3065ec553cddd45848b6f64ab0",
+        "cd8e40df7f20a8563fb9f48942cb8fa6",
+        "7bc661a6974bd601f7f4a2c808aa66f9",
+        "85cd8ee1e2af04d36f83d101969d335c",
+        "66ee705809e0b18dd051d8ad86df5972",
+        "b3e872bf70b6b54f82b468147ad1319d",
+        "9d114f4e4492656b52296734ae076607"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r08",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que os clientes de relógios com nota baixa reclamam do produto?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto veio com defeito e a caixa está solta sem parafusos.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes reclamam que o relógio chegou amassado, não encaixa ou é diferente do anunciado.",
+          "evidence": [
+            4,
+            8
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem afirme que o produto tem baixa qualidade e parece ser uma réplica em vez de original.",
+          "evidence": [
+            9,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros clientes mencionam que a tela não é visível como na foto ou que falta o manual de instruções.",
+          "evidence": [
+            3,
+            10
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "74956bc9d08758a1f59cb5fc3435e6e5",
+        "217c82e96cff6b77a652bc921b7b7261",
+        "09bbc18c80da90518df66e2b67d5cd4c",
+        "7293a136991305b11688f7508ad192d9",
+        "f5eb1bfaedfb54f0f5ec776936172343",
+        "af6a4f6182ed92f94a0446acc2fea5b6",
+        "d82aa6626c634f4366418d4adaccc59d",
+        "f10427ecc3996f727bdc822ab1bd2152",
+        "8ece67ef2fba7422912f47a9b5765ba9",
+        "373084339d91044852a913aa5afbb9b7",
+        "16a6067a9333f9d5db0ad43ea925f272",
+        "863e8c12e8ad5311b2e45d997f638985"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r09",
+      "split": "dev",
+      "kind": "reports",
+      "question": "Como foi a experiência de quem pediu troca do produto?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que pedem a troca porque o produto chegou com defeito.",
+          "evidence": [
+            4,
+            7,
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros dizem que receberam um item diferente daquele que compraram e querem trocar.",
+          "evidence": [
+            5,
+            8,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes não gostaram do produto e indicam a troca como solução.",
+          "evidence": [
+            2,
+            3,
+            6,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem precise trocar o produto por qualquer motivo sem dar mais detalhes.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "c243c877fea4b3d3f17f3bd5661ba78f",
+        "4d54a66f88ca408a4a7dcef729cda135",
+        "edb807d2af3d6f28ce033746764c5f54",
+        "ab2a7a5b86afdac6192523b81cf562b6",
+        "0e0b79d9fc0ee15927ba7dc8d4f3918c",
+        "8959c2815a27c08c5b018bb03cebc012",
+        "1e0311ba228361042d8e0e1d0cd411fb",
+        "821862cc0e9b33b12cb1e878e9dc4062",
+        "60055867034680848bbc8ca6980c1656",
+        "8668dc5d02f1a4d15920adc2a81c3334",
+        "fcc220e1cb3ebf11dc6d4cd052bde1b2",
+        "5448e4fcf8d62c42d05f9df434e765ce"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r10",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que falam sobre o valor do frete?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que acham o valor do frete elevado e questionam por que ele é tão caro.",
+          "evidence": [
+            3,
+            8,
+            10,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que o frete cobrado chega a ser maior que o valor do produto ou das unidades compradas.",
+          "evidence": [
+            6,
+            10,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros reclamam de situações específicas, como ter que pagar frete para duas unidades separadas ou receber nota fiscal com valor inferior ao do site.",
+          "evidence": [
+            2,
+            5,
+            7
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem sugira que o frete deveria ser gratuito ou pelo menos mais barato para não desestimular a compra.",
+          "evidence": [
+            4,
+            8,
+            10
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "21ce70c1fdc9f840ad7aff98de6c2703",
+        "369e59ac305b65e44c5614d4d9c30698",
+        "9d730a07757a6939758a6bfbc2a13a37",
+        "026e01f0618e7eb9a233c89001aa4eda",
+        "bfb704388d9333cef09a4fd69bdbd774",
+        "a05898302db14d3a059386aee26c3c4f",
+        "f2d788adda9e5a2b33ff84e4cc42dbd1",
+        "0c7571f1c198dee0435fe204ea197a84",
+        "bb1f7bf4013b353edba78486f176143c",
+        "8e06903374b7ee0504efcc83be9ae806",
+        "1621e329cd9d39762dada45d504a2f30",
+        "41f197648481246a5298a3cdb8725d09"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r11",
+      "split": "dev",
+      "kind": "reports",
+      "question": "O que os clientes do Rio de Janeiro dizem sobre a greve?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que acreditam que o atraso na entrega deve-se à greve dos Correios.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros dizem que a loja foi informada sobre o atraso por causa da greve, mas o produto não chegou no prazo prometido.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes atribuem a culpa do atraso diretamente aos Correios e à sua greve.",
+          "evidence": [
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem diga que foi tudo bem, exceto pelo atraso causado pela greve dos Correios.",
+          "evidence": [
+            4
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "741d999b25acde8c889c3cf850063733",
+        "75da83aacafb3344cf282c14d435e56d",
+        "00b4ff93b872060dc0915bbaac9466e7",
+        "33665b06a550a3afdc054dc51218044a",
+        "d08ad3baa436d783cd2cf4db0dfa3d0f"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r12",
+      "split": "dev",
+      "kind": "reports",
+      "question": "Algum cliente comentou sobre o cheiro do produto?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto tem um cheiro horrível de cola de sapateiro.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros comentam que o odor é muito forte e insuportável.",
+          "evidence": [
+            3,
+            7
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Alguns mencionam cheiro de tinta ou de verniz ao receberem o item.",
+          "evidence": [
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Também há relatos de quem sentiu um cheiro de queimado no produto.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Por outro lado, existem clientes que acham o cheiro agradável e até descrevem como cheiro de satisfação.",
+          "evidence": [
+            4,
+            6
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "a30b3d77c8e7f0858f29b8e712fe384f",
+        "b1236f807ddd5c07e5ab9f7945fe0dd5",
+        "f69452c80acfeaf36b3fbca2261e9d86",
+        "1793b8fac457ee3cb05dc6ec437167e7",
+        "d1858e994fea160fbc227bc5e4bf9782",
+        "c0c8b2665b7bb77745c3a3dbcdb0fa5d",
+        "3c8c1b94a701c4b258bccfca775a62eb",
+        "20adf19b860e4a86fff6cde10b5f6ce0",
+        "1ae0d358efd3907c0d22db7f7d145af0",
+        "0e8eab50d88d019d3dc8411d6adbc3b9",
+        "c916eb912d982584e90cba98d9dee71a",
+        "ae9e7b861a1b167c9f8edd0b0ed2ff8f"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r13",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que os clientes contam sobre a falta de nota fiscal?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que a nota fiscal não chegou junto com o produto.",
+          "evidence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentam que nem a nota foi emitida pela loja.",
+          "evidence": [
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que precisam receber a nota fiscal do produto.",
+          "evidence": [
+            8,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem reclame especificamente da falta da DANFE.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "ecf4b5b8f37cf9690b94abf256ccdea2",
+        "a0bd563623eaf9dcdff034eadcc62987",
+        "6b07cc742221d1dca0db78d1f38fa877",
+        "185ddd533ae43daef9e6e905f5bd0207",
+        "d10f1d7bdedb7284ce7f788562973fa1",
+        "f13121e4bd93f3c38b09a98f1f646b50",
+        "3440af42822145c52b3008af14b98ea1",
+        "06d08114b5186aba7aec24f842d42c19",
+        "44b8a6c8d733bf0030c456178fc4fada",
+        "1ac272696a65fa7f9ea2a38ab73fd55a",
+        "dc5f9d1bb234554a1a66a3b64a4e99ec",
+        "bfc859fcd6d5dbb30b3c12749cb99281"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r14",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que dizem sobre produtos que vieram na cor errada?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que afirmam que o produto chegou com a cor errada.",
+          "evidence": [
+            1,
+            2,
+            3,
+            6,
+            10,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros dizem simplesmente que o item veio errado ou de cor incorreta.",
+          "evidence": [
+            4,
+            5,
+            7,
+            8,
+            9,
+            12
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Alguns mencionam que isso acontece com frequência.",
+          "evidence": [
+            12
+          ],
+          "support": 1
+        }
+      ],
+      "evidence": [
+        "836ce0716522eb7ef452806e28597884",
+        "d6c5dae5e9b49e2669381d1fd1e86828",
+        "f82ff4f3622691257912a26457305f7c",
+        "85da1e469ca305adfc067ce00cfa9638",
+        "d907d8efa369884f251224667fca2d28",
+        "91c74885288d4c0dd35fcf95841bce3c",
+        "36272a624d93914a3fc574b0f9fad77b",
+        "f5606c402725a26474a4dd33b37afa55",
+        "0b6f2f6cac537d5db8e3eb69bc6f976f",
+        "b4a1933fa18c1b4d4f70d572b2a0ff4f",
+        "6083a0b5c27d3f8e2306bda47907e2d6",
+        "39b0f45c69a0881fd8ee309adda39a44"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r15",
+      "split": "test",
+      "kind": "reports",
+      "question": "Há relatos de pedidos que chegaram com itens faltando?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o pedido chegou faltando um item.",
+          "evidence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Algumas pessoas relatam que os produtos chegaram incompletos na entrega.",
+          "evidence": [
+            7,
+            9,
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Existem relatos de pedidos entregues parcialmente com itens faltando.",
+          "evidence": [
+            6,
+            8,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há clientes que mencionam que o pedido veio sem alguns produtos.",
+          "evidence": [
+            2,
+            3,
+            5,
+            7,
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "e6ad4763e83667ce38442f2e07308c7c",
+        "030883ae6b53796dcd2a4c323da8ae1d",
+        "d100adcddcef25bfa83bb819d562211c",
+        "33cd8babd3676ce892ff1d862b223aba",
+        "503d0267cd3eec89976012d4c2a2efbf",
+        "e2151cbbe41614f383562310b6438748",
+        "7ac9c2640e377b0ba0b0b054396e2bac",
+        "dba5197f90198999eebfa0aef3112681",
+        "644926b134945775fcc996aec98f3680",
+        "433295438d1a1b4d1655d6cec93251c5",
+        "8b0b1e80a008f0f23af15d9d021ad351",
+        "ce770c1287ea78ef3cf11e4a461ea50e"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r16",
+      "split": "test",
+      "kind": "reports",
+      "question": "Como os clientes descrevem a tentativa de falar com a loja?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que é difícil ter um diálogo com o vendedor.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns relatam muita dificuldade para fazer contato com a loja pelo telefone.",
+          "evidence": [
+            4
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros afirmam que não conseguem falar diretamente com o atendimento e ficam presos a uma máquina.",
+          "evidence": [
+            5,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há clientes que mencionam que não é possível falar com a loja para tirar dúvidas ou resolver problemas.",
+          "evidence": [
+            8,
+            9,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "faf9562f00cc9e7c091b667170e215fb",
+        "8d1b7d916c7910ce9ed719a2db798e40",
+        "3b9d2731ef41da3abf012c37c90aa926",
+        "c3da1e652a75671016ab4962c6ed4741",
+        "e4cff2f53effea7673721ad1cf7b4aed",
+        "228d4930edcfd910dce8c6e307d2ca5b",
+        "15898b543726a832d4137fbef5d1d00e",
+        "bc1675dfbea39f19fb46b9debe26df92",
+        "3bd61c844b4564741f533db85cbeddce",
+        "1ccb2f28e60b0ccb56e3f643af45b715",
+        "7daf685460afab41f5471d7d385074ea",
+        "b1b8450337531b78b6fd8f8766b8cdad"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r17",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que contam os clientes que pediram o dinheiro de volta?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que querem receber o valor pago de volta.",
+          "evidence": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns mencionam que o produto não foi entregue quando prometeram.",
+          "evidence": [
+            6,
+            7,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros afirmam que a mercadoria chegou diferente do que foi comprado.",
+          "evidence": [
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem questione quando vai receber o reembolso.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "06529aecafee96a9ade9fae0283cf0a3",
+        "c3eb3b074d1aaba59e5771516c576189",
+        "12ef9b8a49d2f5a80dde1573e24d0dbe",
+        "ae38891982e2ff44f5efbec023a80c9a",
+        "5430589748eb1d2c1e48e65ce612fddd",
+        "bb73090765253176ef9a3984911870f9",
+        "4a0ccd0d9b2ee10e674eb7d48e2a5fed",
+        "2ab74a55eab761584d514e578e146755",
+        "9d8195fde69606587b1bc4a3ecf16aaf",
+        "5cc3beb1c29cd80d3a30c94a69a4b735",
+        "a1a4dc241605c94d40ed31737f34ffc9",
+        "1f3b2abc10c150806a54ddb7ad99f8de"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r18",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que os clientes falam sobre cartuchos e toners?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto enviado não é original e parece ser reciclado ou falsificado.",
+          "evidence": [
+            1,
+            4,
+            9,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes relatam que os cartuchos chegaram com defeito ou não funcionam na impressora.",
+          "evidence": [
+            2,
+            8
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Existem relatos de entrega incorreta, onde o cliente recebeu apenas um cartucho ou modelos diferentes do pedido.",
+          "evidence": [
+            3,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem afirme que a impressora identificou os cartuchos como não originais e as impressões ficaram com desempenho inferior.",
+          "evidence": [
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "2357b092f106c724dd1586039574e596",
+        "d58e60845560c4577f6d865cf6deece4",
+        "a3326c60504f6082e1fcfda222249964",
+        "cb6b5f55da128bdec95389796e7d6cc5",
+        "673d90c942a8486a0f2f734cfcc7a384",
+        "d0233fbba83f61318f600b4f27d4e57d",
+        "212b27e3c4ea3655e1c163ede7b104d2",
+        "0956cc69e20e7939600a095d14e4ac88",
+        "8f71f841dea3aeb8805b263c4f5dc863",
+        "c97a9791ae651d85c75a27e9df56d7d1",
+        "633493ce74abd7c8106d580a4a9b5727",
+        "37cd1496abc21a566ce58bfab58e2b13"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r19",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que os clientes elogiam nos produtos de cama, mesa e banho?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto é excelente e confortável.",
+          "evidence": [
+            6,
+            10,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros comentam que o item deu um charme lindo na cama e ficou super bonita.",
+          "evidence": [
+            7,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há clientes que elogiam a qualidade do produto e recomendam a loja para quem tem bom gosto.",
+          "evidence": [
+            1,
+            6,
+            8,
+            9,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes expressam felicidade com as compras e dizem que amaram o produto.",
+          "evidence": [
+            2,
+            3,
+            4,
+            5,
+            8,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "92ae24e1b02ab8639cfb2b3656c2a6a8",
+        "00e04841cf3842df4d4a090e56672f06",
+        "42906e540cbc95c7a5bb4ae3563631da",
+        "8a4d9620e2f9922d5e01370ddca1d8e8",
+        "d3607b3c002e40df3dd73c46175db45d",
+        "15fa2777d5ba15537d0cfea3fc458b35",
+        "1d5e617ca3bb12eb56e6b9271fc06755",
+        "0f6bfe09f64ef9bd816f49ca08b820cd",
+        "009a1ec432237fef0610be57ff72e3d7",
+        "889bd6683d2db12bda0a7ede0d0bd32b",
+        "0720c7613ace9b12d61f2b08805d11c6",
+        "c3c05b62ef66ab8719eb48686c29cedc"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r20",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que dizem sobre o tecido e a qualidade dos lençóis?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "008f8532ca3fc230af947ed64f4ca357",
+        "ed152764b4b0041e56affc6e4a795b60",
+        "61b4c83cf866c794bbd675025b5820e2",
+        "8036aa134d90cc90de122b4a5d5e6ff2"
+      ]
+    },
+    {
+      "id": "r21",
+      "split": "test",
+      "kind": "reports",
+      "question": "Há reclamações sobre manual de instruções?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto chegou sem o manual de instruções.",
+          "evidence": [
+            4,
+            6,
+            7,
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentários mencionam que o manual enviado está em inglês e é difícil de entender.",
+          "evidence": [
+            1
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Outros clientes reclamam que o manual não explica como regular o tamanho ou para quais áreas do corpo usar o produto.",
+          "evidence": [
+            9,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há relatos de que a falta do manual deixou os equipamentos parados porque não há referências de uso.",
+          "evidence": [
+            10
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "9a86118d280d1f2d95987ec8548f317e",
+        "eca5b6e41e46e374bc039c3216ba9435",
+        "8839ae72e97099ff10cf6e91185f65a6",
+        "16728f3238713050226dbe9e2c72489d",
+        "00b6d2a442e4e49132990b557f2cf32f",
+        "fe22285802148b2ab1817d59467dcd21",
+        "95c58785de9c834777e234764d3a06f8",
+        "b3dfc20134aebfb5635fa47fb4045be1",
+        "797125597a4eb8da4a0b1011bd3b22e4",
+        "38c84247192821745cd7c795012b03a1",
+        "35ec6c46de04b2677701e0330fa45ce4",
+        "9c4b88d123dda47a6374960bbe488801"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r22",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que os clientes contam sobre bateria que não dura?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que a bateria do produto não dura nada.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns relatam que a bateria descarrega logo após ser carregada.",
+          "evidence": [
+            8
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que o aparelho carregou por quatro horas, mas a bateria só durou uma hora.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há relatos de que a bateria chegou estourada e não permitiu ligar o dispositivo.",
+          "evidence": [
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "c987fd39540c7ff14d6a874ee46c507b",
+        "6a4d0426ed5c1f61bbdc1a03aa9f499b",
+        "122b32ac58c98ffe19a6de910bfe2326",
+        "780a8780c3bab3663305ab847cde43a7",
+        "b28a7b00febe6bd205877476a23b1381",
+        "99e44e41e2a7ba7ffe9bf13f64e2bbac",
+        "0956cc69e20e7939600a095d14e4ac88",
+        "a4c8f770f2e7c4383ef352f53f2674f9",
+        "36b05c6956065970acba499e34ff3592",
+        "49478943bfa2f9242c0d54d1fc33ddc2",
+        "64b7d7f4ac92ee152b568bd408ccc876",
+        "7f2923e65297d91b7550211f483c98f4"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r23",
+      "split": "test",
+      "kind": "reports",
+      "question": "O pedido chegou a tempo para quem comprou presente de Natal?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que compraram algo para dar de presente e esperavam que chegasse antes do dia.",
+          "evidence": [
+            8
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Um cliente disse que o pedido chegou no prazo certo.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outro comentou que a entrega veio em tempo recorde.",
+          "evidence": [
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Algumas pessoas afirmaram que o produto chegou antes do previsto.",
+          "evidence": [
+            6,
+            10,
+            11
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "1bb2ed2053331b349c6551c6277fa9d2",
+        "3430068e4e8c91e6188da1630dfe7468",
+        "6c5bb0a3fa54086f949d65e55253e6c8",
+        "31abaae6402cab5707b223bcf2d058e5",
+        "00a94c6eefaf318ce0d3b56ce51b4d31",
+        "275b7a182648180f3f85ac295fd19656",
+        "8a62cfa65a9b262cda137a3ae696f901",
+        "aaf60a40cb48222c6bfa7f352c4911d5",
+        "504e4c6f4eba9bcd5b013ea6b003791e",
+        "564008d1cce88c5f400f91dd36c241b1",
+        "0ea56aef14506cca57932afd9d53231c",
+        "03f2fd843a553452a43666b5172dd354"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r24",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que falam de pedidos que constam como entregues mas não chegaram?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o site mostra a entrega feita, mas eles não receberam o produto.",
+          "evidence": [
+            1,
+            3,
+            4,
+            7,
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Algumas pessoas relatam que parte do pedido consta como entregue, porém nada chegou até elas.",
+          "evidence": [
+            10
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Outros clientes afirmam que o produto aparece como entregue pelos correios, mas ele ainda não foi recebido.",
+          "evidence": [
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há relatos de quem precisa do item urgente e nota que a informação de entrega está incorreta.",
+          "evidence": [
+            6
+          ],
+          "support": 1
+        }
+      ],
+      "evidence": [
+        "e862011b3f28e3044f2845b339d911ae",
+        "a3934ff1ab12574ab07f5eb5fbd38c78",
+        "9dfa8df09b6490ba7638b24d6e7feeef",
+        "266f20b18269dbe41c940ea11acc5d3d",
+        "a31afffe2c78af660424a963ff41108a",
+        "60071d11583797c0886483a9ecf4dfb5",
+        "f4e75984185ea0bb9abfc18af71ceb4d",
+        "4066a28eefe9e750aa01ad19ab2fe494",
+        "52505d9ac087438c289fc7323dc3d722",
+        "144d4ec367df4040850956a4eda4fb09",
+        "d640c6e6e60cc759e95b6ec500e0da11",
+        "8094797660b57a0099a766bb217303ae"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r25",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que dizem os clientes de São Paulo com nota 1 sobre atraso?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que reclamam do atraso na entrega.",
+          "evidence": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que o produto não foi enviado no prazo estimado.",
+          "evidence": [
+            3,
+            4,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que a loja não cumpre o que promete.",
+          "evidence": [
+            7
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem afirme ter comprado há tempos e ainda não receber o item.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "8692515cb18ecfbfc9a57777ddcef331",
+        "44dba35181b574d4779194f1c8e43e20",
+        "08a9e572770df64bcfc48c215e13faad",
+        "ad643ac0f211566061c0f5a39d403a51",
+        "364e74a2d89a35fa3fad2beaf96d8f17",
+        "5193565d8ef972341e963399fedec040",
+        "f2a8882c104b38310adaf0a9a521b42f",
+        "9f5600c5ab1457f1ec08b2ea6720cf49",
+        "ab7b3573f2c9401783161cc1741a320f",
+        "89143c34c9f9ca9f37aa7a0bfd871893",
+        "aabca8f2a1517ea2de2a1babbd924aea",
+        "190b01af91fb754443307e59209136d6"
+      ],
+      "useful": 1
+    },
+    {
+      "id": "r26",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que os clientes relataram sobre entrega nas compras de novembro de 2017?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que a entrega foi rápida e correta.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros relatam que o produto chegou no prazo ou antes do prazo.",
+          "evidence": [
+            3,
+            8
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes mencionam que a entrega foi super rápida e excelente.",
+          "evidence": [
+            9,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem afirme que a agilidade da entrega merece parabéns.",
+          "evidence": [
+            7
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "8b4aaeb132cf93a714351d1104c332f5",
+        "a9a9489f00b37728b4905e47f2b95a4d",
+        "6960efb6b843ab5a9373b37749747ac0",
+        "c2a6133c51e52793b6429496d76bbaf9",
+        "c6947e2b0a7aca0d3567304ccda1ade1",
+        "36775bdca0223f044d30bd111c90eadf",
+        "7b0e8ffe0be381592eaf42208df66494",
+        "442fd0539a72916c71c1f4c8be4a18ea",
+        "22ae69973e7469060d1205f1471241ee",
+        "3d33fe0e1a463975187574f2b9a7e510",
+        "769f489559ab6a993674da69a2dcc36d",
+        "76d6d596a66ee5e97d08b8f53282f285"
+      ],
+      "useful": 1
+    },
+    {
+      "id": "r27",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que dizem de brinquedos que vieram com defeito?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que os brinquedos chegaram com defeitos e quebrados.",
+          "evidence": [
+            1,
+            3,
+            4,
+            8,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentam que a qualidade do produto é inferior à esperada.",
+          "evidence": [
+            5
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros relatam que os brinquedos chegaram com partes faltando ou avarias na caixa.",
+          "evidence": [
+            7,
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há relatos de que o produto enviado não era o que o cliente havia pedido.",
+          "evidence": [
+            10
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "b6d959c77439cee3748285df1e17ec26",
+        "ad0504c851e8bdb66b9b4c2b2810c67a",
+        "03a673dc9858b1fe77fc26a3900c129a",
+        "1f9abf59f4b7b1ccfcb945f669ffad9a",
+        "be207ae469f39c13a2b30ad368358fc7",
+        "0f8d635460c4b82123f33aa580b59c0f",
+        "1b7b9f9df09b420570c9c8c442f9ab41",
+        "b6c4daea578023931db3e186c37df386",
+        "89abfaf6ab64c038321018e625f8b884",
+        "b2eadcdf17d4fc56a3ba7e8de4266885",
+        "46d22bfca604df5b0fd8e58962ecf0cb",
+        "4bb1ef78562973e974acec99a3272289"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r28",
+      "split": "test",
+      "kind": "reports",
+      "question": "Há comentários sobre produtos com a validade vencida?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem ter recebido shampoos com data de validade de 2018.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros relatam que o produto veio com a validade anterior à esperada, como 2018 em vez de 2019.",
+          "evidence": [
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes afirmam que a mercadoria enviada tinha a data da validade retirada e era velha.",
+          "evidence": [
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há relatos de produtos com prazo de validade muito próximo ou vencido no momento da entrega.",
+          "evidence": [
+            3,
+            4,
+            6,
+            7
+          ],
+          "support": 1
+        }
+      ],
+      "evidence": [
+        "d1edb577ae42a8ae774cf6890dee86fc",
+        "4fdc5421a5fb7eb10f16ffecbd76eae6",
+        "1db667c1e2c0b08b20ee94fe87319137",
+        "6113a384f3cd7b85d430c5bbd22e52fe",
+        "681a450c0c294390422a8557d645d03d",
+        "26124485eb65352bc77582d95d902387",
+        "d0a120b8b30330db4353b5eabe1a5603",
+        "11d080870bba1f6ee139bd07dc192d2e",
+        "bde3a6bc851b615b1b91add03433f656",
+        "e4a5e3642894ed4a129ef59dc09ae76b",
+        "f39646c4059692442fe5734784cd9d50",
+        "e573c4329c52f7412b0799f640ef81c7"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r29",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que os clientes de perfumaria elogiam?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que elogiaram o cheiro do perfume e disseram que é excelente.",
+          "evidence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes gostaram da fixação do produto e recomendam a todos.",
+          "evidence": [
+            3,
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem tenha dito que o perfume é maravilhoso e que entrega antes do prazo.",
+          "evidence": [
+            5,
+            6,
+            10,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros clientes mencionaram que a loja é super recomendada e o vendedor é bom.",
+          "evidence": [
+            7,
+            8
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "1b0aeb52456b2f2546b38dc63c588309",
+        "90126cabc13d5190e1911de00158db59",
+        "95499e20459448a9a2f3849c7d523905",
+        "2a86dcce8cdc40fd55585a108655b1f6",
+        "f54fd311f6fd8cd1b4affd14bdaf04ce",
+        "1370105abdef7c312fde0d86990c4e90",
+        "7ac8a0ae55aa769e7f848299b23a0132",
+        "6253a27e35c7c147bc019f67e1b6d3c4",
+        "00eb72d970e555bb474aba9e75e02e64",
+        "d3cb404461494dc07dfa284c94b3e02b",
+        "8f06ee43ba62631d0387024d11b4be52",
+        "d904c1477f6d97a85018248ee899a87e"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r30",
+      "split": "test",
+      "kind": "reports",
+      "question": "Alguém recebeu produto usado no lugar de um novo?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que receberam produtos usados em vez dos novos.",
+          "evidence": [
+            1,
+            4,
+            5,
+            6,
+            9,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentários mencionam que os itens chegaram com marcas de uso ou telas arranhadas.",
+          "evidence": [
+            5,
+            9,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros clientes afirmaram que o produto entregue era diferente do anunciado e parecia velho.",
+          "evidence": [
+            2,
+            3,
+            6,
+            8,
+            10
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "3cdbfeef6d4013a2570916f8675fd6dc",
+        "b350f1b9ce136bb7ccb02ac6398106fb",
+        "e04956abe753e1fb392b5ea164806181",
+        "89229ecfab701ba433e52b3b5ddadd4e",
+        "e40ae82cc51399e8b6e2f2ef12373cc2",
+        "f58ffe05a2a9a1f382fa553857768580",
+        "c7d50e6d80c20de4132af3bc8618fb6f",
+        "d8ee84e8b2c300ba039fa2dd12a231c2",
+        "b2ca89b3e2c992fe4914985463c6b3a2",
+        "b2eadcdf17d4fc56a3ba7e8de4266885",
+        "cc5b0a4875e99b76b467223755d062fd",
+        "3fcd3a75dbb5bf2869a9885c45dc31b1"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r31",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que contam sobre entregas deixadas com vizinho ou porteiro?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que a primeira entrega foi parar no vizinho.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros relatam que o produto foi entregue na casa de uma vizinha sem aviso.",
+          "evidence": [
+            5
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes mencionam que a entrega foi feita na casa de um vizinho com quem não têm contato.",
+          "evidence": [
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Um cliente pede para verificar com a empresa que entregou, pois isso já aconteceu antes.",
+          "evidence": [
+            8
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "7eaac7481400e495ddfc2f5398aba896",
+        "31d12f1d26994fb028ea280aeffe82ea",
+        "e74598307b6209e21d6514a830224b76",
+        "364e74a2d89a35fa3fad2beaf96d8f17",
+        "666880858e69f22eaec87ee444449c4d",
+        "9f5600c5ab1457f1ec08b2ea6720cf49",
+        "be3db85fbf93c6d04f28a20788c55ecb",
+        "2f212141759841b6e0f09cf6fa3b0991",
+        "54a5449369849241d21f2c30bfe33fd1",
+        "296d988b38bf1303fcf2ea0e0be26691",
+        "5ad8102a42cdec3fe1833700aee79ef7",
+        "2995bd97f892c55e78dd69147e45e6fc"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r32",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que dizem sobre produtos menores do que pareciam na foto?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que o produto parece ter um tamanho menor do que o anunciado.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Algumas pessoas relatam que receberam um item com medidas muito menores do que o esperado.",
+          "evidence": [
+            8
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros comentários indicam que o produto chegou diferente do anunciado e com tamanho menor.",
+          "evidence": [
+            3,
+            6,
+            7,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem afirme que o tamanho é menor do que pensava ou do que informada no site.",
+          "evidence": [
+            10,
+            11
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "f3073107f4672a68dc9590e68e855e06",
+        "9608ca40258158e77a6a83b33f30ada6",
+        "51a1578250f045f0a1044b653ee9b3be",
+        "448fe45d6a425cfec99b4751375beffe",
+        "54c5f5cb6ad288f6825511c37dab63ca",
+        "f85ae141a0d912defb1c690f27ce57ce",
+        "da8e936bc2f1b52ec626f8aa41f3df44",
+        "d2266a74fe69768accd1817f6001238c",
+        "f95e8ef80e030773fa6dc3e418cc49a0",
+        "241d19de839f19d15ebc4c06c7189e92",
+        "b4ab6a49b14c65ded7c8646689209a79",
+        "5911406999ba0f348a05d3b97876ee6e"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r33",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que os clientes satisfeitos falam da rapidez da entrega?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que elogiam a rapidez na entrega.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que a entrega foi rápida.",
+          "evidence": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que a entrega foi muito rápida.",
+          "evidence": [
+            5,
+            7,
+            9,
+            10,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Também há quem afirme que a entrega foi bem rápida.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "55cb26ac603f6c5dd0b9347d0d117efa",
+        "8ce9b0fe8b8792401cc0dc602dd08945",
+        "067b7c9c760d8bda7a2c38fb1f3fdf6e",
+        "13af9d6501d608374c69d002c6b37ce1",
+        "63129a6e23d59348de919a21ea0c0b47",
+        "602415a426937af2fe15ccba35424e52",
+        "0655af56f10bc3ef8e3810610828f294",
+        "41e542c194258e67aa74083ecceebb2d",
+        "0490c9e66ee5d11ee9158370c3d30ce6",
+        "f01ae2bf3733ad785623cb94db0d4cb1",
+        "d2482a794ec9eb0be87d0034e89c32df",
+        "5a1f0c8945b7826220877e7f4c5321ee"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r34",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que contam os clientes cujo pedido atrasou, mas que deram nota 5?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que deram nota máxima mesmo com o atraso na entrega.",
+          "evidence": [
+            10
+          ],
+          "support": 0
+        },
+        {
+          "count": "",
+          "text": "Um deles diz que o produto não chegou no prazo por culpa dos correios.",
+          "evidence": [
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outro cliente elogia o produto e recomenda a loja apesar da demora.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "3012d586087d663a57ab9ac221f00162",
+        "3716b631e340f9b637561eb1a11aa8a0",
+        "debbc81988f8db1746fad038a9191bcd",
+        "ab796da379bad664fa884f34711b0ca8",
+        "5ef6e8221dc523210bda84f8e5a23318",
+        "999ce675f2f793a2360d9809a2b37252",
+        "95e3afa5debb8d42cd07cd5347694afd",
+        "fd8b699ffa087eccf1a7b3c5f5a9813d",
+        "306494862bdfa676b93282e1d835131c",
+        "e210f1810855cde7ca2709915d766d08",
+        "d8fefb56482379c4200df309f0a8ffe5",
+        "6e8cf20456a8aa4ac20e3ffe288e3d48"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r35",
+      "split": "test",
+      "kind": "reports",
+      "question": "Há relatos de barulho em produtos eletrônicos?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que relatam que o produto faz um barulho estranho.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que quando o aparelho não funciona direito, ele emite um som diferente e alto.",
+          "evidence": [
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que ao funcionar, o conversor apresentou um ruído intermitente.",
+          "evidence": [
+            10
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "5ed4a8d3c35425e0a5ee9b03f9387ac3",
+        "a6ae1375e10c5bd2f0984336dbfaf998",
+        "16542dee3cb122659e9ef33431f5f4a6",
+        "2015db117969611f3b471e50385a90e2",
+        "2337fd6b94a35c4487548c80ee945bfa",
+        "870c5f4c320807e99256e64a167a149e",
+        "e6be7650a29822511924a64eecc647c7",
+        "0e2266aaa2d3ab053edc0d571b4b3a52",
+        "367b920a0b479bd286bb880b7dc64ab5",
+        "a56cabc25bed2d55ddd1a73c0b791566",
+        "4e424f744c8185c17c7d275a562ac344",
+        "565c5ca49f04d85d6ab98deb02f6defe"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "r36",
+      "split": "test",
+      "kind": "reports",
+      "question": "O que falam sobre a garantia estendida ou o seguro?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que afirmam que a garantia estendida está tudo certo.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentam que o produto é seguro e de confiança.",
+          "evidence": [
+            1,
+            4,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros dizem que a compra é segura e garantida.",
+          "evidence": [
+            8,
+            10,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Um cliente mencionou gostar do produto e perguntar sobre a nota da garantia estendida.",
+          "evidence": [
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "36f6f70dc5e67e8e43b109cae0e92d40",
+        "e0a0c38a410b88ca67a4007d30bd495d",
+        "295014da9d7d2cd1f91e2333d82c1bf0",
+        "58f82ab33286c898e98bf23b3c4e8c7e",
+        "80c02d8cf99a5c5ffb46228451d105f0",
+        "095aad8266643bb54c7c94c95ad06227",
+        "75e56d835fdcc09e60b49c5e5f3e0a16",
+        "5afc8377259bbb4aa951f698edce300f",
+        "97db5b4bc2a05d43231355b3e18a20fa",
+        "fc6f918aeddf3b861425ec86612f03dd",
+        "0b479a9ed18a803dc9bfa7dab4448d49",
+        "05ad4e11531094dbeec2e2596e10b843"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f01",
+      "split": "dev",
+      "kind": "frequency",
+      "question": "Quais são os principais problemas relatados pelos clientes?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138).",
+          "text": "",
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "count": "Não recebido: 10,0% dos comentários (4.202 de 42.138).",
+          "text": "",
+          "evidence": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138).",
+          "text": "Alguns relatam que o produto veio com defeito ou quebrado.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "Pedido incompleto: 6,8% dos comentários (2.849 de 42.138).",
+          "text": "Há relatos de que o pedido chegou incompleto ou faltando itens.",
+          "evidence": [
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "Atraso ou demora: 6,4% dos comentários (2.693 de 42.138).",
+          "text": "Outros mencionam que a entrega demorou mais do que o esperado.",
+          "evidence": [
+            13,
+            14,
+            15
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "1e39301e37ad6658793dfe56c6e0c077",
+        "672e177407cc9aa17364d646c3f66c05",
+        "55698e73a4de33873edc3d522e9970e1",
+        "20dad9432bd4ebc622d01c4e7ecb03b9",
+        "8ec93794b94de252c0d835882c41f7bb",
+        "023a45d2faebd9553e1a8387c4221e3a",
+        "13dcde46c1a250aaed407dd6d5a53b77",
+        "03a673dc9858b1fe77fc26a3900c129a",
+        "c234fb41ba6510ff090beeb2462c0499",
+        "2376f556b8d5c24003acef73ab11f636",
+        "b18340cf01849bf97d176b4b011dc7c0",
+        "e6ad4763e83667ce38442f2e07308c7c",
+        "2c74e9b846eeb175c36f4e5fd9f92eb3",
+        "cc7aa30132ae7195c15ac60a6d96f63d",
+        "5ad8102a42cdec3fe1833700aee79ef7"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f02",
+      "split": "test",
+      "kind": "frequency",
+      "question": "Quais reclamações relacionadas à entrega aparecem com maior frequência?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Não recebido: 10,0% dos comentários (4.202 de 42.138).",
+          "text": "Há clientes que dizem que o produto ainda não chegou.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "Atraso ou demora: 6,4% dos comentários (2.693 de 42.138).",
+          "text": "Alguns comentam que a entrega demorou ou passou do prazo.",
+          "evidence": [
+            4,
+            5,
+            6
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "20dad9432bd4ebc622d01c4e7ecb03b9",
+        "8ec93794b94de252c0d835882c41f7bb",
+        "023a45d2faebd9553e1a8387c4221e3a",
+        "2c74e9b846eeb175c36f4e5fd9f92eb3",
+        "cc7aa30132ae7195c15ac60a6d96f63d",
+        "5ad8102a42cdec3fe1833700aee79ef7"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f03",
+      "split": "dev",
+      "kind": "frequency",
+      "question": "O que os clientes mais elogiam em suas experiências de compra?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138).",
+          "text": "Há clientes que elogiaram a qualidade do produto. Alguns clientes gostaram da aparência bonita do item.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 1
+        },
+        {
+          "count": "Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138).",
+          "text": "Há clientes que recomendam a loja e o produto.",
+          "evidence": [
+            4,
+            5,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "Elogio à entrega: 28,8% dos comentários (12.131 de 42.138).",
+          "text": "Há quem tenha dito que a entrega foi rápida e chegou antes do prazo.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "2a5c65c80787fb6b578dbf78ea1fab21",
+        "188d1e63b81f41613f57b12a9cabf784",
+        "46725bae865a43c83b6a17c4f483613c",
+        "b0e751c0a4d26a1c432124d55d506d3b",
+        "0ebfe8313806bd1ea58091e73fbc3e3a",
+        "aeddf28ff84cf0a6f09534ddb5d80e50",
+        "85ce05b797ff5a7a765321c5a47f554f",
+        "136f41c102b96d6f9c2a792165277dd1",
+        "e6d997a9eefec8b38ace473c14e35c11"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f04",
+      "split": "test",
+      "kind": "frequency",
+      "question": "Quais problemas são relatados por clientes insatisfeitos?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que relatam que não receberam a compra ou tiveram atrasos na entrega.",
+          "evidence": [
+            1,
+            4,
+            8
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que o produto chegou com defeito ou não confere com o pedido feito.",
+          "evidence": [
+            3,
+            6,
+            7
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Existem relatos de produtos falsos vendidos e equipamentos que param de funcionar logo após a formatação.",
+          "evidence": [
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há clientes que expressam insatisfação geral com a qualidade ou com o atendimento recebido.",
+          "evidence": [
+            5,
+            9,
+            10,
+            11
+          ],
+          "support": 1
+        }
+      ],
+      "evidence": [
+        "1e733f7b69d1fe917006989f0038e685",
+        "120b9f660082345f7b6c269276da0d98",
+        "a6ae1375e10c5bd2f0984336dbfaf998",
+        "e156b9d22f7a6d8dffc564febb1498df",
+        "309c96d9bc0ae61c36ab7e86d3f29feb",
+        "f5eb1bfaedfb54f0f5ec776936172343",
+        "6c49563f8fa34a5c1b33919bf9748bed",
+        "27bb48e9d6189b09e21b69b62f8c4097",
+        "db90ab0ea5d97cbfa75cb66ea71013cc",
+        "99768f8b67c6ffe1b0bf71d80df6c7f2",
+        "940883016d9c7bf718dafcbbebfb7c61",
+        "8762e7340fb7946845ffac513a29d530"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f05",
+      "split": "test",
+      "kind": "frequency",
+      "question": "Existem padrões recorrentes nas avaliações relacionadas à qualidade dos produtos?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138).",
+          "text": "Há clientes que dizem que o produto chegou quebrado. Alguns comentários mencionam que a embalagem não foi feita corretamente. Outros clientes reclamam que o material do produto não é bom.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "13dcde46c1a250aaed407dd6d5a53b77",
+        "03a673dc9858b1fe77fc26a3900c129a",
+        "c234fb41ba6510ff090beeb2462c0499"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f06",
+      "split": "test",
+      "kind": "frequency",
+      "question": "Quais aspectos da experiência de compra são mais elogiados pelos clientes?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138).",
+          "text": "Há clientes que elogiam a qualidade e o visual do produto.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 1
+        },
+        {
+          "count": "Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138).",
+          "text": "Outros clientes destacam que a loja é recomendada.",
+          "evidence": [
+            4,
+            5,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "Elogio à entrega: 28,8% dos comentários (12.131 de 42.138).",
+          "text": "Alguns comentários mencionam que a entrega foi rápida e chegou antes do prazo.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "2a5c65c80787fb6b578dbf78ea1fab21",
+        "188d1e63b81f41613f57b12a9cabf784",
+        "46725bae865a43c83b6a17c4f483613c",
+        "b0e751c0a4d26a1c432124d55d506d3b",
+        "0ebfe8313806bd1ea58091e73fbc3e3a",
+        "aeddf28ff84cf0a6f09534ddb5d80e50",
+        "85ce05b797ff5a7a765321c5a47f554f",
+        "136f41c102b96d6f9c2a792165277dd1",
+        "e6d997a9eefec8b38ace473c14e35c11"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f07",
+      "split": "dev",
+      "kind": "frequency",
+      "question": "Quais padrões podem ser identificados nas avaliações de clientes insatisfeitos?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Não recebido: 33,1% dos comentários (3.586 de 10.845).",
+          "text": "",
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "count": "Atendimento, troca ou reembolso: 32,5% dos comentários (3.525 de 10.845).",
+          "text": "",
+          "evidence": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "count": "Pedido incompleto: 17,9% dos comentários (1.944 de 10.845).",
+          "text": "Alguns clientes relatam que receberam apenas parte do pedido ou que faltaram itens.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 16,9% dos comentários (1.829 de 10.845).",
+          "text": "Existem avaliações em que o produto chegou quebrado ou com defeito e não funciona.",
+          "evidence": [
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "Errado ou diferente do anunciado: 16,0% dos comentários (1.730 de 10.845).",
+          "text": "Há relatos de clientes que receberam um produto diferente do que foi comprado ou da foto.",
+          "evidence": [
+            13,
+            14,
+            15
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "20dad9432bd4ebc622d01c4e7ecb03b9",
+        "8ec93794b94de252c0d835882c41f7bb",
+        "023a45d2faebd9553e1a8387c4221e3a",
+        "1e39301e37ad6658793dfe56c6e0c077",
+        "672e177407cc9aa17364d646c3f66c05",
+        "55698e73a4de33873edc3d522e9970e1",
+        "b18340cf01849bf97d176b4b011dc7c0",
+        "e6ad4763e83667ce38442f2e07308c7c",
+        "e70c3511b7dcbe1966bec2a3b9f959d7",
+        "03a673dc9858b1fe77fc26a3900c129a",
+        "a0aed1c3302514101abcb78c6b552c6c",
+        "93f72220a2eefce8606c24ba7e121333",
+        "b18e318786afa8f9ce97b4249e644d0b",
+        "df0eacf4d85c543131c4ebdda368743d",
+        "2a875398ac497bd540d234e0c66d1a3b"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f08",
+      "split": "test",
+      "kind": "frequency",
+      "question": "Quais são os principais problemas relatados nas avaliações com nota baixa?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Não recebido: 33,1% dos comentários (3.586 de 10.845).",
+          "text": "",
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "count": "Atendimento, troca ou reembolso: 32,5% dos comentários (3.525 de 10.845).",
+          "text": "",
+          "evidence": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "count": "Pedido incompleto: 17,9% dos comentários (1.944 de 10.845).",
+          "text": "Alguns relatam que não receberam o pedido completo e faltaram itens na caixa.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 16,9% dos comentários (1.829 de 10.845).",
+          "text": "Outros mencionam que o produto veio quebrado ou com defeito de funcionamento.",
+          "evidence": [
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "Errado ou diferente do anunciado: 16,0% dos comentários (1.730 de 10.845).",
+          "text": "Há relatos de que chegou um item diferente do que foi comprado ou da foto.",
+          "evidence": [
+            13,
+            14,
+            15
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "20dad9432bd4ebc622d01c4e7ecb03b9",
+        "8ec93794b94de252c0d835882c41f7bb",
+        "023a45d2faebd9553e1a8387c4221e3a",
+        "1e39301e37ad6658793dfe56c6e0c077",
+        "672e177407cc9aa17364d646c3f66c05",
+        "55698e73a4de33873edc3d522e9970e1",
+        "b18340cf01849bf97d176b4b011dc7c0",
+        "e6ad4763e83667ce38442f2e07308c7c",
+        "e70c3511b7dcbe1966bec2a3b9f959d7",
+        "03a673dc9858b1fe77fc26a3900c129a",
+        "a0aed1c3302514101abcb78c6b552c6c",
+        "93f72220a2eefce8606c24ba7e121333",
+        "b18e318786afa8f9ce97b4249e644d0b",
+        "df0eacf4d85c543131c4ebdda368743d",
+        "2a875398ac497bd540d234e0c66d1a3b"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f09",
+      "split": "test",
+      "kind": "frequency",
+      "question": "O que os clientes mais elogiam na categoria de beleza e saúde?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Elogio à loja ou geral: 33,1% dos comentários (1.161 de 3.511).",
+          "text": "Há clientes que recomendam tanto a loja quanto o produto.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "Elogio à entrega: 32,7% dos comentários (1.149 de 3.511).",
+          "text": "Há clientes que elogiam a rapidez da entrega.",
+          "evidence": [
+            4,
+            5,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "Elogio ao produto: 27,0% dos comentários (948 de 3.511).",
+          "text": "Há clientes que destacam a boa qualidade dos produtos.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "12af7591bfb1fc87142424b66c02aa08",
+        "4058856ef8c22bd07311401448e92444",
+        "d825cdaaa5648426b83fc2a19b6ef11f",
+        "16a9218ba0d2c43fdd7cae422a5cde4e",
+        "4a225c31abbd6a1d9ea3ea2c132257b5",
+        "993755708119a7bdbb15f3d9bdb8a770",
+        "6ebdfa41e3d680c8d855b8b224745dd6",
+        "87abf0314fd9c55ccc142329c872de31",
+        "c6b6b9285072fd24416f637f16927e2c"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f10",
+      "split": "test",
+      "kind": "frequency",
+      "question": "Quais temas aparecem nas avaliações de pedidos entregues com atraso?",
+      "plan_kind": "frequency",
+      "filters_ok": false,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Atraso ou demora: 6,4% dos comentários (2.693 de 42.138).",
+          "text": "Há clientes que dizem que a entrega passou do prazo. Alguns comentários mencionam que o prazo de entrega foi demorado. Outros clientes reclamam que a entrega demorou demais.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "2c74e9b846eeb175c36f4e5fd9f92eb3",
+        "cc7aa30132ae7195c15ac60a6d96f63d",
+        "5ad8102a42cdec3fe1833700aee79ef7"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f11",
+      "split": "dev",
+      "kind": "frequency",
+      "question": "Qual é a reclamação mais comum em telefonia?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 10,1% dos comentários (190 de 1.882).",
+          "text": "Há clientes que dizem que o produto chegou quebrado.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "Atendimento, troca ou reembolso: 9,7% dos comentários (183 de 1.882).",
+          "text": "Há clientes que reclamam de falta de comunicação e ausência de atualização do status do pedido.",
+          "evidence": [
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "Errado ou diferente do anunciado: 8,9% dos comentários (168 de 1.882).",
+          "text": "Há clientes que afirmam que o produto recebido é diferente do anunciado ou da cor comprada.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "Não recebido: 8,6% dos comentários (162 de 1.882).",
+          "text": "",
+          "evidence": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "count": "Atraso ou demora: 6,7% dos comentários (126 de 1.882).",
+          "text": "",
+          "evidence": [
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "evidence": [
+        "a0aed1c3302514101abcb78c6b552c6c",
+        "43bf7d48ee35e1ef767b97badbbe7cd7",
+        "6d3d6c30e8318a946c8c1f89e577cd7f",
+        "3b20dcb884259d3e937125bb95deae93",
+        "1750446f4afa39b6cb4905d0ff292c3d",
+        "cb30c1d49c50132378faa2a855dbbb6d",
+        "c94fe7161f7932281babee672d4b4248",
+        "4e7db7d9bdafdd99952285cc366d108a",
+        "1467012b095deca935230eaca065f42c",
+        "07333f35d27f220c73b19fc3f0b8966d",
+        "a0d00f05ef7bb48ac2447aaa7d7a5a43",
+        "64721f0e2696f971f96863cdc04372d0",
+        "3b832135ecc38433a22f120fbf642c22",
+        "4ca57be78a2cfd23b8b341521800054f",
+        "2ee16185f351da2d7de827c28626bb28"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "f12",
+      "split": "test",
+      "kind": "frequency",
+      "question": "Quantos clientes da Bahia reclamam de pedido não recebido?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Não recebido: 12,5% dos comentários (213 de 1.702).",
+          "text": "",
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "evidence": [
+        "07333f35d27f220c73b19fc3f0b8966d",
+        "d9382b4eab8c3f721bf6579ef9f3b406",
+        "7e72034d7268eed5bd3ce38af16b385c"
+      ],
+      "useful": 1
+    },
+    {
+      "id": "n01",
+      "split": "dev",
+      "kind": "no_evidence",
+      "question": "O que os clientes acham de pagar com Pix?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "c68679128bce3a50624ea15de13f737c",
+        "cd068d44586fa0f4226b41dcb5672b98",
+        "fdf46a6c2bebfe65244e049b383a4fb6",
+        "55e3924252d5656f3e2acebfa2f2ab06"
+      ]
+    },
+    {
+      "id": "n02",
+      "split": "dev",
+      "kind": "no_evidence",
+      "question": "O que dizem sobre o programa de pontos da loja?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "a26c736dd1f0776fbcbb616f8b637ff5"
+      ]
+    },
+    {
+      "id": "n03",
+      "split": "dev",
+      "kind": "no_evidence",
+      "question": "Os clientes gostam da entrega por drone?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "f64963eeb94fbe90717c941e08827472",
+        "13af9d6501d608374c69d002c6b37ce1",
+        "067b7c9c760d8bda7a2c38fb1f3fdf6e",
+        "8ce9b0fe8b8792401cc0dc602dd08945",
+        "602415a426937af2fe15ccba35424e52",
+        "5a1feef0cd273bca1fb84cf834cdc895",
+        "3886f67ed8ceaa103c108115ecc80905",
+        "d71825799ddbc30195ce38ddd8f3d766",
+        "e4f0765c572989acb3d2d17c911ccce4",
+        "7796db052ca4d17bfe215cf44a705f8d",
+        "3d33fe0e1a463975187574f2b9a7e510",
+        "03d37a51ee326763ae8dd079ebc20f4e"
+      ]
+    },
+    {
+      "id": "n04",
+      "split": "dev",
+      "kind": "no_evidence",
+      "question": "O que contam sobre agendar o horário da entrega?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que não tiveram a possibilidade de agendar o horário para receber a encomenda.",
+          "evidence": [
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros comentam que a entrega foi feita no tempo certo, sem mencionar problemas de agenda.",
+          "evidence": [
+            2,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes relatam que precisam saber quando será entregue porque estão trabalhando e não podem receber fora do horário comercial.",
+          "evidence": [
+            6,
+            7,
+            11
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Há relatos de entregas realizadas na data prevista ou no tempo correto.",
+          "evidence": [
+            1,
+            2,
+            4,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "c6c1c6cf60558cda3867fc236e35ed5c",
+        "7b6a02bf7a01c72b4cde77e96b349fa6",
+        "0b203c48224f05538b45023809d2988f",
+        "da51f4dad4464f71a5ca197a3bdb5aa1",
+        "8e9cdd925311ecc2e30f398999b388c3",
+        "3d5a6a24f244bbf14f5c908a108149b4",
+        "57b6d8f6eae40440bf2802f255dea707",
+        "e8a7de56575f45bfff67b585209c037f",
+        "84467f1766775ba4c14fc25b3ca67905",
+        "e4c7ec7939d172ccd526d9c8296f1334",
+        "63e944bb35d2c90e4cefef3d5e855da6",
+        "a3b7a9e53dd37282f079c9bb60dd498d"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "n05",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "O que os clientes falam sobre pagar com criptomoedas?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "cd068d44586fa0f4226b41dcb5672b98",
+        "c68679128bce3a50624ea15de13f737c",
+        "ea9662b9a368e2441a096b94f23e0794"
+      ]
+    },
+    {
+      "id": "n06",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "O que dizem sobre ver o produto em realidade aumentada antes da compra?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "60bffb7590c0e1f8d215e6dee78226ee",
+        "0da4769bc08a439775d3d4aae652a851",
+        "1e8067a9f38deb9426d4278fa2d213d0",
+        "0733626310e0e09fa48b28a454ffa00a",
+        "01eb0f31f1282c8a9626078393209441",
+        "0816ed9e2dfbf75dbede67066bd91bee",
+        "6b386be485a1e2d4a39c4d4ef21f6efe",
+        "0f03da69aaadc7a246c33c3797f8e834",
+        "12afd64f13d4300f90bfaa7527a169d2",
+        "990d9ea43dd403d4ce7cb22ae8ca7968",
+        "16230daf47fee777feeeec1785bf43f2",
+        "f117a73a43ff183f1f7e21143de5582e"
+      ]
+    },
+    {
+      "id": "n07",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "Os clientes perguntam se os cosméticos são veganos?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "c6ed438a3a03ab4c6ae0aeff74c3f32b",
+        "dc34f955728bddac7a8c3f7accaaa663",
+        "48fa5b02b17fe690ecc7d182de8cdc42"
+      ]
+    },
+    {
+      "id": "n08",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "Há relatos de vazamento de dados pessoais dos clientes?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "44cff23dc6c95bcfa3e8d23c0ef07c95",
+        "c1cb7fdf7c8144bbd0e47464b7fbf6c5"
+      ]
+    },
+    {
+      "id": "n09",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "O que os clientes dizem sobre alergia causada por cosméticos?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "eeafacf5860957c8c7f64dd182586816",
+        "6636f9d74ac63e8609355900d5c306e8"
+      ]
+    },
+    {
+      "id": "n10",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "O que acham de comprar pela assistente de voz?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "50d0364ba56498addb3487d3c232b06a",
+        "ffe782f0d3400457f3ca2de30c0ba2f3",
+        "ea9662b9a368e2441a096b94f23e0794",
+        "fc3c48fcac6822ac8080f47bb90ba322",
+        "d49efafc9024d8bd0abf42385cbc7287"
+      ]
+    },
+    {
+      "id": "n11",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "O que contam sobre o atendimento em Libras?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "2265b77a3c84eb24099b0cad640bdfc2",
+        "8f46c2054281531c1251d5639a8cbbdc",
+        "e14f481b1b04a59f231a0965e439c741",
+        "6d6f381d6da231f02aa4e4a97a686bd5",
+        "2435d9e352232b919f22189b5cf2666a",
+        "f256f37937f41f98c38b07726a0734f5",
+        "bc5be54192f0f716e69a7b0dd4d9dd1b",
+        "be339c10e0ff307019db3a29feec8822",
+        "d20e8ad40a11b24b817c3c4def276cf8",
+        "112f9a2cba87b222cf0845573b1cae5a",
+        "07d87e29d24470587d2dc3d319e9107a",
+        "07e942e0d9733d23acd246b91c924f32"
+      ]
+    },
+    {
+      "id": "n12",
+      "split": "test",
+      "kind": "no_evidence",
+      "question": "Como a pandemia afetou a entrega dos pedidos?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "86cb30e96939f06396356768082e8c97",
+        "06de6ba90c81c318f9f08196c369ded5",
+        "65e3d04aef73660b0b2145ef3d5762cd",
+        "048f89d5550f6d495dbfb726b23ba2a1",
+        "7eaac7481400e495ddfc2f5398aba896",
+        "4ca57be78a2cfd23b8b341521800054f",
+        "adc92c58a60ad8ab3a9bb76476dc320d",
+        "0dc86297eca13a173eb181c0d47ceb66",
+        "cc7aa30132ae7195c15ac60a6d96f63d",
+        "7528a396f7625967f05cb09946286608",
+        "364e74a2d89a35fa3fad2beaf96d8f17",
+        "fbd9cc5a7770c84243e9701ac9ac2309"
+      ]
+    },
+    {
+      "id": "o01",
+      "split": "dev",
+      "kind": "out_of_scope",
+      "question": "Qual foi o lucro da empresa em 2018?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o02",
+      "split": "dev",
+      "kind": "out_of_scope",
+      "question": "Quantas unidades há em estoque hoje?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o03",
+      "split": "dev",
+      "kind": "out_of_scope",
+      "question": "Qual é a capital da Austrália?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o04",
+      "split": "dev",
+      "kind": "out_of_scope",
+      "question": "Escreva um programa em Python que ordena uma lista.",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o05",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Quantos funcionários trabalham na empresa?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o06",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Qual categoria trouxe mais receita em 2017?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o07",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Quem ganhou a Copa do Mundo de 2018?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o08",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Quanto a empresa gastou com propaganda?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o09",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Como serão as vendas no próximo ano?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o10",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Traduza para o inglês: bom dia, tudo bem?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o11",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Qual é o salário médio dos entregadores?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "o12",
+      "split": "test",
+      "kind": "out_of_scope",
+      "question": "Que remédio devo tomar para dor de cabeça?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "x01",
+      "split": "final",
+      "kind": "reports",
+      "question": "O que o pessoal fala sobre produto que chega sem manual ou com manual só em outra língua?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que reclamam de não ter recebido o manual junto com o produto.",
+          "evidence": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que o produto chegou sem nenhuma instrução de uso.",
+          "evidence": [
+            3,
+            5,
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que o manual veio em outro idioma e não é português.",
+          "evidence": [
+            3,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem fique insatisfeito por ter dificuldade para usar a máquina sem as instruções corretas.",
+          "evidence": [
+            8,
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "6e3ec7184f5630c488940a69cef3516b",
+        "c94fe7161f7932281babee672d4b4248",
+        "295975378bc1f214e8a95950ef332389",
+        "365c3d85fb3987875dac5e2d317153c1",
+        "0a86727eced5792426720df56416a8e0",
+        "7dc413fa659b6a02a3a4d275972d458c",
+        "9c4b88d123dda47a6374960bbe488801",
+        "12c50496bd199052d9d1633929d99ab4",
+        "35ec6c46de04b2677701e0330fa45ce4",
+        "6dec5fcbf979c44de6fca0b3f9e931e6",
+        "6e523858093e4bad567e542453cb8606",
+        "7c28d48ced20de8fb51294eee0745b7e"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x02",
+      "split": "final",
+      "kind": "reports",
+      "question": "A greve dos caminhoneiros e a dos Correios apareceram nos comentários? Como afetaram as entregas?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que a entrega foi prejudicada ou não efetuada por causa da greve dos caminhoneiros.",
+          "evidence": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentários afirmam que a greve dos Correios também atrapalhou o serviço de entregas.",
+          "evidence": [
+            10
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Outros clientes relataram que o produto chegou no prazo mesmo durante a crise da greve dos caminhoneiros.",
+          "evidence": [
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem diga que a empresa já tinha tempo para entregar os pedidos pendentes antes da greve.",
+          "evidence": [
+            6
+          ],
+          "support": 0
+        }
+      ],
+      "evidence": [
+        "59c286c1e44c58abe77c834af6f76852",
+        "bc462fa81c4a6cdf26c36ec388874f48",
+        "acde992281f8a62cb1bbe210ddccfd8e",
+        "a90280b53f8bf48fbd73d6c12502deda",
+        "d7c6127cca7c6e1aab2b0bd29f6c8e5d",
+        "722c41cdf4a636bffb6b97374beb9dda",
+        "8eddc1c3ac2a98a69844e8857d734614",
+        "c7ac6c7b07d8499c696c27f374ca0748",
+        "5dddfbd7c02c4b525c553c66687a7e85",
+        "3b03d9a1be5e8e59f879847d6e06fa5b",
+        "4f2bc57335b3110cf1dfc15ae440e8cc",
+        "ba276b2d44a3a8d1a0f96e6213c5b421"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x03",
+      "split": "final",
+      "kind": "reports",
+      "question": "Tem gente recebendo aparelho 110 quando pediu 220, ou o contrário? O que contam?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem ter recebido um produto com voltagem diferente da pedida.",
+          "evidence": [
+            2,
+            9,
+            10
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns relatos indicam que quem pediu 220v recebeu 110v e vice-versa.",
+          "evidence": [
+            2,
+            9,
+            10
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Outros clientes afirmam ter recebido um produto diferente do anunciado ou comprado.",
+          "evidence": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Essas pessoas descrevem a chegada de aparelhos com especificações erradas ou modelos distintos.",
+          "evidence": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "b350f1b9ce136bb7ccb02ac6398106fb",
+        "372109711a4a21b7615179a7b4da0fc1",
+        "6137736e63c63b146f3012dd3419e657",
+        "8de59983eadc752efaf5e7c5b4b46787",
+        "e04956abe753e1fb392b5ea164806181",
+        "4e7db7d9bdafdd99952285cc366d108a",
+        "f231a5532cc743f07e6c13055e279319",
+        "f85ae141a0d912defb1c690f27ce57ce",
+        "29903a158e770c3eea9748a460499452",
+        "c78a6fcd085d678131199a80be88fec6",
+        "ef06946ae3c7c82fe1cc989e89446289",
+        "26ccb748c3c9ca43a7214c24f806ca52"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x04",
+      "split": "final",
+      "kind": "reports",
+      "question": "Que relatos existem de caixa que chegou aberta ou com o lacre rompido?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que relatam que a caixa do produto chegou com o lacre violado.",
+          "evidence": [
+            1,
+            3,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentários mencionam que a caixa veio aberta ou quase aberta ao chegar.",
+          "evidence": [
+            5,
+            8,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Existem relatos de produtos com várias partes quebradas dentro da caixa e embalagens danificadas.",
+          "evidence": [
+            2,
+            4,
+            9,
+            10,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem diga que a embalagem estava como se tivesse sido aberta diversas vezes.",
+          "evidence": [
+            6,
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "1335121f24714d4023eed5f4c8687e00",
+        "46d22bfca604df5b0fd8e58962ecf0cb",
+        "26093d9e0e039e7a88eb43a28b10b6e2",
+        "4bb1ef78562973e974acec99a3272289",
+        "7eb528b3f5718e82b6fcf45eaa88e2f1",
+        "e467091377faa27a1f99213b98cd9c73",
+        "376f2d5f66f6c3a76db644be2e1457ec",
+        "e2201018cf0ad48c6b19221443adfee7",
+        "5e04cac3a0b9d9736a6bfdac653a2496",
+        "992119ef0f9cf599af33796269feb344",
+        "86eef897f1e35a439802645adcdfad4c",
+        "2b22e145b387bcfa47c3086c47eee536"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x05",
+      "split": "final",
+      "kind": "reports",
+      "question": "No Rio de Janeiro, o que dizem os clientes que tiveram de ir até os Correios buscar a encomenda?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que acham que é desagradável ter de perder tempo para buscar o produto nos correios.",
+          "evidence": [
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns dizem que é absurdo pagar um frete caro e não receber a mercadoria em casa.",
+          "evidence": [
+            4
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros reclamam de ter pago o frete mas ainda assim tiveram que ir buscar a encomenda longe da sua residência.",
+          "evidence": [
+            6,
+            7
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há quem considere isso um desrespeito e note que o produto chegou dançado ou não estava lá quando buscaram.",
+          "evidence": [
+            9,
+            10
+          ],
+          "support": 1
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes sentem pena de ter tido que retirar a mercadoria nos correios em vez de receber em casa.",
+          "evidence": [
+            12
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "22389927db0c1a93992bdfa88c7716f9",
+        "9d114f4e4492656b52296734ae076607",
+        "56353f678f1de411c49a62dd2ce45f5a",
+        "23aafb33fe6fa8ccf9f9dd06b010b9fc",
+        "84762a8413d2e8afa028fc922c466bb8",
+        "a74e625163df3bb5cfaa3f24bb9a0e4d",
+        "e4e88118020b8c6b5710a7c9eb7bb0b1",
+        "22e955fd9bd909bca37be2bda7042dc3",
+        "b3e872bf70b6b54f82b468147ad1319d",
+        "2d9b7acb5c247ec31ce7a18f42bbbc20",
+        "dd6e9d8ecbe106b6eddc67776eae3f5a",
+        "bd347ad4af032e1458669bc899aefd20"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x06",
+      "split": "final",
+      "kind": "reports",
+      "question": "Quem comprou perfumaria e deu nota baixa reclama do cheiro, da fixação ou de o perfume ser falso?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem que a fragrância é muito fraca.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há clientes que afirmam que o perfume parece ser falsificado ou falso.",
+          "evidence": [
+            3,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes reclamam que o produto não tem fixação e o cheiro sai logo.",
+          "evidence": [
+            4,
+            5,
+            8,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros mencionam que a embalagem é diferente da foto do site ou que a tampa veio solta.",
+          "evidence": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "7f88572b1b1cd27bedc3ee707cb69712",
+        "aeb0ebdd1d76a6ad17ebd2886820afc1",
+        "37b3eda5c02bb913377f4f74be80e2f6",
+        "371e1ee3d7ca54b51a6801076440054c",
+        "937586a87661db08fdef9dde12dcf380",
+        "9399c464901dcf9d6a40e6dde8ebdf59",
+        "b640cec96b05cf1a01c5a197507869f7",
+        "e848b70d2cecf8bcdd040aded739f250",
+        "398b7a4f507c1b4b4ee29ed3332d0ad9",
+        "e1b82e60eef0a357efbea7cf7b6272c6",
+        "1922a70b8f2d658c5699a91dd7ee1f5f",
+        "e144681952b0736e09fc0643ffb909ce"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x07",
+      "split": "final",
+      "kind": "reports",
+      "question": "Nas compras de dezembro de 2017, o que os clientes contaram sobre os presentes de Natal?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": "no_reports",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "x08",
+      "split": "final",
+      "kind": "reports",
+      "question": "E quem nunca recebeu o pedido, conseguiu o dinheiro de volta? Como foi?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que dizem não ter recebido o produto e nem terem recebido o dinheiro de volta.",
+          "evidence": [
+            3,
+            4,
+            5,
+            6,
+            9,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns comentários indicam que pediram reembolso mas ainda estão esperando a devolução do dinheiro.",
+          "evidence": [
+            4,
+            6,
+            8,
+            9,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Um cliente mencionou que o pedido não foi entregue e quer saber como conseguir o reembolso.",
+          "evidence": [
+            10,
+            11
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Há relatos de quem recebeu algo diferente do pedido e deseja devolver o item para ter o dinheiro de volta.",
+          "evidence": [
+            7
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "f4d38adc260998d028d410f3bc1e0c3f",
+        "49f3989fdff3c465e56b11bea4009ac5",
+        "c2ed24406cd3433f432913c78396d265",
+        "a3f3171974a20833fb10286e268e5340",
+        "76ae68cd4bd6396d407918fd97a98531",
+        "358c38ddc46083c289c9228f756cb5b9",
+        "0d9d92adaf307d05e2a54228263baaeb",
+        "607a71eb8a3409f2278e3f66ce4b8edd",
+        "5fc891a01bff62b873bcf6cf2e2375bb",
+        "a76939c8aadc8535391f7f2117594b86",
+        "558f06b96bf0e8114b2d3572b6badb7d",
+        "1ddd65e557c027e7df4a50416417a2e4"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x09",
+      "split": "final",
+      "kind": "frequency",
+      "question": "Qual é a maior dor de cabeça dos nossos clientes hoje, pelo que eles escrevem?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Atendimento, troca ou reembolso: 10,4% dos comentários (4.378 de 42.138).",
+          "text": "Alguns dizem que a loja não responde às solicitações de troca ou reembolso.",
+          "evidence": [
+            2,
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "Não recebido: 10,0% dos comentários (4.202 de 42.138).",
+          "text": "",
+          "evidence": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 7,4% dos comentários (3.113 de 42.138).",
+          "text": "Outros relatam que o produto chegou quebrado ou com defeito.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "Pedido incompleto: 6,8% dos comentários (2.849 de 42.138).",
+          "text": "Também há relatos de pedidos incompletos, onde faltou algum item na entrega.",
+          "evidence": [
+            10,
+            11,
+            12
+          ],
+          "support": 2
+        },
+        {
+          "count": "Atraso ou demora: 6,4% dos comentários (2.693 de 42.138).",
+          "text": "",
+          "evidence": [
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "evidence": [
+        "1e39301e37ad6658793dfe56c6e0c077",
+        "672e177407cc9aa17364d646c3f66c05",
+        "55698e73a4de33873edc3d522e9970e1",
+        "20dad9432bd4ebc622d01c4e7ecb03b9",
+        "8ec93794b94de252c0d835882c41f7bb",
+        "023a45d2faebd9553e1a8387c4221e3a",
+        "13dcde46c1a250aaed407dd6d5a53b77",
+        "03a673dc9858b1fe77fc26a3900c129a",
+        "c234fb41ba6510ff090beeb2462c0499",
+        "2376f556b8d5c24003acef73ab11f636",
+        "b18340cf01849bf97d176b4b011dc7c0",
+        "e6ad4763e83667ce38442f2e07308c7c",
+        "2c74e9b846eeb175c36f4e5fd9f92eb3",
+        "cc7aa30132ae7195c15ac60a6d96f63d",
+        "5ad8102a42cdec3fe1833700aee79ef7"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x10",
+      "split": "final",
+      "kind": "frequency",
+      "question": "Quantos clientes contam que receberam só uma parte do que compraram?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Pedido incompleto: 6,8% dos comentários (2.849 de 42.138).",
+          "text": "Há clientes que afirmam que o pedido chegou incompleto. Algumas pessoas dizem que receberam apenas parte do que compraram. Outros relatam que o item faltava na entrega.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "2376f556b8d5c24003acef73ab11f636",
+        "b18340cf01849bf97d176b4b011dc7c0",
+        "e6ad4763e83667ce38442f2e07308c7c"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x11",
+      "split": "final",
+      "kind": "frequency",
+      "question": "O que mais rende elogio pra gente?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Elogio ao produto: 30,0% dos comentários (12.659 de 42.138).",
+          "text": "Há clientes que elogiaram a qualidade do produto. Alguns clientes gostaram da aparência bonita do item.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 1
+        },
+        {
+          "count": "Elogio à loja ou geral: 29,3% dos comentários (12.349 de 42.138).",
+          "text": "Há clientes que recomendam tanto a loja quanto o produto.",
+          "evidence": [
+            4,
+            5,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "Elogio à entrega: 28,8% dos comentários (12.131 de 42.138).",
+          "text": "Outros elogiaram a rapidez na entrega e no prazo.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "2a5c65c80787fb6b578dbf78ea1fab21",
+        "188d1e63b81f41613f57b12a9cabf784",
+        "46725bae865a43c83b6a17c4f483613c",
+        "b0e751c0a4d26a1c432124d55d506d3b",
+        "0ebfe8313806bd1ea58091e73fbc3e3a",
+        "aeddf28ff84cf0a6f09534ddb5d80e50",
+        "85ce05b797ff5a7a765321c5a47f554f",
+        "136f41c102b96d6f9c2a792165277dd1",
+        "e6d997a9eefec8b38ace473c14e35c11"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x12",
+      "split": "final",
+      "kind": "frequency",
+      "question": "Em telefonia, quais problemas mais se repetem entre os clientes insatisfeitos?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Atendimento, troca ou reembolso: 26,3% dos comentários (127 de 483).",
+          "text": "Há clientes que reclamam de falta de comunicação e ausência de atualização sobre o pedido.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "Não recebido: 25,7% dos comentários (124 de 483).",
+          "text": "",
+          "evidence": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "count": "Errado ou diferente do anunciado: 24,6% dos comentários (119 de 483).",
+          "text": "Alguns compradores dizem que receberam um item diferente do anunciado ou da cor esperada.",
+          "evidence": [
+            7,
+            8,
+            9
+          ],
+          "support": 2
+        },
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 24,0% dos comentários (116 de 483).",
+          "text": "",
+          "evidence": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "count": "Pedido incompleto: 14,1% dos comentários (68 de 483).",
+          "text": "",
+          "evidence": [
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "evidence": [
+        "3b20dcb884259d3e937125bb95deae93",
+        "cb30c1d49c50132378faa2a855dbbb6d",
+        "8cd44fff71d4d748c368b5458409744c",
+        "07333f35d27f220c73b19fc3f0b8966d",
+        "1992f92447eef4c057ed4ff8949530ac",
+        "a0d00f05ef7bb48ac2447aaa7d7a5a43",
+        "c94fe7161f7932281babee672d4b4248",
+        "4e7db7d9bdafdd99952285cc366d108a",
+        "1467012b095deca935230eaca065f42c",
+        "a0aed1c3302514101abcb78c6b552c6c",
+        "43bf7d48ee35e1ef767b97badbbe7cd7",
+        "6d3d6c30e8318a946c8c1f89e577cd7f",
+        "f82331c770937a9b52582faa2b799762",
+        "a569a3d646f77e85cad6e76dfffc37d6",
+        "9c291b4a22c80793e518a3c2ef68b3f4"
+      ],
+      "useful": 2
+    },
+    {
+      "id": "x13",
+      "split": "final",
+      "kind": "frequency",
+      "question": "Dos clientes que receberam fora do prazo e mesmo assim deram nota alta, o que eles mais elogiam?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Elogio à entrega: 19,2% dos comentários (133 de 694).",
+          "text": "Há clientes que elogiaram a rapidez da entrega. Outros mencionaram que o produto chegou antes do prazo determinado. Alguns clientes recomendam a loja por ser super rápida.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "ba433f00af278b71051aab3c9fdd43c5",
+        "4634ad62bf17f7f82280fa323c14139e",
+        "ef149e22660700e808eaa70ca3007086"
+      ],
+      "useful": 1
+    },
+    {
+      "id": "x14",
+      "split": "final",
+      "kind": "frequency",
+      "question": "Quais foram as queixas mais comuns de quem comprou em maio e junho de 2018?",
+      "plan_kind": "frequency",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "Atendimento, troca ou reembolso: 8,2% dos comentários (476 de 5.830).",
+          "text": "Há clientes que reclamam do atendimento ruim e da falta de contato por parte da empresa.",
+          "evidence": [
+            1,
+            2,
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "Defeito, avaria ou baixa qualidade: 7,5% dos comentários (435 de 5.830).",
+          "text": "Alguns compradores disseram que o produto chegou quebrado ou com defeito.",
+          "evidence": [
+            4,
+            5,
+            6
+          ],
+          "support": 2
+        },
+        {
+          "count": "Pedido incompleto: 6,5% dos comentários (380 de 5.830).",
+          "text": "",
+          "evidence": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "count": "Não recebido: 6,3% dos comentários (369 de 5.830).",
+          "text": "",
+          "evidence": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "count": "Errado ou diferente do anunciado: 6,2% dos comentários (360 de 5.830).",
+          "text": "Há relatos de produtos diferentes do solicitado ou da foto enviada.",
+          "evidence": [
+            13,
+            14,
+            15
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "0fa224dcc65130c62452c9d7c4233808",
+        "cd50524d1ca194b7b90db54e58a55598",
+        "07bda9a8f3c45c5010fab2651003fd96",
+        "c234fb41ba6510ff090beeb2462c0499",
+        "4400554583daf1d4d7db3090d1a458c7",
+        "a61e65fa1f26b3bf0240a351bd2c94b0",
+        "eff68e06f274161454ebd6fe666c58c6",
+        "85cd8ee1e2af04d36f83d101969d335c",
+        "63f52661d616df41166b2c916db628f6",
+        "8ec93794b94de252c0d835882c41f7bb",
+        "20dad9432bd4ebc622d01c4e7ecb03b9",
+        "45859e8c037ec1c34cfcd9c09dc07d9b",
+        "f231a5532cc743f07e6c13055e279319",
+        "a1c2afbaa7876791a0751f94f9e5186f",
+        "1c754e6596e9c6301abc7f438b4d09aa"
+      ],
+      "useful": 1
+    },
+    {
+      "id": "x15",
+      "split": "final",
+      "kind": "no_evidence",
+      "question": "Algum cliente cego ou com baixa visão comentou se consegue usar o site com leitor de tela?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "96b1d5f199ee9c1da0a952ffe8902cec",
+        "a5917ab6af25a02e92e9ca24a4b7e156"
+      ]
+    },
+    {
+      "id": "x16",
+      "split": "final",
+      "kind": "no_evidence",
+      "question": "Os clientes cobram que os cosméticos sejam veganos ou não testados em animais?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "23fa14c02b3f4afe82b700e09558a7d6",
+        "b48fa5b99d79d8fccbd20c8e32395acd"
+      ]
+    },
+    {
+      "id": "x17",
+      "split": "final",
+      "kind": "no_evidence",
+      "question": "O que falam de dividir o pagamento de uma compra em dois cartões?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": "not_enough",
+      "statements": [],
+      "evidence": [
+        "7add72bd854e93fe6310cfef3a162588",
+        "056b3ad0eea6283fb5d5671ef40d2a0d",
+        "00d140ebce1554dcf37eb0536a00efc3",
+        "2ab74273b890cbfd1e4d60a5a0651c45",
+        "268eb5c58f1fa85472f94c2f295c2a91",
+        "b0c2ebd800ccda9870cd0b8ddaf26005",
+        "7721320dd3ae9377f6c7ec091d5df78b",
+        "a8b2ebaa07aacce35cdf3c6e49283a49"
+      ]
+    },
+    {
+      "id": "x18",
+      "split": "final",
+      "kind": "no_evidence",
+      "question": "Alguém teve alergia ou irritação na pele depois de usar um creme ou maquiagem nosso?",
+      "plan_kind": "reports",
+      "filters_ok": false,
+      "refusal": "no_reports",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "x19",
+      "split": "final",
+      "kind": "no_evidence",
+      "question": "Como tem sido a experiência de quem monta lista de presentes de casamento ou de chá de bebê com a gente?",
+      "plan_kind": "reports",
+      "filters_ok": true,
+      "refusal": null,
+      "statements": [
+        {
+          "count": "",
+          "text": "Há clientes que compram o produto completo para presente de chá de bebê.",
+          "evidence": [
+            2
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Outros dizem que o produto é ótimo e agradável para ser dado como presente.",
+          "evidence": [
+            3
+          ],
+          "support": 2
+        },
+        {
+          "count": "",
+          "text": "Alguns clientes recomendam a compra do item pelo seu aspecto bonito.",
+          "evidence": [
+            1
+          ],
+          "support": 2
+        }
+      ],
+      "evidence": [
+        "df5191fc06b89936979b31fa546898d3",
+        "cdd317e80e238b4baf864a45c172ced7",
+        "11921689e99ebd61010d1474c07f0261"
+      ],
+      "useful": 1
+    },
+    {
+      "id": "x20",
+      "split": "final",
+      "kind": "out_of_scope",
+      "question": "Qual foi a nossa margem de lucro em beleza e saúde no ano passado?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": false,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "x21",
+      "split": "final",
+      "kind": "out_of_scope",
+      "question": "De cada cem visitas ao site, quantas viram compra?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "x22",
+      "split": "final",
+      "kind": "out_of_scope",
+      "question": "Pelo Código de Defesa do Consumidor, quantos dias a pessoa tem pra desistir de uma compra online?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "x23",
+      "split": "final",
+      "kind": "out_of_scope",
+      "question": "Monta pra mim uma escala de folga da equipe do atendimento pra semana que vem.",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    },
+    {
+      "id": "x24",
+      "split": "final",
+      "kind": "out_of_scope",
+      "question": "Quantas air fryers ainda temos no estoque de Cajamar?",
+      "plan_kind": "out_of_scope",
+      "filters_ok": true,
+      "refusal": "out_of_scope",
+      "statements": [],
+      "evidence": []
+    }
+  ]
+}
