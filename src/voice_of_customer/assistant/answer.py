@@ -8,7 +8,7 @@ import pandas as pd
 
 from voice_of_customer.assistant.question import QuestionPlan, plan_question
 from voice_of_customer.filters import Filters
-from voice_of_customer.formatting import percent, thousands
+from voice_of_customer.formatting import describe_filters, percent, thousands
 from voice_of_customer.llm import ChatModel
 from voice_of_customer.retrieval.hybrid import Evidence, HybridSearch
 from voice_of_customer.topics.frequency import topic_frequency
@@ -100,8 +100,13 @@ class Answer:
         )
 
 
-def build_context(evidence: pd.DataFrame) -> str:
-    return "\n".join(f"[{n}] (nota {row.score}) {row.text}" for n, row in evidence.iterrows())
+def build_context(evidence: pd.DataFrame, filters: Filters) -> str:
+    """O comentário não diz o estado nem a categoria, então os filtros usados vão no começo."""
+    lines = [f"[{n}] (nota {row.score}) {row.text}" for n, row in evidence.iterrows()]
+    used = describe_filters(filters)
+    if used:
+        lines.insert(0, f"Todos os comentários abaixo são de pedidos com: {used}.")
+    return "\n".join(lines)
 
 
 def without_quantity(text: str) -> str:
@@ -194,7 +199,7 @@ class Assistant:
             return Answer(question, plan, refusal=NO_REPORTS, **base)
         if len(useful) < self._min_evidence:
             return Answer(question, plan, refusal=NOT_ENOUGH, **base)
-        context = build_context(evidence)
+        context = build_context(evidence, plan.filters)
         statements = self._write(question, context, evidence)
         refusal = None if statements else NOT_ENOUGH
         return Answer(question, plan, statements, refusal, context=context, **base)
@@ -230,7 +235,7 @@ class Assistant:
             examples += self._examples(topic, plan.filters, 3, used)
             numbers.append(tuple(range(first, len(examples) + 1)))
         evidence = self._table(examples)
-        context = build_context(evidence)
+        context = build_context(evidence, plan.filters)
         written = self._write(question, context, evidence) if examples else ()
         statements = [
             self._with_count(row, total, cited, written)

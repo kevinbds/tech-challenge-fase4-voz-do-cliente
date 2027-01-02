@@ -63,3 +63,12 @@ def test_reranker_sets_final_order(documents, vector):
     search = HybridSearch(documents, LexicalSearch(documents), vector, prefer_broken)
     first = search.search("entrega", 3)[0]
     assert (documents["id"].iat[first.position], first.relevance) == ("b", 1.0)
+
+
+def test_reranker_keeps_best_relevance_between_question_and_rewrite(documents, vector):
+    def only_short_query(query, texts):
+        return [0.9 if query == "quebrado" and "quebrado" in t else 0.1 for t in texts]
+
+    search = HybridSearch(documents, LexicalSearch(documents), vector, only_short_query)
+    first = search.search("O que dizem do produto?", 3, rewrite="quebrado")[0]
+    assert (documents["id"].iat[first.position], first.relevance) == ("b", 0.9)

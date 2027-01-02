@@ -26,6 +26,7 @@ de uma loja online brasileira, escritos entre 2016 e 2018. Devolva JSON.
 Assunto que um cliente poderia comentar é "reports", mesmo que pareça raro.
 
 "search": a pergunta reescrita em poucas palavras, do jeito que um cliente escreveria o comentário.
+Fale só do assunto. Deixe de fora o que já virou filtro: estado, data, nota e categoria.
 
 "focus": "complaints" se a pergunta quer problemas ou reclamações, "praise" se quer elogios ou o que
 agrada, "all" se quer os dois ou não diz.

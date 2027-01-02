@@ -57,13 +57,18 @@ class HybridSearch:
     def search(
         self, question: str, k: int = 12, filters: Filters = NO_FILTERS, rewrite: str = ""
     ) -> list[Evidence]:
-        """Com "rewrite", busca também por esse texto. A reordenação usa sempre a pergunta."""
+        """Com "rewrite", busca também por esse texto, e vale a maior relevância dos dois.
+
+        Só a pergunta não basta: "O que os clientes do Rio dizem sobre a greve?" recebe relevância
+        quase zero até em comentário sobre a greve, porque ninguém escreve assim.
+        """
+        queries = [text for text in (question, rewrite) if text]
         # Repetidos ocupam vagas, então cada busca traz o dobro do necessário.
         rankings = [
             without_duplicates(self.documents, engine.search(text, 2 * self._candidates, filters))[
                 : self._candidates
             ]
-            for text in filter(None, (question, rewrite))
+            for text in queries
             for engine in (self._lexical, self._vector)
         ]
         positions = without_duplicates(self.documents, rrf(rankings))
@@ -72,7 +77,8 @@ class HybridSearch:
         if self._rerank and positions:
             positions = positions[: self._candidates]
             texts = [self.documents["text"].iat[p] for p in positions]
-            scores = [float(s) for s in self._rerank(question, texts)]
+            by_query = [self._rerank(query, texts) for query in queries]
+            scores = [float(max(values)) for values in zip(*by_query, strict=True)]
             order = sorted(range(len(positions)), key=lambda i: -scores[i])
             positions, scores = [positions[i] for i in order], [scores[i] for i in order]
         return [

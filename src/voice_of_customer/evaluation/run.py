@@ -13,7 +13,7 @@ from voice_of_customer.models import encoder, reranker
 from voice_of_customer.retrieval.lexical import LexicalSearch
 from voice_of_customer.retrieval.vector import VectorSearch
 
-LIMITS = (0.0, 0.005, 0.02, 0.05, 0.1)
+LIMITS = (0.0, 0.02, 0.05, 0.1, 0.2, 0.3)
 
 
 def save(name: str, content: dict) -> None:

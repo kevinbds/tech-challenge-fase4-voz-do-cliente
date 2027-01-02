@@ -54,6 +54,12 @@ def test_answer_cites_the_comments_it_used(documents, vector):
     assert answer.evidence.loc[1, "text"] in model.received[-1]
 
 
+def test_model_is_told_which_filters_were_used(documents, vector):
+    model = FakeModel(plan={"states": ["SP"], "scores": [1, 2]})
+    build(documents, vector, model).ask("O que dizem em São Paulo?")
+    assert "pedidos com: nota 1 ou 2; estado SP." in model.received[1]
+
+
 def test_out_of_scope_does_not_search_or_write(documents, vector):
     model = FakeModel(plan={"kind": "out_of_scope"})
     answer = build(documents, vector, model).ask("Qual foi o lucro?")
