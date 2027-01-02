@@ -26,6 +26,23 @@ def ndcg(grades: list[int], all_grades: list[int], k: int) -> float:
     return gain(grades) / best if best else 0.0
 
 
+def wilson(hits: int, total: int, z: float = 1.96) -> tuple[float, float]:
+    """Intervalo de 95% para uma proporção. Serve também para poucos casos e para 0 ou 100%."""
+    share = hits / total
+    center = (share + z**2 / (2 * total)) / (1 + z**2 / total)
+    margin = z * np.sqrt(share * (1 - share) / total + z**2 / (4 * total**2)) / (1 + z**2 / total)
+    return round(max(0.0, float(center - margin)), 4), round(min(1.0, float(center + margin)), 4)
+
+
+def proportion(values: list[bool]) -> dict:
+    """Quantos acertos, de quantos casos, com o intervalo de 95%."""
+    hits, total = sum(values), len(values)
+    if not total:
+        return {"hits": 0, "total": 0}
+    low, high = wilson(hits, total)
+    return {"hits": hits, "total": total, "low": low, "high": high}
+
+
 def interval(values, sizes=None, rounds: int = 5000, seed: int = 42) -> dict[str, float]:
     """Média e intervalo de 95%, sorteando as perguntas com reposição.
 

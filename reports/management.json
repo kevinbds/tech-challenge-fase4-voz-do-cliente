@@ -273,11 +273,13 @@
   "not_received_timing": {
     "late": {
       "comments": 2031,
+      "after_deadline": 2026,
       "after_delivery": 77,
       "after_delivery_several_items": 13
     },
     "on_time": {
       "comments": 1134,
+      "after_deadline": 108,
       "after_delivery": 1127,
       "after_delivery_several_items": 301
     }
@@ -292,7 +294,18 @@
           "total": 614,
           "share": 0.1873,
           "low": 0.1584,
-          "high": 0.2201
+          "high": 0.2201,
+          "top_seller": {
+            "comments": 88,
+            "total": 446
+          },
+          "without_top_seller": {
+            "comments": 27,
+            "total": 168,
+            "share": 0.1607,
+            "low": 0.1129,
+            "high": 0.2237
+          }
         },
         {
           "category": "telefonia",
@@ -300,7 +313,18 @@
           "total": 1882,
           "share": 0.101,
           "low": 0.0881,
-          "high": 0.1154
+          "high": 0.1154,
+          "top_seller": {
+            "comments": 45,
+            "total": 499
+          },
+          "without_top_seller": {
+            "comments": 145,
+            "total": 1383,
+            "share": 0.1048,
+            "low": 0.0898,
+            "high": 0.1221
+          }
         },
         {
           "category": "informatica_acessorios",
@@ -308,7 +332,18 @@
           "total": 2782,
           "share": 0.0924,
           "low": 0.0822,
-          "high": 0.1037
+          "high": 0.1037,
+          "top_seller": {
+            "comments": 4,
+            "total": 154
+          },
+          "without_top_seller": {
+            "comments": 253,
+            "total": 2628,
+            "share": 0.0963,
+            "low": 0.0856,
+            "high": 0.1081
+          }
         },
         {
           "category": "relogios_presentes",
@@ -316,7 +351,18 @@
           "total": 2580,
           "share": 0.0891,
           "low": 0.0788,
-          "high": 0.1008
+          "high": 0.1008,
+          "top_seller": {
+            "comments": 120,
+            "total": 706
+          },
+          "without_top_seller": {
+            "comments": 110,
+            "total": 1874,
+            "share": 0.0587,
+            "low": 0.0489,
+            "high": 0.0703
+          }
         }
       ]
     },
@@ -329,7 +375,18 @@
           "total": 351,
           "share": 0.1026,
           "low": 0.075,
-          "high": 0.1387
+          "high": 0.1387,
+          "top_seller": {
+            "comments": 34,
+            "total": 232
+          },
+          "without_top_seller": {
+            "comments": 2,
+            "total": 119,
+            "share": 0.0168,
+            "low": 0.0046,
+            "high": 0.0592
+          }
         },
         {
           "category": "telefonia",
@@ -337,7 +394,18 @@
           "total": 1882,
           "share": 0.0893,
           "low": 0.0772,
-          "high": 0.103
+          "high": 0.103,
+          "top_seller": {
+            "comments": 55,
+            "total": 499
+          },
+          "without_top_seller": {
+            "comments": 113,
+            "total": 1383,
+            "share": 0.0817,
+            "low": 0.0684,
+            "high": 0.0973
+          }
         },
         {
           "category": "informatica_acessorios",
@@ -345,7 +413,18 @@
           "total": 2782,
           "share": 0.0766,
           "low": 0.0673,
-          "high": 0.087
+          "high": 0.087,
+          "top_seller": {
+            "comments": 18,
+            "total": 154
+          },
+          "without_top_seller": {
+            "comments": 195,
+            "total": 2628,
+            "share": 0.0742,
+            "low": 0.0648,
+            "high": 0.0849
+          }
         },
         {
           "category": "cama_mesa_banho",
@@ -353,7 +432,18 @@
           "total": 4318,
           "share": 0.0762,
           "low": 0.0687,
-          "high": 0.0845
+          "high": 0.0845,
+          "top_seller": {
+            "comments": 55,
+            "total": 706
+          },
+          "without_top_seller": {
+            "comments": 274,
+            "total": 3612,
+            "share": 0.0759,
+            "low": 0.0677,
+            "high": 0.085
+          }
         }
       ]
     },
@@ -366,7 +456,18 @@
           "total": 614,
           "share": 0.1694,
           "low": 0.1418,
-          "high": 0.2011
+          "high": 0.2011,
+          "top_seller": {
+            "comments": 81,
+            "total": 446
+          },
+          "without_top_seller": {
+            "comments": 23,
+            "total": 168,
+            "share": 0.1369,
+            "low": 0.093,
+            "high": 0.1971
+          }
         },
         {
           "category": "moveis_decoracao",
@@ -374,7 +475,18 @@
           "total": 2575,
           "share": 0.1173,
           "low": 0.1054,
-          "high": 0.1303
+          "high": 0.1303,
+          "top_seller": {
+            "comments": 85,
+            "total": 344
+          },
+          "without_top_seller": {
+            "comments": 217,
+            "total": 2231,
+            "share": 0.0973,
+            "low": 0.0857,
+            "high": 0.1103
+          }
         },
         {
           "category": "bebes",
@@ -382,7 +494,18 @@
           "total": 1074,
           "share": 0.0894,
           "low": 0.0738,
-          "high": 0.1079
+          "high": 0.1079,
+          "top_seller": {
+            "comments": 6,
+            "total": 99
+          },
+          "without_top_seller": {
+            "comments": 90,
+            "total": 975,
+            "share": 0.0923,
+            "low": 0.0757,
+            "high": 0.1121
+          }
         },
         {
           "category": "cama_mesa_banho",
@@ -390,7 +513,18 @@
           "total": 4318,
           "share": 0.0848,
           "low": 0.0768,
-          "high": 0.0934
+          "high": 0.0934,
+          "top_seller": {
+            "comments": 41,
+            "total": 706
+          },
+          "without_top_seller": {
+            "comments": 325,
+            "total": 3612,
+            "share": 0.09,
+            "low": 0.0811,
+            "high": 0.0998
+          }
         },
         {
           "category": "ferramentas_jardim",
@@ -398,7 +532,18 @@
           "total": 1577,
           "share": 0.0837,
           "low": 0.071,
-          "high": 0.0984
+          "high": 0.0984,
+          "top_seller": {
+            "comments": 81,
+            "total": 637
+          },
+          "without_top_seller": {
+            "comments": 51,
+            "total": 940,
+            "share": 0.0543,
+            "low": 0.0415,
+            "high": 0.0706
+          }
         }
       ]
     }
@@ -573,18 +718,63 @@
       "high": 0.0456
     }
   ],
-  "late_reviews": {
+  "late_peak": {
+    "from": "2017-11-01",
+    "to": "2018-03-31",
+    "rio_in_peak": {
+      "comments": 1121,
+      "total": 4278,
+      "share": 0.262,
+      "low": 0.2491,
+      "high": 0.2754
+    },
+    "others_in_peak": {
+      "comments": 2774,
+      "total": 28792,
+      "share": 0.0963,
+      "low": 0.093,
+      "high": 0.0998
+    },
+    "rio_outside": {
+      "comments": 331,
+      "total": 7891,
+      "share": 0.0419,
+      "low": 0.0377,
+      "high": 0.0466
+    },
+    "others_outside": {
+      "comments": 2158,
+      "total": 54601,
+      "share": 0.0395,
+      "low": 0.0379,
+      "high": 0.0412
+    }
+  },
+  "scores_by_delivery": {
     "late": {
       "reviews": 6384,
-      "mean_score": 2.27
+      "mean_score": 2.27,
+      "low_scores": 0.6233
     },
     "not_delivered": {
       "reviews": 2848,
-      "mean_score": 1.76
+      "mean_score": 1.76,
+      "low_scores": 0.7774
     },
     "on_time": {
       "reviews": 89178,
-      "mean_score": 4.29
+      "mean_score": 4.29,
+      "low_scores": 0.092
+    },
+    "late_before_arrival": {
+      "reviews": 4480,
+      "mean_score": 1.66,
+      "low_scores": 0.8063
+    },
+    "late_after_arrival": {
+      "reviews": 1904,
+      "mean_score": 3.72,
+      "low_scores": 0.1928
     }
   }
 }

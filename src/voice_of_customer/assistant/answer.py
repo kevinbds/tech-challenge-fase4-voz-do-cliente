@@ -161,7 +161,7 @@ class Assistant:
         self.categories = sorted(documents["category"].unique())
         self._search = search
         self._model = model
-        self._use_rewrite = use_rewrite
+        self.use_rewrite = use_rewrite
         self.min_relevance = min_relevance
         self._min_evidence = min_evidence
         self._evidence_size = evidence_size
@@ -190,7 +190,7 @@ class Assistant:
         return table.set_axis(range(1, len(table) + 1))
 
     def _answer_reports(self, question: str, plan: QuestionPlan, total: int) -> Answer:
-        rewrite = plan.search if self._use_rewrite else ""
+        rewrite = plan.search if self.use_rewrite else ""
         found = self._search.search(question, self._evidence_size, plan.filters, rewrite)
         useful = [e for e in found if e.relevance is None or e.relevance >= self.min_relevance]
         evidence = self._table(useful)

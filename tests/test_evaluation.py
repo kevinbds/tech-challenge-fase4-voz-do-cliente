@@ -67,15 +67,17 @@ def test_refusals_are_split_by_expected_answer():
         {"kind": "out_of_scope", "refusal": None},
         {"kind": "reports", "refusal": "no_reports"},
     ]
-    assert refusal_summary(records) == {
-        "refused_no_evidence": "1/1",
-        "refused_out_of_scope": "0/1",
-        "refused_by_mistake": "1/1",
+    summary = refusal_summary(records)
+    assert {name: (r["hits"], r["total"]) for name, r in summary.items()} == {
+        "refused_no_evidence": (1, 1),
+        "refused_out_of_scope": (0, 1),
+        "refused_by_mistake": (1, 1),
     }
 
 
 def test_bad_answer_to_a_question_without_evidence_lowers_support():
-    good = {"kind": "reports", "plan_kind": "reports", "filters_ok": True, "refusal": None}
+    good = {"kind": "reports", "plan_kind": "reports", "refusal": None}
+    good |= {"has_filters": True, "filters_ok": True}
     bad = good | {"kind": "no_evidence"}
     records = [
         good | {"useful": 2, "statements": [{"support": 2}]},

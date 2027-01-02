@@ -84,19 +84,22 @@ def run_limits() -> None:
 
     assistant = load_assistant()
     questions = [q for q in load_questions() if q.split == "dev" and q.kind != "frequency"]
+
+    def measure() -> dict:
+        records = answers.run(questions, assistant)
+        wrong = [r for r in records if (r["refusal"] is None) != (r["kind"] in answers.ANSWERABLE)]
+        return answers.refusal_summary(records) | {"mistakes": [r["id"] for r in wrong]}
+
+    chosen = assistant.min_relevance
     results = {}
     for limit in LIMITS:
         assistant.min_relevance = limit
-        records = answers.run(questions, assistant)
-        results[str(limit)] = answers.refusal_summary(records) | {
-            "mistakes": [
-                r["id"]
-                for r in records
-                if (r["refusal"] is None) != (r["kind"] in answers.ANSWERABLE)
-            ]
-        }
+        results[str(limit)] = measure()
         print(limit, results[str(limit)], flush=True)
-    save("limits", {"split": "dev", "limits": results})
+    assistant.min_relevance, assistant.use_rewrite = chosen, False
+    content = {"split": "dev", "chosen": chosen, "limits": results, "without_rewrite": measure()}
+    print("sem reescrita", content["without_rewrite"], flush=True)
+    save("limits", content)
 
 
 def run_answers() -> None:

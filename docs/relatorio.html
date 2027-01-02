@@ -9,8 +9,9 @@ em toda a base.</p>
 <p>Em 24 perguntas que só foram usadas depois que o sistema ficou pronto,
 88,9% das frases tiveram apoio completo nos comentários
 citados. O sistema recusou 4 de 5 perguntas sem relato
-na base e 5 de 5 perguntas que fogem do que um
-comentário pode contar.</p><h2>2. Base de conhecimento</h2>
+na base e 5 de 5 perguntas que fogem do que um comentário pode
+contar. O ponto fraco é ler os filtros: acertou 5 de 7 perguntas que pediam
+algum.</p><h2>2. Base de conhecimento</h2>
 <p>Os dados são as avaliações públicas da Olist, de setembro de 2016 a outubro de 2018. Juntei a
 cada avaliação a data da compra, a categoria do produto, o estado do cliente e a situação da
 entrega.</p>
@@ -33,6 +34,12 @@ filtros. A seção 4 mede quanto eles ajudam.</li>
 <p>Tudo roda no próprio computador, em uma placa de 16 GB. Não há serviço pago nem envio de dados
 para fora.</p>
 <table class=""><tr><th>Parte</th><th>Tecnologia</th><th>O que faz</th></tr><tr><td>Leitura da pergunta</td><td>Qwen 3.5 9B, no Ollama</td><td>Diz se a pergunta pede relato, contagem ou se foge dos comentários. Também tira os filtros e reescreve o assunto em poucas palavras.</td></tr><tr><td>Busca por palavras</td><td>BM25</td><td>Acha o termo exato. Ignora acentos e terminações, e mantém o “não”.</td></tr><tr><td>Busca por significado</td><td>BGE-M3 e ChromaDB</td><td>Acha quem disse a mesma coisa com outras palavras.</td></tr><tr><td>Junção</td><td>RRF</td><td>Junta as listas pela posição de cada comentário, porque as notas das duas buscas têm escalas diferentes.</td></tr><tr><td>Reordenação</td><td>BGE Reranker v2-m3</td><td>Lê pergunta e comentário juntos e reordena os 50 primeiros.</td></tr><tr><td>Resposta</td><td>Qwen 3.5 9B</td><td>Recebe até 12 comentários numerados e escreve frases que citam esses números.</td></tr><tr><td>Conferência</td><td>Regras em Python</td><td>Tira frase sem comentário válido ou com número que não está na pergunta nem nos comentários. Se nada sobra, o sistema recusa.</td></tr></table>
+<h3>O que o modelo recebe</h3>
+<p>Este é o começo do texto enviado na pergunta “O que os clientes de móveis para escritório com
+nota baixa dizem da cadeira?”. A instrução completa está em <code>assistant/answer.py</code>.</p>
+<div class="example"><p>Todos os comentários abaixo são de pedidos com: nota 1 ou 2; categoria
+Móveis escritório.<br>[1] (nota 1) Faltando produto. Veio faltando uma cadeira<br>[...]<br>
+[3] (nota 1) A cadeira tem uma das pernas menor que as outras.</p></div>
 <h3>Perguntas de contagem</h3>
 <p>Cada comentário da base recebeu antes um ou mais temas de uma lista de 10. Na hora da
 pergunta, o código conta os temas com os filtros pedidos, e a busca traz exemplos de cada um. O
@@ -42,21 +49,26 @@ a cada nota o peso que ela tem entre todas as avaliações.</p><h2>4. Medida da 
 <p>Comparei sete formas de buscar com as mesmas 25 perguntas de teste. Um segundo modelo, o Gemma 4
 12B, deu nota a 1.258 pares de pergunta e comentário. Antes disso, uma amostra
 de 120 pares recebeu notas de outra IA, e 87% bateram com as do
-Gemma (kappa 0,64).</p>
+Gemma. Descontando o que bateria por sorte, a concordância é 0,64, e o
+máximo é 1 (kappa). Aqui a busca recebe os filtros certos. A leitura dos filtros é medida na seção
+6.</p>
 <table class="num"><tr><th>Busca</th><th>Precisão@10</th><th>Recall@10</th><th>nDCG@10</th></tr><tr><td>Palavras (BM25)</td><td>0,656</td><td>0,286</td><td>0,605 [0,500; 0,700]</td></tr><tr><td>Significado (MiniLM)</td><td>0,668</td><td>0,273</td><td>0,598 [0,466; 0,723]</td></tr><tr><td>Significado (BGE-M3)</td><td>0,764</td><td>0,329</td><td>0,723 [0,608; 0,822]</td></tr><tr><td>As duas juntas</td><td>0,812</td><td>0,362</td><td>0,774 [0,693; 0,849]</td></tr><tr><td>Juntas e reordenadas</td><td>0,872</td><td>0,390</td><td>0,814 [0,737; 0,883]</td></tr><tr><td>Juntas, reordenadas, com a pergunta reescrita</td><td>0,832</td><td>0,361</td><td>0,777 [0,682; 0,863]</td></tr><tr><td>Juntas e reordenadas, sem filtros</td><td>0,716</td><td>0,320</td><td>0,661 [0,534; 0,778]</td></tr></table>
 <p class="caption">Precisão@10 é a parte útil entre os 10 primeiros. Recall@10 é a parte dos
 comentários úteis conhecidos que apareceu entre os 10. nDCG@10 também dá valor à ordem. Entre
 colchetes, intervalo de 95%.</p>
-<p>Juntar as buscas e reordenar foi melhor que usar só palavras ou só significado. A pergunta
-reescrita não melhorou a ordem. No ajuste ela empatou, e no teste ficou um pouco abaixo (diferença
+<p>Juntar as buscas e reordenar foi melhor que usar só palavras ou só significado. O ganho da
+reordenação sobre a simples junção é menor e pode ser acaso. A pergunta reescrita não melhorou a
+ordem. Nas perguntas de ajuste deu quase igual, e no teste ficou um pouco abaixo (diferença
 de −0,037 [−0,123; 0,055] no nDCG, que pode ser acaso). Ela continua em uso por outro
 motivo: sem ela, o reordenador dava relevância quase zero a comentários certos, e é essa nota
-que decide a recusa. No ajuste, as recusas por engano caíram de 2 para 1 em 11 perguntas. Decidi só
-com as perguntas de ajuste.</p>
+que decide a recusa. Nas perguntas de ajuste, sem a reescrita o sistema recusa por engano
+2 de 11. Com ela, 0 de 11.</p>
 <p>Os dados do pedido têm efeito claro. Nas 7 perguntas de teste com filtro, a precisão cai de
 0,957 para
-0,400 quando os filtros saem. O
-cliente quase nunca escreve o estado ou a categoria no comentário.</p><h2>5. Medida dos temas</h2>
+0,400 quando os filtros saem.
+Parte dessa queda vem da regra: comentário de outro estado ou categoria conta como erro, mesmo que
+fale do assunto. Sem filtro, só 43% do que a busca traz é do grupo pedido, porque
+o cliente quase nunca escreve o estado ou a categoria.</p><h2>5. Medida dos temas</h2>
 <p>Um assistente de IA rotulou 400 comentários, metade para ajuste e metade para teste. Quatro
 formas de marcar
 temas foram comparadas nos mesmos 200 comentários de teste.</p>
@@ -70,9 +82,10 @@ do que acertar cada comentário. O tema de atendimento é o que mais erra: parte
 <p>A medida principal usa 24 perguntas que só foram abertas depois que o sistema
 ficou pronto. Nas 49 de teste, eu tinha visto como o sistema lia as perguntas antes
 de corrigir uma instrução, então elas servem só de comparação.</p>
-<table class="num"><tr><th>Medida</th><th>24 inéditas</th><th>49 de teste</th></tr><tr><td>Entendeu o tipo da pergunta</td><td>100,0% [100,0%; 100,0%]</td><td>97,0% [90,9%; 100,0%]</td></tr><tr><td>Leu os filtros certos</td><td>85,7% [64,3%; 100,0%]</td><td>78,8% [63,6%; 90,9%]</td></tr><tr><td>Recusou quando não havia relato</td><td>4 de 5</td><td>8 de 8</td></tr><tr><td>Recusou o que foge dos comentários</td><td>5 de 5</td><td>8 de 8</td></tr><tr><td>Recusou por engano</td><td>1 de 14</td><td>1 de 33</td></tr><tr><td>Frases com apoio completo</td><td>88,9% [79,1%; 97,6%]</td><td>90,8% [84,6%; 96,3%]</td></tr><tr><td>Respostas que tratam da pergunta</td><td>84,6% [61,5%; 100,0%]</td><td>90,6% [78,1%; 100,0%]</td></tr></table>
+<table class="num"><tr><th>Medida</th><th>24 inéditas</th><th>49 de teste</th></tr><tr><td>Entendeu o tipo da pergunta</td><td>14 de 14 [78%; 100%]</td><td>32 de 33 [85%; 99%]</td></tr><tr><td>Leu os filtros, quando a pergunta pedia</td><td>5 de 7 [36%; 92%]</td><td>7 de 12 [32%; 81%]</td></tr><tr><td>Criou filtro que ninguém pediu</td><td>0 de 7 [0%; 35%]</td><td>2 de 21 [3%; 29%]</td></tr><tr><td>Recusou quando não havia relato</td><td>4 de 5 [38%; 96%]</td><td>8 de 8 [68%; 100%]</td></tr><tr><td>Recusou o que foge dos comentários</td><td>5 de 5 [57%; 100%]</td><td>8 de 8 [68%; 100%]</td></tr><tr><td>Recusou por engano</td><td>1 de 14 [1%; 31%]</td><td>1 de 33 [1%; 15%]</td></tr><tr><td>Frases com apoio completo</td><td>88,9% [79,1%; 97,6%]</td><td>90,8% [84,6%; 96,3%]</td></tr><tr><td>Respostas que tratam da pergunta</td><td>11 de 13 [58%; 96%]</td><td>29 de 32 [76%; 97%]</td></tr></table>
 <p class="caption">O Gemma conferiu cada frase contra os comentários que ela cita. Nas
 perguntas inéditas, 1 de 45 frases ficou sem apoio nenhum.
+Entre colchetes, intervalo de 95%. Com tão poucas perguntas, ele é largo.
 </p>
 <h3>Quando recusar</h3>
 <p>O sistema recusa em três casos: a pergunta foge do que um comentário conta, a busca não acha nada
@@ -85,37 +98,53 @@ cliente fala mesmo disso, e a resposta cita esse comentário.</p><h2>7. Exemplos
 comentários, que a tela mostra logo abaixo.</p><div class="example"><p><b>Quais são os principais problemas relatados nas avaliações com nota baixa?</b></p><ul><li>Não recebido: 33,1% dos comentários (3.586 de 10.845). [1][2][3]</li><li>Atendimento, troca ou reembolso: 32,5% dos comentários (3.525 de 10.845). [4][5][6]</li><li>Pedido incompleto: 17,9% dos comentários (1.944 de 10.845). Alguns relatam que não receberam o pedido completo e faltaram itens na caixa. [7][8][9]</li><li>Defeito, avaria ou baixa qualidade: 16,9% dos comentários (1.829 de 10.845). Outros mencionam que o produto veio quebrado ou com defeito de funcionamento. [10][11][12]</li><li>Errado ou diferente do anunciado: 16,0% dos comentários (1.730 de 10.845). Há relatos de que chegou um item diferente do que foi comprado ou da foto. [13][14][15]</li></ul></div><div class="example"><p><b>Há relatos de pedidos que chegaram com itens faltando?</b></p><ul><li>Há clientes que dizem que o pedido chegou faltando um item. [1][2][3][4][5][6][8]</li><li>Algumas pessoas relatam que os produtos chegaram incompletos na entrega. [7][9][10][11][12]</li><li>Existem relatos de pedidos entregues parcialmente com itens faltando. [6][8][11]</li><li>Há clientes que mencionam que o pedido veio sem alguns produtos. [2][3][5][7][9]</li></ul></div><div class="example"><p><b>O que acham de comprar pela assistente de voz?</b></p><p>Recusou: encontrou poucos comentários, e eles não bastam.</p></div><div class="example"><p><b>Quanto a empresa gastou com propaganda?</b></p><p>Recusou: os comentários não respondem a essa pergunta.</p></div><h2>8. O que os clientes contam</h2>
 <p>Os números abaixo mostram o que aparece junto. Eles não provam causa.</p>
 <h3>Entrega</h3>
-<table class="num"><tr><th>Situação da entrega</th><th>Avaliações</th><th>Nota média</th></tr><tr><td>No prazo</td><td>89.178</td><td>4,29</td></tr><tr><td>Com atraso</td><td>6.384</td><td>2,27</td></tr><tr><td>Sem entrega registrada</td><td>2.848</td><td>1,76</td></tr></table>
-<p>O atraso anda junto com nota baixa. Mas 57% das notas 1 e 2 são de
-pedidos entregues no prazo, então a entrega sozinha não resolve tudo.</p>
-<p>Nos pedidos atrasados, 1.954 de 2.031 comentários
-de “não recebi” foram escritos antes de o produto chegar. Eles servem de alerta. Já nos pedidos
-registrados como entregues no prazo, 1.127 comentários
-dizem “não recebi” depois da data de entrega. Desses,
-301 são de pedidos com mais de um item,
-e parte pode ser entrega incompleta.</p>
-<h3>Categorias acima da média</h3>
+<table class="num"><tr><th>Situação da entrega</th><th>Avaliações</th><th>Nota média</th><th>Nota 1 ou 2</th></tr><tr><td>No prazo</td><td>89.178</td><td>4,29</td><td>9%</td></tr><tr><td>Com atraso</td><td>6.384</td><td>2,27</td><td>62%</td></tr><tr><td>Com atraso, avaliou antes de receber</td><td>4.480</td><td>1,66</td><td>81%</td></tr><tr><td>Com atraso, avaliou depois de receber</td><td>1.904</td><td>3,72</td><td>19%</td></tr><tr><td>Sem entrega registrada</td><td>2.848</td><td>1,76</td><td>78%</td></tr></table>
+<p>A nota baixa é muito mais comum quando o pedido atrasa. Mesmo assim,
+57% das notas 1 e 2 são de pedidos entregues no prazo, porque eles são a
+maioria. A entrega sozinha não resolve tudo.</p>
+<p>Nos pedidos atrasados, a pesquisa de avaliação costuma sair antes de o produto chegar. Quem
+responde nessa hora dá nota bem menor. Dos 2.031 comentários de
+“não recebi” nesses pedidos, 2.026 foram escritos com o
+prazo já vencido. A loja já podia saber do atraso.</p>
+<p>Já nos pedidos registrados como entregues no prazo,
+1.127 comentários falam em “não recebi” depois da
+entrega. Desses, 301 são de pedidos com
+mais de um item. Uma IA leu 100 deles, sorteados, e em cerca de um terço o cliente não nega a
+entrega inteira: faltou uma parte, ou ele teve de buscar nos Correios. Por isso o número é um
+teto.</p> <h3>Categorias acima da média</h3>
 <table class="num two"><tr><th>Tema</th><th>Categoria</th><th>Na categoria</th><th>Média</th><th>Comentários</th></tr><tr><td>Defeito, avaria ou baixa qualidade</td><td>Móveis de escritório</td><td>18,7%</td><td>7,4%</td><td>115</td></tr><tr><td>Defeito, avaria ou baixa qualidade</td><td>Telefonia</td><td>10,1%</td><td>7,4%</td><td>190</td></tr><tr><td>Defeito, avaria ou baixa qualidade</td><td>Informática e acessórios</td><td>9,2%</td><td>7,4%</td><td>257</td></tr><tr><td>Defeito, avaria ou baixa qualidade</td><td>Relógios e presentes</td><td>8,9%</td><td>7,4%</td><td>230</td></tr><tr><td>Errado ou diferente do anunciado</td><td>Eletrodomésticos</td><td>10,3%</td><td>6,0%</td><td>36</td></tr><tr><td>Errado ou diferente do anunciado</td><td>Telefonia</td><td>8,9%</td><td>6,0%</td><td>168</td></tr><tr><td>Errado ou diferente do anunciado</td><td>Informática e acessórios</td><td>7,7%</td><td>6,0%</td><td>213</td></tr><tr><td>Errado ou diferente do anunciado</td><td>Cama, mesa e banho</td><td>7,6%</td><td>6,0%</td><td>329</td></tr><tr><td>Pedido incompleto</td><td>Móveis de escritório</td><td>16,9%</td><td>6,8%</td><td>104</td></tr><tr><td>Pedido incompleto</td><td>Móveis e decoração</td><td>11,7%</td><td>6,8%</td><td>302</td></tr><tr><td>Pedido incompleto</td><td>Bebês</td><td>8,9%</td><td>6,8%</td><td>96</td></tr><tr><td>Pedido incompleto</td><td>Cama, mesa e banho</td><td>8,5%</td><td>6,8%</td><td>366</td></tr><tr><td>Pedido incompleto</td><td>Ferramentas de jardim</td><td>8,4%</td><td>6,8%</td><td>132</td></tr></table>
-<p class="caption">Só entram diferenças que continuam claras depois da correção para muitas
-comparações (Benjamini-Hochberg).</p>
+<p class="caption">Só entram categorias com 300 comentários ou mais. Tirei as diferenças que podem
+ser sorte, com o método de Benjamini-Hochberg.</p>
+<p>Em duas categorias, um só vendedor pesa muito. Nos móveis de escritório, ele tem 88 dos
+115 casos de defeito, e também a maior parte dos comentários. Sem ele, a taxa ainda é alta,
+de 16,1%. Nos eletrodomésticos, outro vendedor tem 34 dos 36
+casos de produto errado. Sem ele, a taxa cai para 1,7%.</p>
 <h3>Estados com mais atraso</h3>
-<table class="num"><tr><th>Estado</th><th>Com atraso</th><th>Atrasadas</th><th>Avaliações</th></tr><tr><td>AL</td><td>20,8%</td><td>82</td><td>395</td></tr><tr><td>MA</td><td>17,2%</td><td>122</td><td>708</td></tr><tr><td>SE</td><td>15,1%</td><td>50</td><td>331</td></tr><tr><td>CE</td><td>13,8%</td><td>175</td><td>1.271</td></tr><tr><td>PI</td><td>13,7%</td><td>64</td><td>469</td></tr><tr><td>BA</td><td>12,0%</td><td>387</td><td>3.221</td></tr><tr><td>RJ</td><td>11,9%</td><td>1.452</td><td>12.169</td></tr></table><h2>9. Recomendações, na ordem</h2>
+<table class="num"><tr><th>Estado</th><th>Com atraso</th><th>Atrasadas</th><th>Avaliações</th></tr><tr><td>AL</td><td>20,8%</td><td>82</td><td>395</td></tr><tr><td>MA</td><td>17,2%</td><td>122</td><td>708</td></tr><tr><td>SE</td><td>15,1%</td><td>50</td><td>331</td></tr><tr><td>CE</td><td>13,8%</td><td>175</td><td>1.271</td></tr><tr><td>PI</td><td>13,7%</td><td>64</td><td>469</td></tr><tr><td>BA</td><td>12,0%</td><td>387</td><td>3.221</td></tr><tr><td>RJ</td><td>11,9%</td><td>1.452</td><td>12.169</td></tr></table>
+<p>São Paulo fica fora da tabela pela taxa baixa, de 4,5%, mas tem o maior
+número de atrasos: 1.787. No Rio, o problema foi de uma época. Nas
+compras de novembro de 2017 a março de 2018, 26,2% das entregas
+atrasaram, contra 9,6% no resto do país. Nos outros meses,
+foram 4,2% e 4,0%.</p><h2>9. Recomendações, na ordem</h2>
+<p>Comecei pelo que é mais simples de fazer e atinge mais gente.</p>
 <ol>
-<li><b>Atendimento: agir no “não recebi” de pedido atrasado.</b> O comentário costuma chegar antes
-do produto. Abrir um chamado no mesmo dia dá tempo de avisar o cliente. Para acompanhar: nota média
-dos pedidos atrasados, hoje em 2,27.</li>
-<li><b>Logística: cobrar prova de entrega.</b> São
-1.127 comentários que negam uma entrega já registrada.
-Vale começar por uma amostra, separando os pedidos com mais de um item.</li>
-<li><b>Logística: rever as rotas do Rio de Janeiro.</b> O estado tem 11,9% das
-avaliações com atraso e soma 1.452 casos. Alagoas e Maranhão têm taxa maior,
-mas muito menos pedidos.</li>
-<li><b>Compras: conferir peças de móveis de escritório antes do envio.</b> É a categoria com mais
-relatos de defeito e de pedido incompleto.</li>
-<li><b>Atendimento: dar prazo e manter o cliente informado.</b> O tema aparece em
+<li><b>Atendimento: avisar o cliente no dia em que o prazo vence.</b> E só pedir a avaliação depois
+que o produto chegar. Nos pedidos atrasados, 4.480
+de 6.384 avaliações foram escritas antes da chegada. Para
+acompanhar: parte dos clientes avisados no dia.</li>
+<li><b>Gestão de vendedores: cobrar um plano dos dois vendedores com mais casos.</b> Um é de móveis
+de escritório, com defeito, e o outro é de eletrodomésticos, com produto errado. Para acompanhar:
+taxa desses casos por vendedor, mês a mês.</li>
+<li><b>Logística: conferir as entregas que o cliente diz não ter recebido.</b> São até
+1.127 comentários. Vale começar por uma amostra, com a
+prova de entrega da transportadora. Para acompanhar: parte dos casos confirmados.</li>
+<li><b>Atendimento: dar prazo de resposta e manter o cliente informado.</b> O tema aparece em
 32,5% dos comentários de nota 1 e 2. Em
-79% das vezes ele vem junto de outro problema. Como esse
-tema é o que o sistema mais erra, leia o número como ordem de grandeza.</li>
+79% das vezes ele vem junto de outro problema. O número é
+aproximado, porque esse é o tema que o sistema mais erra. Para acompanhar: dias até a resposta.</li>
+<li><b>Logística: preparar um plano para os meses de pico.</b> O Rio de Janeiro vem primeiro, porque
+chegou a 26% de atraso entre novembro e março. Para
+acompanhar: taxa de atraso no próximo fim de ano.</li>
 </ol><h2>10. Limites e próximos passos</h2>
 <ul>
 <li>Os comentários são de 2016 a 2018 e falam de uma só empresa.</li>
@@ -124,10 +153,13 @@ revisão de pessoas.</li>
 <li>O recall da busca considera só os comentários que alguma das buscas trouxe. Pode haver outros
 úteis que ninguém viu.</li>
 <li>As perguntas inéditas são poucas. Por isso os intervalos são largos.</li>
+<li>O avaliador também erra. Em uma resposta sobre a greve, o sistema disse que a loja foi avisada
+do atraso, quando foi o cliente que ligou e recebeu a notícia. O Gemma deu nota máxima à frase.</li>
 <li>Se a lista de temas mudar, é preciso marcar toda a base outra vez, o que levou cerca de uma hora
 aqui.</li>
 </ul>
 <p>O próximo passo seria testar com gestores de verdade e medir se eles decidem mais rápido.</p>
 <h2>11. Como reproduzir</h2>
-<p>O código e os passos estão em github.com/kevinbds/tech-challenge-fase4-voz-do-cliente. Cada número deste relatório vem de um arquivo da
-pasta <code>reports/</code>, gerado por <code>voc evaluate</code> e <code>voc analyze</code>.</p></body></html>
+<p>O código e os passos estão em github.com/kevinbds/tech-challenge-fase4-voz-do-cliente. Os
+resultados das medidas vêm da pasta <code>reports/</code>, gerada por <code>voc evaluate</code> e
+<code>voc analyze</code>.</p></body></html>

@@ -20,6 +20,10 @@ def decimal(value: float, places: int = 1) -> str:
     return f"{value:.{places}f}".replace(".", ",").replace("-", "−")
 
 
+def counted(value: dict) -> str:
+    return f"{value['hits']} de {value['total']}"
+
+
 def table(head: list[str], rows: list[tuple], style: str = "") -> str:
     titles = "".join(f"<th>{name}</th>" for name in head)
     body = "".join(f"<tr>{''.join(f'<td>{cell}</td>' for cell in row)}</tr>" for row in rows)
@@ -106,20 +110,22 @@ def search() -> str:
         }
         for code, name in names.items()
     ]
+    refused = report("limits")["without_rewrite"]["refused_by_mistake"]
     filtered = data["test_with_filters"]
     with_filters = filtered["hybrid_rerank"]["precision"]["mean"] * 10
     without = filtered["hybrid_rerank_unfiltered"]["precision"]["mean"] * 10
-    return f"""<h2>Juntar as duas buscas e reordenar traz mais comentários úteis</h2>
+    return f"""<h2>Juntar as duas buscas traz mais comentários úteis</h2>
 <p class="muted">De cada 10 comentários trazidos, quantos ajudam a responder. 25 perguntas de
 teste; o traço é a margem de erro.</p>
 <div class="split" style="margin-top:30px">
 <div>{bars(rows, "Comentários úteis em cada 10", 880, 370)}
-<p style="margin-top:34px">Reescrever a pergunta não melhorou a ordem no teste. Ficou porque, no
-ajuste, evitou uma recusa por engano.</p></div>
-<div class="card"><b>Os filtros fazem diferença</b><p>Em “reclamações de atraso no Rio”, o estado
-não está no texto. Ele vem do pedido.</p>
+<p style="margin-top:34px">Reescrever a pergunta não melhorou a ordem. Ficou porque evitou
+{refused["hits"]} recusas por engano em {refused["total"]} perguntas de ajuste.</p></div>
+<div class="card"><b>Os filtros fazem diferença</b><p>O cliente quase nunca escreve o estado ou a
+categoria. Isso vem do pedido.</p>
 <p style="margin-top:18px"><span class="big">{decimal(without)} → {decimal(with_filters)}</span></p>
-<p>úteis em cada 10, sem e com filtros, nas 7 perguntas que pedem filtro</p></div></div>"""
+<p>úteis em cada 10, sem e com filtros, em 7 perguntas. Comentário de outro estado ou categoria
+conta como erro.</p></div></div>"""
 
 
 def topics() -> str:
@@ -167,10 +173,10 @@ def demo_frequency() -> str:
 
 def demo_reports() -> str:
     return demo(
-        "Demonstração: o que dizem da greve no Rio de Janeiro?",
+        "Demonstração: o que dizem das cadeiras com nota baixa?",
         "relatos",
-        "Os comentários não citam o Rio. O estado vem do pedido. Cada frase aponta o comentário "
-        "de onde saiu.",
+        "A categoria e a nota vieram da pergunta e viraram filtro. Cada frase aponta os "
+        "comentários de onde saiu.",
     )
 
 
@@ -187,12 +193,11 @@ def answers() -> str:
     final, test = data["final"], data["test"]
 
     def show(part: dict, key: str) -> str:
-        value = part[key]
-        return value.replace("/", " de ") if isinstance(value, str) else percent(value["mean"], 0)
+        return counted(part[key]) if "hits" in part[key] else percent(part[key]["mean"], 0)
 
     questions = [
         ("Entendeu o tipo da pergunta", "kind_ok"),
-        ("Leu os filtros certos", "filters_ok"),
+        ("Leu os filtros, quando a pergunta pedia", "filters_ok"),
         ("Recusou quando não havia relato", "refused_no_evidence"),
         ("Recusou o que foge dos comentários", "refused_out_of_scope"),
         ("Recusou por engano", "refused_by_mistake"),
@@ -223,17 +228,17 @@ def findings() -> str:
         }
         for t in rows
     ]
-    late = data["late_reviews"]
-    return f"""<h2>O atraso pesa nas notas baixas, mas não explica todas</h2>
+    scores = data["scores_by_delivery"]
+    return f"""<h2>A nota baixa aparece junto do atraso, mas ele não explica tudo</h2>
 <p class="muted">Temas nos {thousands(low["comments"])} comentários de nota 1 ou 2. Um comentário
 pode ter mais de um tema.</p>
 <div class="split" style="margin-top:30px">
 <div>{bars(chart, "Temas nas notas 1 e 2", 880, 370)}</div>
-<div><p class="big">{decimal(late["late"]["mean_score"])} e
-{decimal(late["on_time"]["mean_score"])}</p><p>são as notas médias de quem recebeu com atraso e de
-quem recebeu no prazo</p>
+<div><p class="big">{percent(scores["on_time"]["low_scores"], 0)} e
+{percent(scores["late"]["low_scores"], 0)}</p><p>das avaliações têm nota 1 ou 2, no prazo e com
+atraso</p>
 <p class="big" style="margin-top:36px">{percent(low["on_time"], 0)}</p><p>das notas 1 e 2 são de
-pedidos que chegaram no prazo</p></div></div>"""
+pedidos que chegaram no prazo, porque eles são a maioria</p></div></div>"""
 
 
 def limits() -> str:
@@ -264,54 +269,59 @@ def limits() -> str:
 <p class="clear" style="margin-top:40px"><b>Limites.</b> Os comentários são de 2016 a 2018. Os
 rótulos e as notas dos testes foram feitos por IA, e falta a revisão de pessoas. O tema
 “atendimento” acerta
-{percent(service["precision"], 0)} do que marca. Os números mostram o que anda junto, e não a
-causa.</p>"""
+{percent(service["precision"], 0)} do que marca. Os números mostram o que aparece junto, e
+não a causa.</p>"""
+
+
+def seller_part(data: dict, topic: str, category: str) -> tuple[int, int]:
+    """Casos do maior vendedor da categoria e total de casos dela."""
+    rows = data["categories"][topic]["above_average"]
+    row = next(r for r in rows if r["category"] == category)
+    return row["top_seller"]["comments"], row["comments"]
 
 
 def recommendations() -> str:
     data = report("management")
-    timing, low = data["not_received_timing"], data["low_scores"]
-    before = 1 - timing["late"]["after_delivery"] / timing["late"]["comments"]
-    office = {
-        name: next(c for c in found["above_average"] if c["category"] == "moveis_escritorio")
-        for name, found in data["categories"].items()
-        if name != "wrong_item"
-    }
-    rio = next(s for s in data["late_by_state"] if s["state"] == "RJ")
-    rio_part = rio["comments"] / data["late_reviews"]["late"]["reviews"]
+    timing, low, peak = data["not_received_timing"], data["low_scores"], data["late_peak"]
+    scores = data["scores_by_delivery"]
+    chairs, all_chairs = seller_part(data, "defect_or_quality", "moveis_escritorio")
+    wrong, all_wrong = seller_part(data, "wrong_item", "eletrodomesticos")
     rows = [
         (
             "1",
             "Atendimento",
-            "Abrir um chamado quando o comentário diz “não recebi” e o pedido está atrasado.",
-            f"{percent(before, 0)} desses comentários chegaram antes do produto.",
+            "Avisar o cliente no dia em que o prazo vence, antes de pedir a avaliação.",
+            f"Nos atrasados, quem avalia antes de receber dá "
+            f"{decimal(scores['late_before_arrival']['mean_score'])}. Depois, "
+            f"{decimal(scores['late_after_arrival']['mean_score'])}.",
         ),
         (
             "2",
-            "Logística",
-            "Cobrar da transportadora a prova de entrega quando o cliente nega que recebeu.",
-            f"{thousands(timing['on_time']['after_delivery'])} comentários negam uma entrega já "
-            "registrada.",
+            "Gestão de vendedores",
+            "Cobrar um plano de dois vendedores: um de móveis de escritório e um de "
+            "eletrodomésticos.",
+            f"Um tem {chairs} dos {all_chairs} defeitos da categoria. O outro, {wrong} dos "
+            f"{all_wrong} produtos errados.",
         ),
         (
             "3",
             "Logística",
-            "Começar a rever as rotas pelo Rio de Janeiro.",
-            f"{percent(rio['share'], 0)} de atraso e {percent(rio_part, 0)} de todos os atrasos.",
+            "Conferir com a transportadora as entregas que o cliente diz não ter recebido.",
+            f"Até {thousands(timing['on_time']['after_delivery'])} comentários a conferir, em "
+            "pedidos dados como entregues.",
         ),
         (
             "4",
-            "Compras",
-            "Conferir as peças de móveis de escritório antes do envio.",
-            f"Defeito em {percent(office['defect_or_quality']['share'], 0)} dos comentários. A "
-            f"média é {percent(data['categories']['defect_or_quality']['average'], 0)}.",
+            "Atendimento",
+            "Dar prazo de resposta e avisar o cliente até resolver.",
+            f"O tema está em {percent(low['service_topic'])} dos comentários de nota 1 e 2.",
         ),
         (
             "5",
-            "Atendimento",
-            "Dar prazo de resposta e avisar o cliente até resolver.",
-            f"{percent(low['service_topic'], 0)} das notas 1 e 2 citam atendimento, a maioria "
-            "junto com outro problema.",
+            "Logística",
+            "Preparar um plano para os meses de pico, começando pelo Rio de Janeiro.",
+            f"De novembro a março, o Rio teve {percent(peak['rio_in_peak']['share'], 0)} de "
+            f"atraso, e o resto do país, {percent(peak['others_in_peak']['share'], 0)}.",
         ),
     ]
     return f"""<h2>O que eu faria primeiro, e com qual prova</h2>

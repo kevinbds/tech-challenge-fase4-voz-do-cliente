@@ -8,6 +8,7 @@ from statistics import NormalDist
 import numpy as np
 import pandas as pd
 
+from voice_of_customer.evaluation.metrics import wilson
 from voice_of_customer.topics.frequency import topic_frequency
 from voice_of_customer.topics.taxonomy import TOPICS
 
@@ -15,14 +16,7 @@ COMPLAINTS = [code for code, topic in TOPICS.items() if topic.complaint]
 DELIVERY = ["not_received", "late_delivery"]
 PRODUCT = ["defect_or_quality", "wrong_item", "incomplete_order"]
 MIN_COMMENTS = 300
-
-
-def wilson(hits: int, total: int, z: float = 1.96) -> tuple[float, float]:
-    """Intervalo de 95% para uma proporção."""
-    share = hits / total
-    center = (share + z**2 / (2 * total)) / (1 + z**2 / total)
-    margin = z * np.sqrt(share * (1 - share) / total + z**2 / (4 * total**2)) / (1 + z**2 / total)
-    return round(float(center - margin), 4), round(float(center + margin), 4)
+PEAK = ("2017-11-01", "2018-03-31")  # compras dos meses com mais atraso
 
 
 def _flags(documents: pd.DataFrame) -> pd.DataFrame:
@@ -34,6 +28,8 @@ def _flags(documents: pd.DataFrame) -> pd.DataFrame:
 
 def _share(flag: pd.Series) -> dict:
     hits, total = int(flag.sum()), len(flag)
+    if not total:
+        return {"comments": 0, "total": 0}
     low, high = wilson(hits, total)
     return {
         "comments": hits,
@@ -79,6 +75,7 @@ def not_received_timing(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[st
     return {
         status: {
             "comments": len(group),
+            "after_deadline": int(group["written_after_deadline"].sum()),
             "after_delivery": int(group["written_after_delivery"].sum()),
             "after_delivery_several_items": int(
                 (group["written_after_delivery"] & (group["item_count"] > 1)).sum()
@@ -108,6 +105,15 @@ def low_scores(
     }
 
 
+def _top_seller(group: pd.DataFrame, flag: pd.Series) -> dict:
+    """Peso do maior vendedor na categoria, e a frequência do tema sem ele."""
+    top = group["seller"] == group["seller"].value_counts().index[0]
+    return {
+        "top_seller": {"comments": int(flag[top].sum()), "total": int(top.sum())},
+        "without_top_seller": _share(flag[~top]),
+    }
+
+
 def by_category(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[str, dict]:
     """Categorias em que um tema de produto passa da média da base.
 
@@ -122,7 +128,9 @@ def by_category(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[str, dict]
             average = flags[topic].mean()
             row = _share(flags.loc[group.index, topic])
             z = (row["share"] - average) / np.sqrt(average * (1 - average) / row["total"])
-            rows.append({"topic": topic, "category": category, **row, "p": NormalDist().cdf(-z)})
+            seller = _top_seller(group, flags.loc[group.index, topic])
+            p = NormalDist().cdf(-z)
+            rows.append({"topic": topic, "category": category, **row, **seller, "p": p})
     rows.sort(key=lambda row: row["p"])
     passed = [i for i, row in enumerate(rows, 1) if row["p"] <= 0.05 * i / len(rows)]
     chosen = sorted(rows[: max(passed, default=0)], key=lambda row: -row["share"])
@@ -150,6 +158,42 @@ def late_by_state(reviews: pd.DataFrame) -> list[dict]:
     return sorted(rows, key=lambda row: -row["share"])
 
 
+def late_peak(reviews: pd.DataFrame) -> dict:
+    """O atraso do Rio é de sempre ou de uma época? Compara com o resto do país."""
+    delivered = reviews[reviews["delivery_status"] != "not_delivered"]
+    late = delivered["delivery_status"] == "late"
+    peak, rio = delivered["purchase_date"].between(*PEAK), delivered["state"] == "RJ"
+    return {
+        "from": PEAK[0],
+        "to": PEAK[1],
+        "rio_in_peak": _share(late[peak & rio]),
+        "others_in_peak": _share(late[peak & ~rio]),
+        "rio_outside": _share(late[~peak & rio]),
+        "others_outside": _share(late[~peak & ~rio]),
+    }
+
+
+def by_status(reviews: pd.DataFrame) -> dict[str, dict]:
+    """Nota por situação da entrega. Nos atrasados, separa quem escreveu antes de receber."""
+
+    def scores(rows: pd.DataFrame) -> dict:
+        return {
+            "reviews": len(rows),
+            "mean_score": round(float(rows["score"].mean()), 2),
+            "low_scores": round(float((rows["score"] <= 2).mean()), 4),
+        }
+
+    result = {status: scores(rows) for status, rows in reviews.groupby("delivery_status")}
+    late = reviews[reviews["delivery_status"] == "late"]
+    for name, rows in (
+        ("late_before_arrival", late[~late["written_after_delivery"]]),
+        ("late_after_arrival", late[late["written_after_delivery"]]),
+    ):
+        if len(rows):
+            result[name] = scores(rows)
+    return result
+
+
 def analyze(documents: pd.DataFrame, reviews: pd.DataFrame) -> dict:
     flags = _flags(documents)
     return {
@@ -159,8 +203,6 @@ def analyze(documents: pd.DataFrame, reviews: pd.DataFrame) -> dict:
         "not_received_timing": not_received_timing(documents, flags),
         "categories": by_category(documents, flags),
         "late_by_state": late_by_state(reviews),
-        "late_reviews": {
-            status: {"reviews": len(rows), "mean_score": round(rows["score"].mean(), 2)}
-            for status, rows in reviews.groupby("delivery_status")
-        },
+        "late_peak": late_peak(reviews),
+        "scores_by_delivery": by_status(reviews),
     }

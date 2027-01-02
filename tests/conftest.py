@@ -28,6 +28,8 @@ def documents():
     table["purchase_date"] = pd.to_datetime(table["purchase_date"])
     table["item_count"] = 1
     table["written_after_delivery"] = [True, True, True, True, False]
+    table["written_after_deadline"] = [True, False, False, False, True]
+    table["seller"] = ["v1", "v2", "v1", "v1", "v1"]
     table["duplicate_key"] = table["text"].map(duplicate_key)
     return table
 

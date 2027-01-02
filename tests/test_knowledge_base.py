@@ -35,11 +35,11 @@ def raw(tmp_path):
         ),
         "order_items": pd.DataFrame(
             [
-                ("p1", "1", "barato", "5.0"),
-                ("p1", "2", "caro", "90.0"),
-                ("p2", "1", "vazio", "9.0"),
+                ("p1", "1", "barato", "5.0", "v1"),
+                ("p1", "2", "caro", "90.0", "v2"),
+                ("p2", "1", "vazio", "9.0", "v1"),
             ],
-            columns=["order_id", "order_item_id", "product_id", "price"],
+            columns=["order_id", "order_item_id", "product_id", "price", "seller_id"],
         ),
         "products": pd.DataFrame(
             [("barato", "artes"), ("caro", "perfumaria"), ("vazio", "")],
@@ -137,6 +137,9 @@ def test_comment_written_before_delivery_is_marked(raw):
         "r4": True,
         "r5": True,
     }
+    # O prazo de todos era dia 10: r1 e r2 escreveram nos dias 11 e 12, e os outros no dia 6.
+    assert reviews.index[reviews["written_after_deadline"]].tolist() == ["r1", "r2"]
+    assert reviews["seller"].to_dict() == {"r1": "v2", "r2": "", "r3": "", "r4": "", "r5": ""}
     assert reviews["item_count"].to_dict() == {"r1": 2, "r2": 0, "r3": 0, "r4": 0, "r5": 0}
 
 

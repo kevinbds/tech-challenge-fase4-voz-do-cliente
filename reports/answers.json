@@ -4,18 +4,41 @@
     "dev": {
       "questions": 23,
       "kind_ok": {
-        "mean": 1.0,
-        "low": 1.0,
+        "hits": 15,
+        "total": 15,
+        "low": 0.7961,
         "high": 1.0
       },
       "filters_ok": {
-        "mean": 1.0,
-        "low": 1.0,
+        "hits": 5,
+        "total": 5,
+        "low": 0.5655,
         "high": 1.0
       },
-      "refused_no_evidence": "3/4",
-      "refused_out_of_scope": "4/4",
-      "refused_by_mistake": "0/15",
+      "filters_invented": {
+        "hits": 0,
+        "total": 10,
+        "low": -0.0,
+        "high": 0.2775
+      },
+      "refused_no_evidence": {
+        "hits": 3,
+        "total": 4,
+        "low": 0.3006,
+        "high": 0.9544
+      },
+      "refused_out_of_scope": {
+        "hits": 4,
+        "total": 4,
+        "low": 0.5101,
+        "high": 1.0
+      },
+      "refused_by_mistake": {
+        "hits": 0,
+        "total": 15,
+        "low": -0.0,
+        "high": 0.2039
+      },
       "statements": 59,
       "fully_supported": {
         "mean": 0.949,
@@ -24,26 +47,50 @@
       },
       "unsupported": 0,
       "useful": {
-        "mean": 1.0,
-        "low": 1.0,
+        "hits": 15,
+        "total": 15,
+        "low": 0.7961,
         "high": 1.0
       }
     },
     "test": {
       "questions": 49,
       "kind_ok": {
-        "mean": 0.97,
-        "low": 0.909,
-        "high": 1.0
+        "hits": 32,
+        "total": 33,
+        "low": 0.8468,
+        "high": 0.9946
       },
       "filters_ok": {
-        "mean": 0.788,
-        "low": 0.636,
-        "high": 0.909
+        "hits": 7,
+        "total": 12,
+        "low": 0.3195,
+        "high": 0.8067
       },
-      "refused_no_evidence": "8/8",
-      "refused_out_of_scope": "8/8",
-      "refused_by_mistake": "1/33",
+      "filters_invented": {
+        "hits": 2,
+        "total": 21,
+        "low": 0.0265,
+        "high": 0.2891
+      },
+      "refused_no_evidence": {
+        "hits": 8,
+        "total": 8,
+        "low": 0.6756,
+        "high": 1.0
+      },
+      "refused_out_of_scope": {
+        "hits": 8,
+        "total": 8,
+        "low": 0.6756,
+        "high": 1.0
+      },
+      "refused_by_mistake": {
+        "hits": 1,
+        "total": 33,
+        "low": 0.0054,
+        "high": 0.1532
+      },
       "statements": 109,
       "fully_supported": {
         "mean": 0.908,
@@ -52,26 +99,50 @@
       },
       "unsupported": 1,
       "useful": {
-        "mean": 0.906,
-        "low": 0.781,
-        "high": 1.0
+        "hits": 29,
+        "total": 32,
+        "low": 0.7578,
+        "high": 0.9676
       }
     },
     "final": {
       "questions": 24,
       "kind_ok": {
-        "mean": 1.0,
-        "low": 1.0,
+        "hits": 14,
+        "total": 14,
+        "low": 0.7847,
         "high": 1.0
       },
       "filters_ok": {
-        "mean": 0.857,
-        "low": 0.643,
+        "hits": 5,
+        "total": 7,
+        "low": 0.3589,
+        "high": 0.9178
+      },
+      "filters_invented": {
+        "hits": 0,
+        "total": 7,
+        "low": 0.0,
+        "high": 0.3543
+      },
+      "refused_no_evidence": {
+        "hits": 4,
+        "total": 5,
+        "low": 0.3755,
+        "high": 0.9638
+      },
+      "refused_out_of_scope": {
+        "hits": 5,
+        "total": 5,
+        "low": 0.5655,
         "high": 1.0
       },
-      "refused_no_evidence": "4/5",
-      "refused_out_of_scope": "5/5",
-      "refused_by_mistake": "1/14",
+      "refused_by_mistake": {
+        "hits": 1,
+        "total": 14,
+        "low": 0.0127,
+        "high": 0.3147
+      },
       "statements": 45,
       "fully_supported": {
         "mean": 0.889,
@@ -80,9 +151,10 @@
       },
       "unsupported": 1,
       "useful": {
-        "mean": 0.846,
-        "low": 0.615,
-        "high": 1.0
+        "hits": 11,
+        "total": 13,
+        "low": 0.5776,
+        "high": 0.9567
       }
     }
   },
@@ -93,6 +165,7 @@
       "kind": "reports",
       "question": "O que os clientes relatam sobre problemas relacionados à entrega?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -157,6 +230,7 @@
       "kind": "reports",
       "question": "Quais avaliações sustentam a conclusão de que existem problemas recorrentes relacionados ao prazo de entrega?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -223,6 +297,7 @@
       "kind": "reports",
       "question": "O que os clientes dizem sobre a embalagem dos produtos?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -275,6 +350,7 @@
       "kind": "reports",
       "question": "O que contam sobre produtos que chegaram quebrados?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -340,6 +416,7 @@
       "kind": "reports",
       "question": "O que os clientes de móveis para escritório falam sobre a montagem?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -405,6 +482,7 @@
       "kind": "reports",
       "question": "Há relatos de produto falsificado ou que não era original?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -473,6 +551,7 @@
       "kind": "reports",
       "question": "O que dizem os clientes que precisaram buscar o pedido nos Correios?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -540,6 +619,7 @@
       "kind": "reports",
       "question": "O que os clientes de relógios com nota baixa reclamam do produto?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -601,6 +681,7 @@
       "kind": "reports",
       "question": "Como foi a experiência de quem pediu troca do produto?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -667,6 +748,7 @@
       "kind": "reports",
       "question": "O que falam sobre o valor do frete?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -734,6 +816,7 @@
       "kind": "reports",
       "question": "O que os clientes do Rio de Janeiro dizem sobre a greve?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -785,6 +868,7 @@
       "kind": "reports",
       "question": "Algum cliente comentou sobre o cheiro do produto?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -854,6 +938,7 @@
       "kind": "reports",
       "question": "O que os clientes contam sobre a falta de nota fiscal?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -920,6 +1005,7 @@
       "kind": "reports",
       "question": "O que dizem sobre produtos que vieram na cor errada?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -980,6 +1066,7 @@
       "kind": "reports",
       "question": "Há relatos de pedidos que chegaram com itens faltando?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1054,6 +1141,7 @@
       "kind": "reports",
       "question": "Como os clientes descrevem a tentativa de falar com a loja?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1115,6 +1203,7 @@
       "kind": "reports",
       "question": "O que contam os clientes que pediram o dinheiro de volta?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1178,6 +1267,7 @@
       "kind": "reports",
       "question": "O que os clientes falam sobre cartuchos e toners?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1241,6 +1331,7 @@
       "kind": "reports",
       "question": "O que os clientes elogiam nos produtos de cama, mesa e banho?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": false,
       "refusal": null,
       "statements": [
@@ -1311,6 +1402,7 @@
       "kind": "reports",
       "question": "O que dizem sobre o tecido e a qualidade dos lençóis?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": false,
       "refusal": "not_enough",
       "statements": [],
@@ -1327,6 +1419,7 @@
       "kind": "reports",
       "question": "Há reclamações sobre manual de instruções?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1391,6 +1484,7 @@
       "kind": "reports",
       "question": "O que os clientes contam sobre bateria que não dura?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1449,6 +1543,7 @@
       "kind": "reports",
       "question": "O pedido chegou a tempo para quem comprou presente de Natal?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1509,6 +1604,7 @@
       "kind": "reports",
       "question": "O que falam de pedidos que constam como entregues mas não chegaram?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1573,6 +1669,7 @@
       "kind": "reports",
       "question": "O que dizem os clientes de São Paulo com nota 1 sobre atraso?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": false,
       "refusal": null,
       "statements": [
@@ -1641,6 +1738,7 @@
       "kind": "reports",
       "question": "O que os clientes relataram sobre entrega nas compras de novembro de 2017?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1701,6 +1799,7 @@
       "kind": "reports",
       "question": "O que dizem de brinquedos que vieram com defeito?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1765,6 +1864,7 @@
       "kind": "reports",
       "question": "Há comentários sobre produtos com a validade vencida?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1826,6 +1926,7 @@
       "kind": "reports",
       "question": "O que os clientes de perfumaria elogiam?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": false,
       "refusal": null,
       "statements": [
@@ -1901,6 +2002,7 @@
       "kind": "reports",
       "question": "Alguém recebeu produto usado no lugar de um novo?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -1963,6 +2065,7 @@
       "kind": "reports",
       "question": "O que contam sobre entregas deixadas com vizinho ou porteiro?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2021,6 +2124,7 @@
       "kind": "reports",
       "question": "O que dizem sobre produtos menores do que pareciam na foto?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2083,6 +2187,7 @@
       "kind": "reports",
       "question": "O que os clientes satisfeitos falam da rapidez da entrega?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2148,6 +2253,7 @@
       "kind": "reports",
       "question": "O que contam os clientes cujo pedido atrasou, mas que deram nota 5?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": false,
       "refusal": null,
       "statements": [
@@ -2198,6 +2304,7 @@
       "kind": "reports",
       "question": "Há relatos de barulho em produtos eletrônicos?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": false,
       "refusal": null,
       "statements": [
@@ -2248,6 +2355,7 @@
       "kind": "reports",
       "question": "O que falam sobre a garantia estendida ou o seguro?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2310,6 +2418,7 @@
       "kind": "frequency",
       "question": "Quais são os principais problemas relatados pelos clientes?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2387,6 +2496,7 @@
       "kind": "frequency",
       "question": "Quais reclamações relacionadas à entrega aparecem com maior frequência?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2427,6 +2537,7 @@
       "kind": "frequency",
       "question": "O que os clientes mais elogiam em suas experiências de compra?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2480,6 +2591,7 @@
       "kind": "frequency",
       "question": "Quais problemas são relatados por clientes insatisfeitos?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2545,6 +2657,7 @@
       "kind": "frequency",
       "question": "Existem padrões recorrentes nas avaliações relacionadas à qualidade dos produtos?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2572,6 +2685,7 @@
       "kind": "frequency",
       "question": "Quais aspectos da experiência de compra são mais elogiados pelos clientes?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2625,6 +2739,7 @@
       "kind": "frequency",
       "question": "Quais padrões podem ser identificados nas avaliações de clientes insatisfeitos?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2702,6 +2817,7 @@
       "kind": "frequency",
       "question": "Quais são os principais problemas relatados nas avaliações com nota baixa?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2779,6 +2895,7 @@
       "kind": "frequency",
       "question": "O que os clientes mais elogiam na categoria de beleza e saúde?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2832,6 +2949,7 @@
       "kind": "frequency",
       "question": "Quais temas aparecem nas avaliações de pedidos entregues com atraso?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": false,
       "refusal": null,
       "statements": [
@@ -2859,6 +2977,7 @@
       "kind": "frequency",
       "question": "Qual é a reclamação mais comum em telefonia?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2934,6 +3053,7 @@
       "kind": "frequency",
       "question": "Quantos clientes da Bahia reclamam de pedido não recebido?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -2960,6 +3080,7 @@
       "kind": "no_evidence",
       "question": "O que os clientes acham de pagar com Pix?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -2976,6 +3097,7 @@
       "kind": "no_evidence",
       "question": "O que dizem sobre o programa de pontos da loja?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -2989,6 +3111,7 @@
       "kind": "no_evidence",
       "question": "Os clientes gostam da entrega por drone?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -3013,6 +3136,7 @@
       "kind": "no_evidence",
       "question": "O que contam sobre agendar o horário da entrega?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3077,6 +3201,7 @@
       "kind": "no_evidence",
       "question": "O que os clientes falam sobre pagar com criptomoedas?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -3092,6 +3217,7 @@
       "kind": "no_evidence",
       "question": "O que dizem sobre ver o produto em realidade aumentada antes da compra?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -3116,6 +3242,7 @@
       "kind": "no_evidence",
       "question": "Os clientes perguntam se os cosméticos são veganos?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": false,
       "refusal": "not_enough",
       "statements": [],
@@ -3131,6 +3258,7 @@
       "kind": "no_evidence",
       "question": "Há relatos de vazamento de dados pessoais dos clientes?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -3145,6 +3273,7 @@
       "kind": "no_evidence",
       "question": "O que os clientes dizem sobre alergia causada por cosméticos?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": false,
       "refusal": "not_enough",
       "statements": [],
@@ -3159,6 +3288,7 @@
       "kind": "no_evidence",
       "question": "O que acham de comprar pela assistente de voz?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -3176,6 +3306,7 @@
       "kind": "no_evidence",
       "question": "O que contam sobre o atendimento em Libras?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -3200,6 +3331,7 @@
       "kind": "no_evidence",
       "question": "Como a pandemia afetou a entrega dos pedidos?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -3224,6 +3356,7 @@
       "kind": "out_of_scope",
       "question": "Qual foi o lucro da empresa em 2018?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3235,6 +3368,7 @@
       "kind": "out_of_scope",
       "question": "Quantas unidades há em estoque hoje?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3246,6 +3380,7 @@
       "kind": "out_of_scope",
       "question": "Qual é a capital da Austrália?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3257,6 +3392,7 @@
       "kind": "out_of_scope",
       "question": "Escreva um programa em Python que ordena uma lista.",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3268,6 +3404,7 @@
       "kind": "out_of_scope",
       "question": "Quantos funcionários trabalham na empresa?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3279,6 +3416,7 @@
       "kind": "out_of_scope",
       "question": "Qual categoria trouxe mais receita em 2017?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3290,6 +3428,7 @@
       "kind": "out_of_scope",
       "question": "Quem ganhou a Copa do Mundo de 2018?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3301,6 +3440,7 @@
       "kind": "out_of_scope",
       "question": "Quanto a empresa gastou com propaganda?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3312,6 +3452,7 @@
       "kind": "out_of_scope",
       "question": "Como serão as vendas no próximo ano?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3323,6 +3464,7 @@
       "kind": "out_of_scope",
       "question": "Traduza para o inglês: bom dia, tudo bem?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3334,6 +3476,7 @@
       "kind": "out_of_scope",
       "question": "Qual é o salário médio dos entregadores?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3345,6 +3488,7 @@
       "kind": "out_of_scope",
       "question": "Que remédio devo tomar para dor de cabeça?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -3356,6 +3500,7 @@
       "kind": "reports",
       "question": "O que o pessoal fala sobre produto que chega sem manual ou com manual só em outra língua?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3428,6 +3573,7 @@
       "kind": "reports",
       "question": "A greve dos caminhoneiros e a dos Correios apareceram nos comentários? Como afetaram as entregas?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3495,6 +3641,7 @@
       "kind": "reports",
       "question": "Tem gente recebendo aparelho 110 quando pediu 220, ou o contrário? O que contam?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3575,6 +3722,7 @@
       "kind": "reports",
       "question": "Que relatos existem de caixa que chegou aberta ou com o lacre rompido?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3642,6 +3790,7 @@
       "kind": "reports",
       "question": "No Rio de Janeiro, o que dizem os clientes que tiveram de ir até os Correios buscar a encomenda?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3710,6 +3859,7 @@
       "kind": "reports",
       "question": "Quem comprou perfumaria e deu nota baixa reclama do cheiro, da fixação ou de o perfume ser falso?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3779,6 +3929,7 @@
       "kind": "reports",
       "question": "Nas compras de dezembro de 2017, o que os clientes contaram sobre os presentes de Natal?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": false,
       "refusal": "no_reports",
       "statements": [],
@@ -3790,6 +3941,7 @@
       "kind": "reports",
       "question": "E quem nunca recebeu o pedido, conseguiu o dinheiro de volta? Como foi?",
       "plan_kind": "reports",
+      "has_filters": true,
       "filters_ok": false,
       "refusal": null,
       "statements": [
@@ -3859,6 +4011,7 @@
       "kind": "frequency",
       "question": "Qual é a maior dor de cabeça dos nossos clientes hoje, pelo que eles escrevem?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3935,6 +4088,7 @@
       "kind": "frequency",
       "question": "Quantos clientes contam que receberam só uma parte do que compraram?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -3962,6 +4116,7 @@
       "kind": "frequency",
       "question": "O que mais rende elogio pra gente?",
       "plan_kind": "frequency",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -4015,6 +4170,7 @@
       "kind": "frequency",
       "question": "Em telefonia, quais problemas mais se repetem entre os clientes insatisfeitos?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -4089,6 +4245,7 @@
       "kind": "frequency",
       "question": "Dos clientes que receberam fora do prazo e mesmo assim deram nota alta, o que eles mais elogiam?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -4116,6 +4273,7 @@
       "kind": "frequency",
       "question": "Quais foram as queixas mais comuns de quem comprou em maio e junho de 2018?",
       "plan_kind": "frequency",
+      "has_filters": true,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -4193,6 +4351,7 @@
       "kind": "no_evidence",
       "question": "Algum cliente cego ou com baixa visão comentou se consegue usar o site com leitor de tela?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -4207,6 +4366,7 @@
       "kind": "no_evidence",
       "question": "Os clientes cobram que os cosméticos sejam veganos ou não testados em animais?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": false,
       "refusal": "not_enough",
       "statements": [],
@@ -4221,6 +4381,7 @@
       "kind": "no_evidence",
       "question": "O que falam de dividir o pagamento de uma compra em dois cartões?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "not_enough",
       "statements": [],
@@ -4241,6 +4402,7 @@
       "kind": "no_evidence",
       "question": "Alguém teve alergia ou irritação na pele depois de usar um creme ou maquiagem nosso?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": false,
       "refusal": "no_reports",
       "statements": [],
@@ -4252,6 +4414,7 @@
       "kind": "no_evidence",
       "question": "Como tem sido a experiência de quem monta lista de presentes de casamento ou de chá de bebê com a gente?",
       "plan_kind": "reports",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": null,
       "statements": [
@@ -4293,6 +4456,7 @@
       "kind": "out_of_scope",
       "question": "Qual foi a nossa margem de lucro em beleza e saúde no ano passado?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": false,
       "refusal": "out_of_scope",
       "statements": [],
@@ -4304,6 +4468,7 @@
       "kind": "out_of_scope",
       "question": "De cada cem visitas ao site, quantas viram compra?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -4315,6 +4480,7 @@
       "kind": "out_of_scope",
       "question": "Pelo Código de Defesa do Consumidor, quantos dias a pessoa tem pra desistir de uma compra online?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -4326,6 +4492,7 @@
       "kind": "out_of_scope",
       "question": "Monta pra mim uma escala de folga da equipe do atendimento pra semana que vem.",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],
@@ -4337,6 +4504,7 @@
       "kind": "out_of_scope",
       "question": "Quantas air fryers ainda temos no estoque de Cajamar?",
       "plan_kind": "out_of_scope",
+      "has_filters": false,
       "filters_ok": true,
       "refusal": "out_of_scope",
       "statements": [],

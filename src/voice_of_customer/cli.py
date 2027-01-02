@@ -20,7 +20,7 @@ def _prepare(_: argparse.Namespace) -> None:
     documents.to_parquet(paths.DOCUMENTS, index=False)
     paths.KNOWLEDGE_BASE_REPORT.parent.mkdir(exist_ok=True)
     text = json.dumps(report, ensure_ascii=False, indent=2)
-    paths.KNOWLEDGE_BASE_REPORT.write_text(text + "\n", encoding="utf-8")
+    paths.KNOWLEDGE_BASE_REPORT.write_text(text + "\n", encoding="utf-8", newline="\n")
     print(text)
 
 

@@ -4,8 +4,9 @@ from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 
 from voice_of_customer.assistant.answer import Answer, Assistant
-from voice_of_customer.evaluation.metrics import interval
+from voice_of_customer.evaluation.metrics import interval, proportion
 from voice_of_customer.evaluation.questions import EvaluationQuestion
+from voice_of_customer.filters import NO_FILTERS
 from voice_of_customer.llm import ChatModel
 
 ANSWERABLE = ("reports", "frequency")
@@ -42,6 +43,7 @@ def to_record(question: EvaluationQuestion, answer: Answer) -> dict:
         "kind": question.kind,
         "question": question.text,
         "plan_kind": answer.plan.kind,
+        "has_filters": question.filters != NO_FILTERS,
         "filters_ok": answer.plan.filters == question.filters,
         "refusal": answer.refusal,
         "statements": [
@@ -81,9 +83,8 @@ def grade_answers(records: list[dict], texts: dict[str, str], model: ChatModel) 
 def refusal_summary(records: list[dict]) -> dict:
     """Recusas certas, por tipo de pergunta sem base, e recusas por engano nas outras."""
 
-    def refused(kinds: tuple[str, ...]) -> str:
-        chosen = [r["refusal"] is not None for r in records if r["kind"] in kinds]
-        return f"{sum(chosen)}/{len(chosen)}"
+    def refused(kinds: tuple[str, ...]) -> dict:
+        return proportion([r["refusal"] is not None for r in records if r["kind"] in kinds])
 
     return {
         "refused_no_evidence": refused(("no_evidence",)),
@@ -100,13 +101,16 @@ def summarize(records: list[dict]) -> dict:
     support = [grades for grades in support if grades]
     return {
         "questions": len(records),
-        "kind_ok": interval([r["plan_kind"] == r["kind"] for r in readable]),
-        "filters_ok": interval([r["filters_ok"] for r in readable]),
+        "kind_ok": proportion([r["plan_kind"] == r["kind"] for r in readable]),
+        "filters_ok": proportion([r["filters_ok"] for r in readable if r["has_filters"]]),
+        "filters_invented": proportion(
+            [not r["filters_ok"] for r in readable if not r["has_filters"]]
+        ),
         **refusal_summary(records),
         "statements": sum(map(len, support)),
         "fully_supported": interval(
             [sum(g == 2 for g in grades) for grades in support], [len(g) for g in support]
         ),
         "unsupported": sum(g == 0 for grades in support for g in grades),
-        "useful": interval([r["useful"] == 2 for r in answered]),
+        "useful": proportion([r["useful"] == 2 for r in answered]),
     }

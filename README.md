@@ -113,9 +113,11 @@ parte dos comentários úteis conhecidos que apareceu. nDCG@10 também dá valor
 | Juntas e reordenadas, sem filtros | 0,716 | 0,320 | 0,661 |
 
 - **Os dados do pedido ajudam muito.** Nas 7 perguntas de teste com filtro, a precisão cai de 0,957
-  para 0,400 quando os filtros saem. O cliente quase nunca escreve o estado ou a categoria.
-- **A pergunta reescrita não melhorou a ordem.** Ela ficou porque evita recusa por engano: sem ela,
-  o reordenador dava relevância quase zero a comentários certos.
+  para 0,400 quando os filtros saem. Comentário de outro estado ou categoria conta como erro. Sem
+  filtro, só 43% do que a busca traz é do grupo pedido.
+- **A pergunta reescrita não melhorou a ordem.** Ela ficou porque evita recusa por engano: nas
+  perguntas de ajuste, foram 2 de 11 sem ela e nenhuma com ela.
+- Nesta medida, a busca recebe os filtros certos. A leitura dos filtros é medida em "Respostas".
 
 ### Temas
 
@@ -135,13 +137,13 @@ As 24 perguntas inéditas só foram usadas depois que o sistema ficou pronto.
 
 | Medida | 24 inéditas | 49 de teste |
 | --- | ---: | ---: |
-| Entendeu o tipo da pergunta | 100,0% | 97,0% |
-| Leu os filtros certos | 85,7% | 78,8% |
+| Entendeu o tipo da pergunta | 14 de 14 | 32 de 33 |
+| Leu os filtros, quando a pergunta pedia | 5 de 7 | 7 de 12 |
 | Recusou quando não havia relato | 4 de 5 | 8 de 8 |
 | Recusou o que foge dos comentários | 5 de 5 | 8 de 8 |
 | Recusou por engano | 1 de 14 | 1 de 33 |
 | Frases com apoio completo nos comentários | 88,9% | 90,8% |
-| Respostas que tratam do que foi perguntado | 84,6% | 90,6% |
+| Respostas que tratam do que foi perguntado | 11 de 13 | 29 de 32 |
 
 O ponto fraco é ler os filtros. Por isso eles aparecem na tela, e o gestor pode corrigir e refazer a
 busca. Os intervalos de cada medida estão no [relatório](docs/relatorio.pdf).
@@ -174,6 +176,21 @@ os comentários, que a tela mostra logo abaixo.
 
 - Recusou: os comentários não respondem a essa pergunta.
 
+## O que os comentários mostram para a gestão
+
+1. **Avisar o cliente no dia em que o prazo vence, antes de pedir a avaliação.** Nos pedidos
+   atrasados, quem avalia antes de receber dá nota média 1,66. Quem avalia depois dá 3,72.
+2. **Cobrar um plano de dois vendedores.** Um tem 88 dos 115 casos de defeito em móveis de
+   escritório. O outro tem 34 dos 36 casos de produto errado em eletrodomésticos.
+3. **Conferir as entregas que o cliente diz não ter recebido.** São até 1.127 comentários em pedidos
+   registrados como entregues.
+4. **Dar prazo de resposta no atendimento.** O tema está em 32,5% dos comentários de nota 1 e 2.
+5. **Preparar um plano para os meses de pico.** De novembro de 2017 a março de 2018, 26,2% das
+   entregas no Rio atrasaram, contra 9,6% no resto do país.
+
+Os números mostram o que aparece junto, e não a causa. Os detalhes estão no
+[relatório](docs/relatorio.pdf) e em [management.json](reports/management.json).
+
 ## Como executar
 
 Você precisa de:
@@ -189,7 +206,7 @@ ollama pull qwen3.5:9b
 
 uv run voc download          # baixa a base do Kaggle e confere os arquivos
 uv run voc prepare           # monta os documentos
-uv run voc index             # gera os embeddings, cerca de 6 minutos em uma RTX 4080 SUPER
+uv run voc index             # gera os embeddings, de 1 a 6 minutos em uma RTX 4080 SUPER
 uv run voc label --published # usa os temas já marcados em reports/topic_labels.csv
 uv run voc app               # abre a tela
 ```
@@ -242,6 +259,7 @@ uv run pytest
 - Os comentários são de 2016 a 2018.
 - Os rótulos dos temas e as notas das medidas foram feitos por IA. Falta a revisão de pessoas.
 - O tema "atendimento" é o que mais erra: de cada 10 comentários marcados, cerca de 7 estão certos.
+- O avaliador também erra. Ele deu nota máxima a uma frase que trocou quem avisou quem.
 - O sistema mostra o que os clientes contam. Ele não prova a causa de um problema.
 
 ### Segurança
@@ -255,6 +273,6 @@ uv run pytest
 ## Licença dos dados
 
 A base da Olist usa a licença CC BY-NC-SA 4.0. Ela não é copiada para este repositório,
-e as imagens da tela mostram alguns comentários. O arquivo
+mas as imagens da tela mostram alguns comentários. O arquivo
 [topic_labels.csv](reports/topic_labels.csv) tem só o código da avaliação e os temas, e segue a mesma
 licença.

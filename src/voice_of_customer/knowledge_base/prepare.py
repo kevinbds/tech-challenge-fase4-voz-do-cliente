@@ -34,15 +34,16 @@ def _read(raw: Path, name: str) -> pd.DataFrame:
     return pd.read_csv(raw / f"olist_{name}_dataset.csv", dtype=str, keep_default_na=False)
 
 
-def main_category(items: pd.DataFrame, products: pd.DataFrame) -> pd.Series:
-    """Categoria do item mais caro de cada pedido."""
+def main_item(items: pd.DataFrame, products: pd.DataFrame) -> pd.DataFrame:
+    """Categoria e vendedor do item mais caro de cada pedido."""
     table = items.merge(
         products[["product_id", "product_category_name"]], on="product_id", how="left"
     )
     table["price"] = table["price"].astype(float)
     table = table.sort_values(["order_id", "price", "order_item_id"], ascending=[True, False, True])
-    category = table.drop_duplicates("order_id").set_index("order_id")["product_category_name"]
-    return category.fillna("").replace("", UNCATEGORIZED)
+    first = table.drop_duplicates("order_id").set_index("order_id")
+    category = first["product_category_name"].fillna("").replace("", UNCATEGORIZED)
+    return pd.DataFrame({"category": category, "seller": first["seller_id"]})
 
 
 def build_orders(raw: Path) -> pd.DataFrame:
@@ -61,17 +62,19 @@ def build_orders(raw: Path) -> pd.DataFrame:
     status[delay > 0] = "late"
     status[delivered.isna()] = "not_delivered"
     items = _read(raw, "order_items")
-    categories = main_category(items, _read(raw, "products"))
+    main = main_item(items, _read(raw, "products"))
     item_count = orders["order_id"].map(items["order_id"].value_counts()).fillna(0)
     return pd.DataFrame(
         {
             "order_id": orders["order_id"],
             "purchase_date": pd.to_datetime(orders["order_purchase_timestamp"]).dt.normalize(),
             "state": orders["customer_state"],
-            "category": orders["order_id"].map(categories).fillna(UNCATEGORIZED),
+            "category": orders["order_id"].map(main["category"]).fillna(UNCATEGORIZED),
+            "seller": orders["order_id"].map(main["seller"]).fillna(""),
             "days_late": delay.astype("Int64"),
             "delivery_status": status,
             "delivered_at": delivered_at,
+            "deadline": estimated,
             "item_count": item_count.astype("int8"),
         }
     )
@@ -111,6 +114,11 @@ def build_reviews(raw: Path) -> pd.DataFrame:
             "days_late": reviews["days_late"],
             "order_count": reviews["order_count"].astype("int8"),
             "item_count": reviews["item_count"],
+            "seller": reviews["seller"],
+            "written_after_deadline": pd.to_datetime(
+                reviews["review_answer_timestamp"]
+            ).dt.normalize()
+            > reviews["deadline"],
             # Escreveu depois da entrega registrada? Sem entrega registrada, fica falso.
             "written_after_delivery": pd.to_datetime(reviews["review_answer_timestamp"])
             > reviews["delivered_at"],

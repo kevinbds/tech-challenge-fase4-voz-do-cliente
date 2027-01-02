@@ -41,9 +41,9 @@ li { margin-bottom: 16px; }
 .roomy td { padding-top: 24px; padding-bottom: 24px; font-size: 31px; }
 .roomy td:first-child { width: 420px; }
 .numbers td:not(:first-child), .numbers th:not(:first-child) { text-align: right; width: 330px; }
-.actions td { font-size: 30px; }
+.actions td { font-size: 29px; padding-top: 14px; padding-bottom: 14px; }
 .actions td:nth-child(1) { font-weight: 700; color: #1c5cab; width: 48px; }
 .actions td:nth-child(2) { font-weight: 600; width: 210px; }
-.actions td:nth-child(4) { width: 480px; }
+.actions td:nth-child(4) { width: 540px; }
 h2.small { font-size: 46px; margin-bottom: 28px; }
 .side { position: absolute; left: 1532px; top: 190px; width: 292px; font-size: 29px; }
