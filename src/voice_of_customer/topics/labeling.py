@@ -5,7 +5,9 @@ from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from voice_of_customer.llm import ChatModel
+import pandas as pd
+
+from voice_of_customer.llm import ChatModel, InvalidAnswer
 from voice_of_customer.topics.taxonomy import TOPICS
 
 BATCH = 10
@@ -48,15 +50,52 @@ def tidy(labels: list[str]) -> list[str]:
 
 def label_batch(texts: list[str], model: ChatModel) -> list[list[str]]:
     numbered = "\n".join(f"{i}. {text}" for i, text in enumerate(texts, 1))
-    answer = json.loads(model.ask(instructions(), numbered, _schema(len(texts)), 60 * len(texts)))
+    answer = model.ask_json(instructions(), numbered, _schema(len(texts)), 60 * len(texts))
     return [tidy(answer[str(i)]) for i in range(1, len(texts) + 1)]
 
 
+def label_or_split(texts: list[str], model: ChatModel) -> list[list[str] | None]:
+    """Se a resposta vier cortada, divide o lote. Um texto que falha sozinho fica sem tema."""
+    try:
+        return label_batch(texts, model)
+    except InvalidAnswer:
+        if len(texts) == 1:
+            return [None]
+        half = len(texts) // 2
+        return label_or_split(texts[:half], model) + label_or_split(texts[half:], model)
+
+
+def _complete_lines(path: Path) -> str:
+    """Ignora a última linha se o computador desligou no meio da gravação."""
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    return text[: text.rfind("\n") + 1]
+
+
 def read_labels(path: Path) -> dict[str, list[str]]:
-    if not path.exists():
-        return {}
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {row["key"]: row["topics"] for row in map(json.loads, lines)}
+    rows = map(json.loads, _complete_lines(path).splitlines())
+    return {row["key"]: row["topics"] for row in rows}
+
+
+def write_labels(labels: dict[str, list[str]], path: Path) -> None:
+    lines = [json.dumps({"key": k, "topics": v}, ensure_ascii=False) for k, v in labels.items()]
+    path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8", newline="\n")
+
+
+def publish_labels(documents: pd.DataFrame, labels: dict[str, list[str]], path: Path) -> None:
+    """Grava os temas pelo código da avaliação. O texto do cliente não vai para o repositório."""
+    first = documents.drop_duplicates("duplicate_key").sort_values("id")
+    topics = [" ".join(labels[key]) for key in first["duplicate_key"]]
+    table = pd.DataFrame({"id": first["id"], "topics": topics})
+    table.to_csv(path, index=False, lineterminator="\n")
+
+
+def published_labels(documents: pd.DataFrame, path: Path) -> dict[str, list[str]]:
+    keys = documents.set_index("id")["duplicate_key"]
+    table = pd.read_csv(path)
+    return {
+        keys[code]: topics.split()
+        for code, topics in zip(table["id"], table["topics"], strict=True)
+    }
 
 
 def label_all(
@@ -67,10 +106,20 @@ def label_all(
     pending = [(key, text) for key, text in texts.items() if key not in done]
     batches = [pending[i : i + BATCH] for i in range(0, len(pending), BATCH)]
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as file, ThreadPoolExecutor(workers) as pool:
-        jobs = {pool.submit(label_batch, [t for _, t in batch], model): batch for batch in batches}
+    path.write_text(_complete_lines(path), encoding="utf-8", newline="\n")
+    pool = ThreadPoolExecutor(workers)
+    try:
+        jobs = {pool.submit(label_or_split, [t for _, t in b], model): b for b in batches}
         for job in as_completed(jobs):
-            for (key, _), topics in zip(jobs[job], job.result(), strict=True):
-                file.write(json.dumps({"key": key, "topics": topics}, ensure_ascii=False) + "\n")
-            file.flush()
-            yield len(jobs[job])
+            labeled = [
+                (key, topics)
+                for (key, _), topics in zip(jobs[job], job.result(), strict=True)
+                if topics
+            ]
+            with path.open("a", encoding="utf-8", newline="\n") as file:
+                for key, topics in labeled:
+                    row = {"key": key, "topics": topics}
+                    file.write(json.dumps(row, ensure_ascii=False) + "\n")
+            yield len(labeled)
+    finally:
+        pool.shutdown(cancel_futures=True)

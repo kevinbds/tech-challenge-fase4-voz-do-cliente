@@ -3,8 +3,9 @@ import json
 import pytest
 from test_topics import LABELS
 
-from voice_of_customer.assistant.answer import Assistant, check_statements
+from voice_of_customer.assistant.answer import Assistant, check_statements, without_quantity
 from voice_of_customer.assistant.question import plan_question
+from voice_of_customer.llm import ChatModel
 from voice_of_customer.retrieval.hybrid import HybridSearch
 from voice_of_customer.retrieval.lexical import LexicalSearch
 from voice_of_customer.topics.frequency import add_topics
@@ -23,7 +24,7 @@ PLAN = {
 }
 
 
-class FakeModel:
+class FakeModel(ChatModel):
     """Devolve o plano combinado e, depois, a resposta combinada. Guarda o que recebeu."""
 
     def __init__(self, plan=None, answer=None):
@@ -53,6 +54,12 @@ def test_answer_cites_the_comments_it_used(documents, vector):
     assert answer.evidence.loc[1, "text"] in model.received[-1]
 
 
+def test_model_is_told_which_filters_were_used(documents, vector):
+    model = FakeModel(plan={"states": ["SP"], "scores": [1, 2]})
+    build(documents, vector, model).ask("O que dizem em São Paulo?")
+    assert "pedidos com: nota 1 ou 2; estado SP." in model.received[1]
+
+
 def test_out_of_scope_does_not_search_or_write(documents, vector):
     model = FakeModel(plan={"kind": "out_of_scope"})
     answer = build(documents, vector, model).ask("Qual foi o lucro?")
@@ -77,7 +84,7 @@ def test_unsupported_answer_becomes_a_refusal(documents, vector):
 def test_frequency_numbers_come_from_the_count(documents, vector):
     plan = {"kind": "frequency", "focus": "complaints"}
     answer = build(documents, vector, FakeModel(plan=plan)).ask("Quais os principais problemas?")
-    assert answer.statements[0].text == "Atraso ou demora: 40,0% dos comentários (2 de 5)."
+    assert answer.statements[0].count == "Atraso ou demora: 40,0% dos comentários (2 de 5)."
     assert "Elogio" not in answer.text
     for statement in answer.statements:
         assert set(statement.evidence) <= set(answer.evidence.index)
@@ -94,6 +101,28 @@ def test_frequency_numbers_come_from_the_count(documents, vector):
 def test_statements_without_support_are_dropped(documents, item):
     evidence = documents.set_axis(range(1, len(documents) + 1))
     assert check_statements([item], evidence) == ()
+
+
+@pytest.mark.parametrize(
+    ("written", "expected"),
+    [
+        ("Vários mencionam atraso.", "Há clientes que mencionam atraso."),
+        ("Muitos clientes dizem que atrasou.", "Há clientes que dizem que atrasou."),
+        ("Vários clientes tiveram atraso.", "Há clientes que tiveram atraso."),
+        ("Muitos clientes irritados pedem troca.", "Muitos clientes irritados pedem troca."),
+        ("A maioria dos clientes reclama.", "Parte dos clientes reclama."),
+        ("Muitos produtos chegam quebrados.", "Muitos produtos chegam quebrados."),
+    ],
+)
+def test_model_cannot_say_how_many_clients(written, expected):
+    assert without_quantity(written) == expected
+
+
+def test_numbers_from_the_question_and_scores_are_allowed(documents):
+    evidence = documents.set_axis(range(1, len(documents) + 1))
+    item = {"text": "Em 2018, deram nota 1 pelo atraso.", "evidence": [1]}
+    assert check_statements([item], evidence, "E em 2018?")
+    assert not check_statements([item], evidence, "E agora?")
 
 
 def test_plan_ignores_invalid_and_all_inclusive_filters():

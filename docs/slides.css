@@ -1,0 +1,49 @@
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Segoe UI", sans-serif; color: #191919; background: #fff; }
+.slide { position: relative; width: 1920px; height: 1080px; padding: 84px 96px; overflow: hidden;
+  break-after: page; }
+.slide:last-child { break-after: auto; }
+.slide.dark { background: #10213a; color: #fff; }
+h1 { font-size: 92px; line-height: 1.08; letter-spacing: -2px; max-width: 1400px; }
+h2 { font-size: 58px; line-height: 1.15; letter-spacing: -1px; max-width: 1660px; margin-bottom: 44px; }
+p, li, td, th { font-size: 33px; line-height: 1.42; }
+.lead { font-size: 42px; line-height: 1.35; max-width: 1300px; margin-top: 36px; }
+.muted { color: #5c6670; }
+.dark .muted { color: #b9c6d6; }
+footer { position: absolute; left: 96px; right: 96px; bottom: 40px; display: flex;
+  justify-content: space-between; font-size: 22px; color: #5c6670; }
+.dark footer { color: #b9c6d6; }
+/* A webcam ocupa 352 x 198 em (1544, 766). Nada pode passar por baixo dela. */
+.clear { max-width: 1400px; }
+.row { display: flex; gap: 44px; }
+.row > * { flex: 1; }
+.big { font-size: 78px; font-weight: 700; color: #1c5cab; line-height: 1.1; letter-spacing: -2px; }
+.dark .big { color: #8fbcf5; }
+.card { background: #f4f6f8; border-radius: 10px; padding: 30px 34px; }
+.card b { display: block; font-size: 33px; margin-bottom: 8px; }
+.card p { font-size: 30px; }
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 46px; margin-top: 10px; }
+.step { position: relative; background: #f4f6f8; border-radius: 10px; padding: 26px 24px; min-height: 236px; }
+.step b { display: block; font-size: 29px; margin-bottom: 10px; color: #1c5cab; }
+.step p { font-size: 25px; }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -40px; top: 88px;
+  font-size: 36px; color: #5c6670; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; color: #5c6670; font-weight: 600; font-size: 25px; }
+th, td { padding: 18px 22px 15px 0; border-bottom: 1px solid #d5dce4; vertical-align: top; }
+td { font-size: 31px; }
+.chart { display: block; width: 100%; font-family: inherit; }
+ul { padding-left: 34px; }
+li { margin-bottom: 16px; }
+.shot { width: 1400px; border: 1px solid #c9d3df; }
+.split { display: grid; grid-template-columns: 1120px 1fr; gap: 64px; align-items: start; }
+.roomy td { padding-top: 24px; padding-bottom: 24px; font-size: 31px; }
+.roomy td:first-child { width: 420px; }
+.numbers td:not(:first-child), .numbers th:not(:first-child) { text-align: right; width: 330px; }
+.actions td { font-size: 29px; padding-top: 14px; padding-bottom: 14px; }
+.actions td:nth-child(1) { font-weight: 700; color: #1c5cab; width: 48px; }
+.actions td:nth-child(2) { font-weight: 600; width: 210px; }
+.actions td:nth-child(4) { width: 540px; }
+h2.small { font-size: 46px; margin-bottom: 28px; }
+.side { position: absolute; left: 1532px; top: 190px; width: 292px; font-size: 29px; }

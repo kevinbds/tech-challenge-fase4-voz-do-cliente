@@ -1,0 +1,780 @@
+{
+  "topics": [
+    {
+      "topic": "praise_product",
+      "label": "Elogio ao produto",
+      "comments": 12659,
+      "total": 42138,
+      "share": 0.3004,
+      "low": 0.2961,
+      "high": 0.3048,
+      "adjusted_share": 0.3461,
+      "mean_score": 4.73,
+      "share_of_low_scores": 0.0113
+    },
+    {
+      "topic": "praise_store",
+      "label": "Elogio à loja ou geral",
+      "comments": 12349,
+      "total": 42138,
+      "share": 0.2931,
+      "low": 0.2887,
+      "high": 0.2974,
+      "adjusted_share": 0.3359,
+      "mean_score": 4.73,
+      "share_of_low_scores": 0.0178
+    },
+    {
+      "topic": "praise_delivery",
+      "label": "Elogio à entrega",
+      "comments": 12131,
+      "total": 42138,
+      "share": 0.2879,
+      "low": 0.2836,
+      "high": 0.2922,
+      "adjusted_share": 0.3309,
+      "mean_score": 4.74,
+      "share_of_low_scores": 0.0147
+    },
+    {
+      "topic": "service_or_refund",
+      "label": "Atendimento, troca ou reembolso",
+      "comments": 4378,
+      "total": 42138,
+      "share": 0.1039,
+      "low": 0.101,
+      "high": 0.1068,
+      "adjusted_share": 0.0693,
+      "mean_score": 1.63,
+      "share_of_low_scores": 0.325
+    },
+    {
+      "topic": "not_received",
+      "label": "Não recebido",
+      "comments": 4202,
+      "total": 42138,
+      "share": 0.0997,
+      "low": 0.0969,
+      "high": 0.1026,
+      "adjusted_share": 0.0635,
+      "mean_score": 1.48,
+      "share_of_low_scores": 0.3307
+    },
+    {
+      "topic": "other",
+      "label": "Outro",
+      "comments": 3342,
+      "total": 42138,
+      "share": 0.0793,
+      "low": 0.0768,
+      "high": 0.0819,
+      "adjusted_share": 0.085,
+      "mean_score": 3.94,
+      "share_of_low_scores": 0.0464
+    },
+    {
+      "topic": "defect_or_quality",
+      "label": "Defeito, avaria ou baixa qualidade",
+      "comments": 3113,
+      "total": 42138,
+      "share": 0.0739,
+      "low": 0.0714,
+      "high": 0.0764,
+      "adjusted_share": 0.0587,
+      "mean_score": 2.23,
+      "share_of_low_scores": 0.1686
+    },
+    {
+      "topic": "incomplete_order",
+      "label": "Pedido incompleto",
+      "comments": 2849,
+      "total": 42138,
+      "share": 0.0676,
+      "low": 0.0653,
+      "high": 0.07,
+      "adjusted_share": 0.0496,
+      "mean_score": 1.97,
+      "share_of_low_scores": 0.1793
+    },
+    {
+      "topic": "late_delivery",
+      "label": "Atraso ou demora",
+      "comments": 2693,
+      "total": 42138,
+      "share": 0.0639,
+      "low": 0.0616,
+      "high": 0.0663,
+      "adjusted_share": 0.0498,
+      "mean_score": 2.19,
+      "share_of_low_scores": 0.154
+    },
+    {
+      "topic": "wrong_item",
+      "label": "Errado ou diferente do anunciado",
+      "comments": 2530,
+      "total": 42138,
+      "share": 0.06,
+      "low": 0.0578,
+      "high": 0.0623,
+      "adjusted_share": 0.0442,
+      "mean_score": 1.99,
+      "share_of_low_scores": 0.1595
+    }
+  ],
+  "low_scores": {
+    "reviews": 14396,
+    "on_time": 0.5698,
+    "comments": 10845,
+    "delivery_topics": 0.4231,
+    "product_topics": 0.4722,
+    "service_topic": 0.325,
+    "service_with_other_topic": 0.7946
+  },
+  "delivery": {
+    "late": {
+      "comments": 3829,
+      "mean_score": 1.94,
+      "not_received": {
+        "comments": 2031,
+        "total": 3829,
+        "share": 0.5304,
+        "low": 0.5146,
+        "high": 0.5462
+      },
+      "late_delivery": {
+        "comments": 1180,
+        "total": 3829,
+        "share": 0.3082,
+        "low": 0.2937,
+        "high": 0.323
+      },
+      "incomplete_order": {
+        "comments": 115,
+        "total": 3829,
+        "share": 0.03,
+        "low": 0.0251,
+        "high": 0.0359
+      },
+      "wrong_item": {
+        "comments": 78,
+        "total": 3829,
+        "share": 0.0204,
+        "low": 0.0164,
+        "high": 0.0253
+      },
+      "defect_or_quality": {
+        "comments": 104,
+        "total": 3829,
+        "share": 0.0272,
+        "low": 0.0225,
+        "high": 0.0328
+      },
+      "service_or_refund": {
+        "comments": 927,
+        "total": 3829,
+        "share": 0.2421,
+        "low": 0.2288,
+        "high": 0.2559
+      }
+    },
+    "not_delivered": {
+      "comments": 1889,
+      "mean_score": 1.53,
+      "not_received": {
+        "comments": 1037,
+        "total": 1889,
+        "share": 0.549,
+        "low": 0.5265,
+        "high": 0.5713
+      },
+      "late_delivery": {
+        "comments": 359,
+        "total": 1889,
+        "share": 0.19,
+        "low": 0.173,
+        "high": 0.2084
+      },
+      "incomplete_order": {
+        "comments": 37,
+        "total": 1889,
+        "share": 0.0196,
+        "low": 0.0142,
+        "high": 0.0269
+      },
+      "wrong_item": {
+        "comments": 55,
+        "total": 1889,
+        "share": 0.0291,
+        "low": 0.0224,
+        "high": 0.0377
+      },
+      "defect_or_quality": {
+        "comments": 40,
+        "total": 1889,
+        "share": 0.0212,
+        "low": 0.0156,
+        "high": 0.0287
+      },
+      "service_or_refund": {
+        "comments": 876,
+        "total": 1889,
+        "share": 0.4637,
+        "low": 0.4413,
+        "high": 0.4863
+      }
+    },
+    "on_time": {
+      "comments": 36420,
+      "mean_score": 4.0,
+      "not_received": {
+        "comments": 1134,
+        "total": 36420,
+        "share": 0.0311,
+        "low": 0.0294,
+        "high": 0.033
+      },
+      "late_delivery": {
+        "comments": 1154,
+        "total": 36420,
+        "share": 0.0317,
+        "low": 0.0299,
+        "high": 0.0335
+      },
+      "incomplete_order": {
+        "comments": 2697,
+        "total": 36420,
+        "share": 0.0741,
+        "low": 0.0714,
+        "high": 0.0768
+      },
+      "wrong_item": {
+        "comments": 2397,
+        "total": 36420,
+        "share": 0.0658,
+        "low": 0.0633,
+        "high": 0.0684
+      },
+      "defect_or_quality": {
+        "comments": 2969,
+        "total": 36420,
+        "share": 0.0815,
+        "low": 0.0788,
+        "high": 0.0844
+      },
+      "service_or_refund": {
+        "comments": 2575,
+        "total": 36420,
+        "share": 0.0707,
+        "low": 0.0681,
+        "high": 0.0734
+      }
+    }
+  },
+  "not_received_timing": {
+    "late": {
+      "comments": 2031,
+      "after_deadline": 2026,
+      "after_delivery": 77,
+      "after_delivery_several_items": 13
+    },
+    "on_time": {
+      "comments": 1134,
+      "after_deadline": 108,
+      "after_delivery": 1127,
+      "after_delivery_several_items": 301
+    }
+  },
+  "categories": {
+    "defect_or_quality": {
+      "average": 0.0739,
+      "above_average": [
+        {
+          "category": "moveis_escritorio",
+          "comments": 115,
+          "total": 614,
+          "share": 0.1873,
+          "low": 0.1584,
+          "high": 0.2201,
+          "top_seller": {
+            "comments": 88,
+            "total": 446
+          },
+          "without_top_seller": {
+            "comments": 27,
+            "total": 168,
+            "share": 0.1607,
+            "low": 0.1129,
+            "high": 0.2237
+          }
+        },
+        {
+          "category": "telefonia",
+          "comments": 190,
+          "total": 1882,
+          "share": 0.101,
+          "low": 0.0881,
+          "high": 0.1154,
+          "top_seller": {
+            "comments": 45,
+            "total": 499
+          },
+          "without_top_seller": {
+            "comments": 145,
+            "total": 1383,
+            "share": 0.1048,
+            "low": 0.0898,
+            "high": 0.1221
+          }
+        },
+        {
+          "category": "informatica_acessorios",
+          "comments": 257,
+          "total": 2782,
+          "share": 0.0924,
+          "low": 0.0822,
+          "high": 0.1037,
+          "top_seller": {
+            "comments": 4,
+            "total": 154
+          },
+          "without_top_seller": {
+            "comments": 253,
+            "total": 2628,
+            "share": 0.0963,
+            "low": 0.0856,
+            "high": 0.1081
+          }
+        },
+        {
+          "category": "relogios_presentes",
+          "comments": 230,
+          "total": 2580,
+          "share": 0.0891,
+          "low": 0.0788,
+          "high": 0.1008,
+          "top_seller": {
+            "comments": 120,
+            "total": 706
+          },
+          "without_top_seller": {
+            "comments": 110,
+            "total": 1874,
+            "share": 0.0587,
+            "low": 0.0489,
+            "high": 0.0703
+          }
+        }
+      ]
+    },
+    "wrong_item": {
+      "average": 0.06,
+      "above_average": [
+        {
+          "category": "eletrodomesticos",
+          "comments": 36,
+          "total": 351,
+          "share": 0.1026,
+          "low": 0.075,
+          "high": 0.1387,
+          "top_seller": {
+            "comments": 34,
+            "total": 232
+          },
+          "without_top_seller": {
+            "comments": 2,
+            "total": 119,
+            "share": 0.0168,
+            "low": 0.0046,
+            "high": 0.0592
+          }
+        },
+        {
+          "category": "telefonia",
+          "comments": 168,
+          "total": 1882,
+          "share": 0.0893,
+          "low": 0.0772,
+          "high": 0.103,
+          "top_seller": {
+            "comments": 55,
+            "total": 499
+          },
+          "without_top_seller": {
+            "comments": 113,
+            "total": 1383,
+            "share": 0.0817,
+            "low": 0.0684,
+            "high": 0.0973
+          }
+        },
+        {
+          "category": "informatica_acessorios",
+          "comments": 213,
+          "total": 2782,
+          "share": 0.0766,
+          "low": 0.0673,
+          "high": 0.087,
+          "top_seller": {
+            "comments": 18,
+            "total": 154
+          },
+          "without_top_seller": {
+            "comments": 195,
+            "total": 2628,
+            "share": 0.0742,
+            "low": 0.0648,
+            "high": 0.0849
+          }
+        },
+        {
+          "category": "cama_mesa_banho",
+          "comments": 329,
+          "total": 4318,
+          "share": 0.0762,
+          "low": 0.0687,
+          "high": 0.0845,
+          "top_seller": {
+            "comments": 55,
+            "total": 706
+          },
+          "without_top_seller": {
+            "comments": 274,
+            "total": 3612,
+            "share": 0.0759,
+            "low": 0.0677,
+            "high": 0.085
+          }
+        }
+      ]
+    },
+    "incomplete_order": {
+      "average": 0.0676,
+      "above_average": [
+        {
+          "category": "moveis_escritorio",
+          "comments": 104,
+          "total": 614,
+          "share": 0.1694,
+          "low": 0.1418,
+          "high": 0.2011,
+          "top_seller": {
+            "comments": 81,
+            "total": 446
+          },
+          "without_top_seller": {
+            "comments": 23,
+            "total": 168,
+            "share": 0.1369,
+            "low": 0.093,
+            "high": 0.1971
+          }
+        },
+        {
+          "category": "moveis_decoracao",
+          "comments": 302,
+          "total": 2575,
+          "share": 0.1173,
+          "low": 0.1054,
+          "high": 0.1303,
+          "top_seller": {
+            "comments": 85,
+            "total": 344
+          },
+          "without_top_seller": {
+            "comments": 217,
+            "total": 2231,
+            "share": 0.0973,
+            "low": 0.0857,
+            "high": 0.1103
+          }
+        },
+        {
+          "category": "bebes",
+          "comments": 96,
+          "total": 1074,
+          "share": 0.0894,
+          "low": 0.0738,
+          "high": 0.1079,
+          "top_seller": {
+            "comments": 6,
+            "total": 99
+          },
+          "without_top_seller": {
+            "comments": 90,
+            "total": 975,
+            "share": 0.0923,
+            "low": 0.0757,
+            "high": 0.1121
+          }
+        },
+        {
+          "category": "cama_mesa_banho",
+          "comments": 366,
+          "total": 4318,
+          "share": 0.0848,
+          "low": 0.0768,
+          "high": 0.0934,
+          "top_seller": {
+            "comments": 41,
+            "total": 706
+          },
+          "without_top_seller": {
+            "comments": 325,
+            "total": 3612,
+            "share": 0.09,
+            "low": 0.0811,
+            "high": 0.0998
+          }
+        },
+        {
+          "category": "ferramentas_jardim",
+          "comments": 132,
+          "total": 1577,
+          "share": 0.0837,
+          "low": 0.071,
+          "high": 0.0984,
+          "top_seller": {
+            "comments": 81,
+            "total": 637
+          },
+          "without_top_seller": {
+            "comments": 51,
+            "total": 940,
+            "share": 0.0543,
+            "low": 0.0415,
+            "high": 0.0706
+          }
+        }
+      ]
+    }
+  },
+  "late_by_state": [
+    {
+      "state": "AL",
+      "comments": 82,
+      "total": 395,
+      "share": 0.2076,
+      "low": 0.1705,
+      "high": 0.2503
+    },
+    {
+      "state": "MA",
+      "comments": 122,
+      "total": 708,
+      "share": 0.1723,
+      "low": 0.1463,
+      "high": 0.2019
+    },
+    {
+      "state": "SE",
+      "comments": 50,
+      "total": 331,
+      "share": 0.1511,
+      "low": 0.1165,
+      "high": 0.1936
+    },
+    {
+      "state": "CE",
+      "comments": 175,
+      "total": 1271,
+      "share": 0.1377,
+      "low": 0.1198,
+      "high": 0.1577
+    },
+    {
+      "state": "PI",
+      "comments": 64,
+      "total": 469,
+      "share": 0.1365,
+      "low": 0.1083,
+      "high": 0.1705
+    },
+    {
+      "state": "BA",
+      "comments": 387,
+      "total": 3221,
+      "share": 0.1201,
+      "low": 0.1094,
+      "high": 0.1318
+    },
+    {
+      "state": "RJ",
+      "comments": 1452,
+      "total": 12169,
+      "share": 0.1193,
+      "low": 0.1137,
+      "high": 0.1252
+    },
+    {
+      "state": "PA",
+      "comments": 100,
+      "total": 928,
+      "share": 0.1078,
+      "low": 0.0894,
+      "high": 0.1294
+    },
+    {
+      "state": "ES",
+      "comments": 205,
+      "total": 1968,
+      "share": 0.1042,
+      "low": 0.0914,
+      "high": 0.1184
+    },
+    {
+      "state": "PB",
+      "comments": 52,
+      "total": 510,
+      "share": 0.102,
+      "low": 0.0786,
+      "high": 0.1313
+    },
+    {
+      "state": "MS",
+      "comments": 68,
+      "total": 699,
+      "share": 0.0973,
+      "low": 0.0775,
+      "high": 0.1215
+    },
+    {
+      "state": "PE",
+      "comments": 149,
+      "total": 1580,
+      "share": 0.0943,
+      "low": 0.0809,
+      "high": 0.1097
+    },
+    {
+      "state": "RN",
+      "comments": 43,
+      "total": 470,
+      "share": 0.0915,
+      "low": 0.0686,
+      "high": 0.121
+    },
+    {
+      "state": "SC",
+      "comments": 283,
+      "total": 3512,
+      "share": 0.0806,
+      "low": 0.072,
+      "high": 0.09
+    },
+    {
+      "state": "GO",
+      "comments": 126,
+      "total": 1941,
+      "share": 0.0649,
+      "low": 0.0548,
+      "high": 0.0768
+    },
+    {
+      "state": "RS",
+      "comments": 322,
+      "total": 5310,
+      "share": 0.0606,
+      "low": 0.0545,
+      "high": 0.0674
+    },
+    {
+      "state": "MT",
+      "comments": 51,
+      "total": 877,
+      "share": 0.0582,
+      "low": 0.0445,
+      "high": 0.0757
+    },
+    {
+      "state": "DF",
+      "comments": 118,
+      "total": 2061,
+      "share": 0.0573,
+      "low": 0.048,
+      "high": 0.0681
+    },
+    {
+      "state": "MG",
+      "comments": 506,
+      "total": 11258,
+      "share": 0.0449,
+      "low": 0.0413,
+      "high": 0.0489
+    },
+    {
+      "state": "SP",
+      "comments": 1787,
+      "total": 40159,
+      "share": 0.0445,
+      "low": 0.0425,
+      "high": 0.0466
+    },
+    {
+      "state": "PR",
+      "comments": 194,
+      "total": 4885,
+      "share": 0.0397,
+      "low": 0.0346,
+      "high": 0.0456
+    }
+  ],
+  "late_peak": {
+    "from": "2017-11-01",
+    "to": "2018-03-31",
+    "rio_in_peak": {
+      "comments": 1121,
+      "total": 4278,
+      "share": 0.262,
+      "low": 0.2491,
+      "high": 0.2754
+    },
+    "others_in_peak": {
+      "comments": 2774,
+      "total": 28792,
+      "share": 0.0963,
+      "low": 0.093,
+      "high": 0.0998
+    },
+    "rio_outside": {
+      "comments": 331,
+      "total": 7891,
+      "share": 0.0419,
+      "low": 0.0377,
+      "high": 0.0466
+    },
+    "others_outside": {
+      "comments": 2158,
+      "total": 54601,
+      "share": 0.0395,
+      "low": 0.0379,
+      "high": 0.0412
+    }
+  },
+  "scores_by_delivery": {
+    "late": {
+      "reviews": 6384,
+      "mean_score": 2.27,
+      "low_scores": 0.6233
+    },
+    "not_delivered": {
+      "reviews": 2848,
+      "mean_score": 1.76,
+      "low_scores": 0.7774
+    },
+    "on_time": {
+      "reviews": 89178,
+      "mean_score": 4.29,
+      "low_scores": 0.092
+    },
+    "late_before_arrival": {
+      "reviews": 4480,
+      "mean_score": 1.66,
+      "low_scores": 0.8063
+    },
+    "late_after_arrival": {
+      "reviews": 1904,
+      "mean_score": 3.72,
+      "low_scores": 0.1928
+    }
+  }
+}

@@ -19,7 +19,7 @@ jobs:
           python-version: '3.12'
           enable-cache: true
       - name: Instalar dependências
-        run: uv sync --frozen --extra dev
+        run: uv sync --frozen --extra dev --extra app
       - name: Verificar código
         run: uv run ruff check . && uv run ruff format --check .
       - name: Executar testes
