@@ -19,4 +19,6 @@ def load_assistant() -> Assistant:
     if len(vector) != len(documents):
         raise SystemExit("O índice está incompleto. Rode: voc index")
     search = HybridSearch(documents, LexicalSearch(documents), vector, reranker())
-    return Assistant(documents, pd.read_parquet(paths.REVIEWS), search, ChatModel())
+    # A reescrita ficou um pouco à frente nas perguntas de ajuste (reports/search.json).
+    reviews = pd.read_parquet(paths.REVIEWS)
+    return Assistant(documents, reviews, search, ChatModel(), use_rewrite=True)
