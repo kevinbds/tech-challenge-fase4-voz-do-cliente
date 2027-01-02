@@ -38,21 +38,31 @@ def _index(args: argparse.Namespace) -> None:
     print(f"Índice {args.model}: {len(search)} documentos, {added} novos")
 
 
-def _label(_: argparse.Namespace) -> None:
+def _label(args: argparse.Namespace) -> None:
     import pandas as pd
 
     from voice_of_customer.llm import ChatModel
-    from voice_of_customer.topics.labeling import label_all, read_labels
+    from voice_of_customer.topics import labeling
 
-    documents = pd.read_parquet(paths.DOCUMENTS).drop_duplicates("duplicate_key")
+    documents = pd.read_parquet(paths.DOCUMENTS)
+    if args.published:
+        labels = labeling.published_labels(documents, paths.PUBLISHED_LABELS)
+        labeling.write_labels(labels, paths.TOPIC_LABELS)
+        print(f"{len(labels)} comentários com os temas publicados.")
+        return
+    documents = documents.drop_duplicates("duplicate_key")
     texts = documents.sample(frac=1, random_state=42).set_index("duplicate_key")["text"].to_dict()
     done = 0
-    for size in label_all(texts, paths.TOPIC_LABELS, ChatModel()):
+    for size in labeling.label_all(texts, paths.TOPIC_LABELS, ChatModel()):
         done += size
         if done % 1000 < size:
             print(f"{done} comentários lidos agora, de {len(texts)} no total", flush=True)
-    missing = len(texts.keys() - read_labels(paths.TOPIC_LABELS).keys())
-    print(f"Faltam {missing} comentários. Rode de novo." if missing else "Todos têm tema.")
+    labels = labeling.read_labels(paths.TOPIC_LABELS)
+    missing = len(texts.keys() - labels.keys())
+    if missing:
+        raise SystemExit(f"Faltam {missing} comentários. Rode de novo.")
+    labeling.publish_labels(documents, labels, paths.PUBLISHED_LABELS)
+    print("Todos têm tema.")
 
 
 def _evaluate(args: argparse.Namespace) -> None:
@@ -95,6 +105,9 @@ def main() -> None:
     index.add_argument("--model", choices=["bge-m3", "minilm"], default="bge-m3")
     index.set_defaults(func=_index)
     label = commands.add_parser("label", help="marca os temas de cada comentário")
+    label.add_argument(
+        "--published", action="store_true", help="usa os temas de reports/topic_labels.csv"
+    )
     label.set_defaults(func=_label)
     evaluate = commands.add_parser("evaluate", help="mede os temas, a busca ou as respostas")
     evaluate.add_argument("part", choices=["topics", "search", "limits", "answers"])

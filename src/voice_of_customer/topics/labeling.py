@@ -5,6 +5,8 @@ from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+import pandas as pd
+
 from voice_of_customer.llm import ChatModel, InvalidAnswer
 from voice_of_customer.topics.taxonomy import TOPICS
 
@@ -72,6 +74,28 @@ def _complete_lines(path: Path) -> str:
 def read_labels(path: Path) -> dict[str, list[str]]:
     rows = map(json.loads, _complete_lines(path).splitlines())
     return {row["key"]: row["topics"] for row in rows}
+
+
+def write_labels(labels: dict[str, list[str]], path: Path) -> None:
+    lines = [json.dumps({"key": k, "topics": v}, ensure_ascii=False) for k, v in labels.items()]
+    path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8", newline="\n")
+
+
+def publish_labels(documents: pd.DataFrame, labels: dict[str, list[str]], path: Path) -> None:
+    """Grava os temas pelo código da avaliação. O texto do cliente não vai para o repositório."""
+    first = documents.drop_duplicates("duplicate_key").sort_values("id")
+    topics = [" ".join(labels[key]) for key in first["duplicate_key"]]
+    table = pd.DataFrame({"id": first["id"], "topics": topics})
+    table.to_csv(path, index=False, lineterminator="\n")
+
+
+def published_labels(documents: pd.DataFrame, path: Path) -> dict[str, list[str]]:
+    keys = documents.set_index("id")["duplicate_key"]
+    table = pd.read_csv(path)
+    return {
+        keys[code]: topics.split()
+        for code, topics in zip(table["id"], table["topics"], strict=True)
+    }
 
 
 def label_all(

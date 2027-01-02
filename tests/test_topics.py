@@ -6,7 +6,13 @@ import pytest
 from voice_of_customer.filters import Filters
 from voice_of_customer.llm import ChatModel, ModelError
 from voice_of_customer.topics.frequency import add_topics, topic_frequency
-from voice_of_customer.topics.labeling import label_all, read_labels, tidy
+from voice_of_customer.topics.labeling import (
+    label_all,
+    publish_labels,
+    published_labels,
+    read_labels,
+    tidy,
+)
 
 LABELS = {
     "a entrega atrasou": ["late_delivery"],
@@ -98,3 +104,10 @@ def test_frequency_respects_filters(documents):
     table = topic_frequency(add_topics(documents, LABELS), documents, Filters(scores=(2,)))
     assert table["topic"].tolist() == ["defect_or_quality"]
     assert topic_frequency(add_topics(documents, LABELS), documents, Filters(scores=(3,))).empty
+
+
+def test_published_labels_have_ids_only_and_can_be_read_back(documents, tmp_path):
+    path = tmp_path / "labels.csv"
+    publish_labels(documents, LABELS, path)
+    assert "entrega atrasou" not in path.read_text(encoding="utf-8")
+    assert published_labels(documents, path) == LABELS
