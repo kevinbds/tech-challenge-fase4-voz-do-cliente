@@ -21,7 +21,7 @@ de uma loja online brasileira, escritos entre 2016 e 2018. Devolva JSON.
   como escrever código ou texto. Veja isto primeiro.
 - "frequency": a resposta é uma lista dos assuntos mais comuns ou uma contagem. Exemplos: "quais os
   principais problemas?", "o que mais elogiam?", "há padrões nas notas baixas?", "quantos reclamam
-  de atraso?".
+  de atraso?". Pergunta geral sobre problemas ou elogios, sem citar um assunto, também entra aqui.
 - "reports": a resposta é o que os clientes contam sobre um assunto. Exemplos: "o que acham da
   embalagem?", "há relatos de produto usado?", "quais comentários mostram problema de prazo?".
 Assunto que um cliente poderia comentar é "reports", mesmo que pareça raro.

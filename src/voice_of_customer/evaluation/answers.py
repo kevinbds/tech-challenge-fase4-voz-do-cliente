@@ -45,7 +45,10 @@ def to_record(question: EvaluationQuestion, answer: Answer) -> dict:
         "plan_kind": answer.plan.kind,
         "filters_ok": answer.plan.filters == question.filters,
         "refusal": answer.refusal,
-        "statements": [{"text": s.text, "evidence": list(s.evidence)} for s in answer.statements],
+        "statements": [
+            {"count": s.count, "text": s.text, "evidence": list(s.evidence)}
+            for s in answer.statements
+        ],
         "evidence": answer.evidence["id"].tolist() if len(answer.evidence) else [],
     }
 
@@ -59,25 +62,21 @@ def run(questions: list[EvaluationQuestion], assistant: Assistant) -> list[dict]
 def grade_answers(records: list[dict], texts: dict[str, str], model: ChatModel) -> Iterator[str]:
     """Acrescenta "support" a cada frase escrita pelo modelo e "useful" a cada resposta.
 
-    As frases de contagem ficam fora de "support": o número vem do código, não dos exemplos.
+    A contagem fica fora de "support": o número vem do código, não dos exemplos.
     """
     for record in records:
         if record["refusal"]:
             continue
         for statement in record["statements"]:
-            if not is_count(statement["text"]):
+            if statement["text"]:
                 cited = [texts[record["evidence"][n - 1]] for n in statement["evidence"]]
                 comments = "\n".join(f"- {text}" for text in cited)
                 text = f"Comentários:\n{comments}\n\nFrase: {statement['text']}"
                 statement["support"] = _grade(SUPPORT, text, model)
-        answer = " ".join(s["text"] for s in record["statements"])
+        answer = " ".join(f"{s['count']} {s['text']}" for s in record["statements"])
         text = f"Pergunta: {record['question']}\n\nResposta: {answer}"
         record["useful"] = _grade(USEFUL, text, model)
         yield record["id"]
-
-
-def is_count(text: str) -> bool:
-    return "% dos comentários (" in text
 
 
 def refusal_summary(records: list[dict]) -> dict:

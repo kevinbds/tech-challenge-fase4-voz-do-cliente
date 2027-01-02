@@ -14,11 +14,6 @@ from voice_of_customer.formatting import DELIVERY as DELIVERY_NAMES
 from voice_of_customer.formatting import category_name, percent, thousands
 from voice_of_customer.topics.taxonomy import TOPICS
 
-KINDS = {
-    "reports": "Relato: busca os comentários sobre o assunto",
-    "frequency": "Frequência: conta os temas em toda a base",
-    "out_of_scope": "Fora do que os comentários respondem",
-}
 EXAMPLES = [
     "Quais são os principais problemas relatados pelos clientes?",
     "O que os clientes relatam sobre problemas relacionados à entrega?",
@@ -27,7 +22,9 @@ EXAMPLES = [
 ]
 FIRST_DAY, LAST_DAY = date(2016, 9, 1), date(2018, 10, 31)
 STYLE = """<style>
-.block-container {max-width: 1120px; margin-left: 2rem; padding-top: 2.5rem;}
+.block-container {max-width: 1140px; margin: 0 auto 0 1rem; align-self: flex-start;
+  padding-top: 2.5rem;}
+.block-container button p {white-space: normal; text-align: left;}
 [class*="st-key-evidence-"] {border-left: 3px solid #c9d3df; padding-left: 1rem; gap: .25rem;}
 [class*="st-key-evidence-"] [data-testid="stText"] {font-family: inherit; white-space: pre-wrap;}
 </style>"""
@@ -95,9 +92,15 @@ def show_frequency(answer: Answer) -> None:
         label=[percent(v) for v in answer.frequency["share"]],
         adjusted=[percent(v) for v in answer.frequency["adjusted_share"]],
     )
+    names = alt.Axis(labelLimit=320, labelFontSize=14, labelOverlap=False)
     bars = alt.Chart(table).encode(
         x=alt.X("share:Q", axis=None),
-        y=alt.Y("name:N", sort=None, title=None, axis=alt.Axis(labelLimit=320, labelFontSize=14)),
+        y=alt.Y(
+            "name:N",
+            sort=None,
+            title=None,
+            axis=names,
+        ),
         tooltip=[
             alt.Tooltip("name:N", title="Tema"),
             alt.Tooltip("comments:Q", title="Comentários"),
@@ -109,6 +112,7 @@ def show_frequency(answer: Answer) -> None:
         bars.mark_bar(color="#1c5cab", size=18, cornerRadiusEnd=4)
         + bars.mark_text(align="left", dx=6, fontSize=14, color="#191919").encode(text="label:N"),
         width="stretch",
+        height=44 * len(table),
     )
     with st.expander("Ver a tabela"):
         columns = {
@@ -145,15 +149,24 @@ def show_evidence(evidence: pd.DataFrame, cited: set[int]) -> None:
             st.caption(f"{' · '.join(details)}  \nBusca por {found}")
 
 
+def describe_plan(answer: Answer) -> str:
+    if answer.plan.kind == "frequency":
+        return "Entendi como pergunta de frequência. Contei os temas em todos os comentários."
+    if answer.plan.kind == "reports":
+        return f"Entendi como pedido de relatos. Busquei por “{answer.plan.search}”."
+    return "Entendi que os comentários não têm como responder."
+
+
 def show_answer(answer: Answer) -> None:
-    st.caption(f"Como entendi: {KINDS[answer.plan.kind]}. Busquei por “{answer.plan.search}”.")
+    st.caption(describe_plan(answer))
     if answer.refusal:
         st.warning(answer.text)
     for statement in answer.statements:
         references = " ".join(f"[{n}]" for n in statement.evidence)
-        st.markdown(f"- {statement.text} **{references}**")
+        count = f"**{statement.count}** " if statement.count else ""
+        st.markdown(f"- {count}{statement.text} **{references}**")
     if not answer.frequency.empty:
-        st.subheader("Temas em toda a base")
+        st.subheader("Temas mais citados")
         st.caption(f"Comentários contados com estes filtros: {thousands(answer.total_comments)}.")
         show_frequency(answer)
     if not answer.evidence.empty:
@@ -176,8 +189,8 @@ def main() -> None:
     state = st.session_state
     if "scores" not in state:
         set_filters(NO_FILTERS)
-    for column, example in zip(st.columns(len(EXAMPLES)), EXAMPLES, strict=True):
-        column.button(example, on_click=request, args=(example,), width="stretch", type="tertiary")
+    for column, example in zip(st.columns(2) * 2, EXAMPLES, strict=True):
+        column.button(example, on_click=request, args=(example,), type="tertiary")
     with st.form("ask", border=False):
         left, right = st.columns([6, 1], vertical_alignment="bottom")
         typed = left.text_input("Pergunta", key="question")
