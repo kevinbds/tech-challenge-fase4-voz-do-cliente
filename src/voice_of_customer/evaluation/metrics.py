@@ -11,9 +11,9 @@ def precision(grades: list[int], k: int) -> float:
 
 
 def recall(grades: list[int], all_grades: list[int], k: int) -> float:
-    """Parte dos relevantes conhecidos que apareceu, até o limite do que cabe em k."""
-    possible = min(k, sum(g > 0 for g in all_grades))
-    return sum(g > 0 for g in grades[:k]) / possible if possible else 0.0
+    """Parte dos comentários que ajudam, entre todos os avaliados, que apareceu nos k primeiros."""
+    known = sum(g > 0 for g in all_grades)
+    return sum(g > 0 for g in grades[:k]) / known if known else 0.0
 
 
 def ndcg(grades: list[int], all_grades: list[int], k: int) -> float:
@@ -26,9 +26,15 @@ def ndcg(grades: list[int], all_grades: list[int], k: int) -> float:
     return gain(grades) / best if best else 0.0
 
 
-def interval(values, rounds: int = 5000, seed: int = 42) -> dict[str, float]:
-    """Média e intervalo de 95%, sorteando as perguntas com reposição."""
+def interval(values, sizes=None, rounds: int = 5000, seed: int = 42) -> dict[str, float]:
+    """Média e intervalo de 95%, sorteando as perguntas com reposição.
+
+    Com "sizes", cada pergunta traz um total de acertos e quantos itens tinha. Assim as frases de
+    uma mesma resposta são sorteadas juntas, porque não são independentes.
+    """
     values = np.asarray(values, float)
+    sizes = np.ones(len(values)) if sizes is None else np.asarray(sizes, float)
     draws = np.random.default_rng(seed).integers(len(values), size=(rounds, len(values)))
-    low, high = np.percentile(values[draws].mean(axis=1), [2.5, 97.5])
-    return {"mean": round(values.mean(), 3), "low": round(low, 3), "high": round(high, 3)}
+    low, high = np.percentile(values[draws].sum(axis=1) / sizes[draws].sum(axis=1), [2.5, 97.5])
+    mean = values.sum() / sizes.sum()
+    return {"mean": round(mean, 3), "low": round(low, 3), "high": round(high, 3)}

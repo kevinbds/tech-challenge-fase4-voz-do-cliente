@@ -5,6 +5,7 @@ from test_topics import LABELS
 
 from voice_of_customer.assistant.answer import Assistant, check_statements, without_quantity
 from voice_of_customer.assistant.question import plan_question
+from voice_of_customer.llm import ChatModel
 from voice_of_customer.retrieval.hybrid import HybridSearch
 from voice_of_customer.retrieval.lexical import LexicalSearch
 from voice_of_customer.topics.frequency import add_topics
@@ -23,7 +24,7 @@ PLAN = {
 }
 
 
-class FakeModel:
+class FakeModel(ChatModel):
     """Devolve o plano combinado e, depois, a resposta combinada. Guarda o que recebeu."""
 
     def __init__(self, plan=None, answer=None):
@@ -101,11 +102,21 @@ def test_statements_without_support_are_dropped(documents, item):
     [
         ("Vários mencionam atraso.", "Há clientes que mencionam atraso."),
         ("Muitos clientes dizem que atrasou.", "Há clientes que dizem que atrasou."),
+        ("Vários clientes tiveram atraso.", "Há clientes que tiveram atraso."),
+        ("Muitos clientes irritados pedem troca.", "Muitos clientes irritados pedem troca."),
+        ("A maioria dos clientes reclama.", "Parte dos clientes reclama."),
         ("Muitos produtos chegam quebrados.", "Muitos produtos chegam quebrados."),
     ],
 )
 def test_model_cannot_say_how_many_clients(written, expected):
     assert without_quantity(written) == expected
+
+
+def test_numbers_from_the_question_and_scores_are_allowed(documents):
+    evidence = documents.set_axis(range(1, len(documents) + 1))
+    item = {"text": "Em 2018, deram nota 1 pelo atraso.", "evidence": [1]}
+    assert check_statements([item], evidence, "E em 2018?")
+    assert not check_statements([item], evidence, "E agora?")
 
 
 def test_plan_ignores_invalid_and_all_inclusive_filters():

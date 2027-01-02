@@ -13,6 +13,8 @@ from voice_of_customer.models import encoder, reranker
 from voice_of_customer.retrieval.lexical import LexicalSearch
 from voice_of_customer.retrieval.vector import VectorSearch
 
+LIMITS = (0.0, 0.005, 0.02, 0.05, 0.1)
+
 
 def save(name: str, content: dict) -> None:
     path: Path = paths.REPORTS / f"{name}.json"
@@ -48,11 +50,13 @@ def run_search() -> None:
         pool[q.id] = [p for p in pool[q.id] if allowed.iat[p]]
     judgments = retrieval.read_judgments(paths.JUDGMENTS)
     judge = ChatModel(model=retrieval.JUDGE)
-    judged = sum(retrieval.judge_missing(questions, pool, documents, judgments, judge))
-    retrieval.write_judgments(paths.JUDGMENTS, judgments)
+    judged = 0
+    for q in questions:  # grava a cada pergunta, para continuar de onde parou
+        judged += sum(retrieval.judge_missing([q], pool, documents, judgments, judge))
+        retrieval.write_judgments(paths.JUDGMENTS, judgments)
     print(f"{judged} pares avaliados agora, {len(judgments)} no total")
     scores = retrieval.score(questions, results, documents, judgments)
-    filtered = scores[scores["filtered"]]
+    filtered = scores[scores["filtered"] & (scores["split"] == "test")]
     save(
         "search",
         {
@@ -64,7 +68,7 @@ def run_search() -> None:
             ),
             "dev": retrieval.summarize(scores[scores["split"] == "dev"]),
             "test": retrieval.summarize(scores[scores["split"] == "test"]),
-            "questions_with_filters": retrieval.summarize(filtered),
+            "test_with_filters": retrieval.summarize(filtered),
             "inside_filters": filtered.groupby("engine", sort=False)["inside_filters"]
             .mean()
             .round(3)
@@ -72,6 +76,27 @@ def run_search() -> None:
             "rewrites": rewrites,
         },
     )
+
+
+def run_limits() -> None:
+    """Testa limites de relevância só nas perguntas de ajuste, para escolher o de recusa."""
+    from voice_of_customer.assistant.load import load_assistant
+
+    assistant = load_assistant()
+    questions = [q for q in load_questions() if q.split == "dev" and q.kind != "frequency"]
+    results = {}
+    for limit in LIMITS:
+        assistant.min_relevance = limit
+        records = answers.run(questions, assistant)
+        results[str(limit)] = answers.refusal_summary(records) | {
+            "mistakes": [
+                r["id"]
+                for r in records
+                if (r["refusal"] is None) != (r["kind"] in answers.ANSWERABLE)
+            ]
+        }
+        print(limit, results[str(limit)], flush=True)
+    save("limits", {"split": "dev", "limits": results})
 
 
 def run_answers() -> None:
@@ -90,4 +115,9 @@ def run_answers() -> None:
     save("answers", {"judge": retrieval.JUDGE, "summary": summary, "answers": records})
 
 
-EVALUATIONS = {"topics": run_topics, "search": run_search, "answers": run_answers}
+EVALUATIONS = {
+    "topics": run_topics,
+    "search": run_search,
+    "limits": run_limits,
+    "answers": run_answers,
+}

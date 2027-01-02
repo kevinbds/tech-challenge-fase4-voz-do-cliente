@@ -4,13 +4,14 @@ import numpy as np
 import pytest
 
 from voice_of_customer.evaluation import metrics
-from voice_of_customer.evaluation.answers import refusal_summary
+from voice_of_customer.evaluation.answers import refusal_summary, summarize
 from voice_of_customer.evaluation.questions import load_questions
 from voice_of_customer.evaluation.retrieval import judge_missing, score
 from voice_of_customer.evaluation.topics import f1_scores
+from voice_of_customer.llm import ChatModel
 
 
-class FakeJudge:
+class FakeJudge(ChatModel):
     """Dá nota 2 a tudo e guarda quantos comentários recebeu."""
 
     def __init__(self):
@@ -66,4 +67,19 @@ def test_refusals_are_split_by_expected_answer():
         {"kind": "out_of_scope", "refusal": None},
         {"kind": "reports", "refusal": "no_reports"},
     ]
-    assert refusal_summary(records) == {"correct_refusals": "1/2", "wrong_refusals": "1/1"}
+    assert refusal_summary(records) == {
+        "refused_no_evidence": "1/1",
+        "refused_out_of_scope": "0/1",
+        "refused_by_mistake": "1/1",
+    }
+
+
+def test_bad_answer_to_a_question_without_evidence_lowers_support():
+    good = {"kind": "reports", "plan_kind": "reports", "filters_ok": True, "refusal": None}
+    bad = good | {"kind": "no_evidence"}
+    records = [
+        good | {"useful": 2, "statements": [{"support": 2}]},
+        bad | {"useful": 0, "statements": [{"support": 0}] * 3},
+    ]
+    result = summarize(records)
+    assert (result["fully_supported"]["mean"], result["unsupported"]) == (0.25, 3)

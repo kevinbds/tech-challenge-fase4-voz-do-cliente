@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Voz do cliente</title><link rel="stylesheet" href="slides.css"></head><body><section class="slide dark"><h1 style="margin-top:210px">Voz do cliente</h1>
+<p class="lead">Perguntas de gestores respondidas com o que os clientes escreveram, e com a prova
+ao lado.</p>
+<p class="muted" style="margin-top:60px">Tech Challenge, fase 4 · FIAP Pós-Tech AI Scientist</p><footer><span>Kevin Barreto da Silva · RM374637</span><span>1 / 4</span></footer></section><section class="slide "><h2>A nota diz que o cliente está insatisfeito. O comentário diz por quê.</h2>
+<div class="row">
+<div><p class="big">98.410</p><p>avaliações de compras feitas entre 2016
+e 2018</p></div>
+<div><p class="big">42.138</p><p>têm um comentário escrito</p></div>
+<div><p class="big">9 palavras</p><p>é o tamanho mais comum de um
+comentário</p></div>
+</div>
+<div class="clear" style="margin-top:80px"><p>Ninguém lê 42 mil comentários antes de uma reunião.
+O gestor precisa perguntar em português, receber uma resposta curta e poder conferir de onde ela
+veio.</p></div><footer><span>Kevin Barreto da Silva · RM374637</span><span>2 / 4</span></footer></section><section class="slide "><h2>A base: de 99.224 linhas a
+42.138 documentos</h2>
+<table class="clear"><tr><td><b>Seleção</b></td><td>Entram as avaliações com texto. As outras contam só nas estatísticas por nota.</td></tr><tr><td><b>Limpeza</b></td><td>Corrijo espaços e caracteres. Acentos e “não” ficam: mudam o sentido.</td></tr><tr><td><b>Ausentes</b></td><td>Não invento valor. Produto sem categoria fica marcado assim.</td></tr><tr><td><b>Documento</b></td><td>Uma avaliação por documento. Os textos são curtos demais para dividir.</td></tr><tr><td><b>Repetidos</b></td><td>Contam na frequência, mas aparecem uma vez só entre as provas.</td></tr></table>
+<p class="clear muted" style="margin-top:36px">Cada documento leva nota, data da compra, categoria,
+estado e situação da entrega.</p><footer><span>Kevin Barreto da Silva · RM374637</span><span>3 / 4</span></footer></section><section class="slide "><h2>Do que o gestor pergunta até a resposta com prova</h2>
+<div class="steps"><div class="step"><b>1. Pergunta</b><p>O modelo de linguagem identifica o tipo e os filtros.</p></div><div class="step"><b>2. Duas buscas</b><p>Por palavras (BM25) e por significado (embeddings BGE-M3).</p></div><div class="step"><b>3. Seleção</b><p>Junto as listas e um segundo modelo reordena os 50 melhores.</p></div><div class="step"><b>4. Contexto</b><p>Até 12 comentários diferentes, numerados.</p></div><div class="step"><b>5. Resposta</b><p>O Qwen escreve e cita o número de cada comentário.</p></div><div class="step"><b>6. Conferência</b><p>Frase sem prova válida é descartada. Sem base, o sistema recusa.</p></div></div>
+<div class="row clear" style="margin-top:56px">
+<div class="card"><b>“O que dizem sobre...?”</b><p>Segue o caminho acima: busca os comentários do
+assunto.</p></div>
+<div class="card"><b>“Qual o problema mais comum?”</b><p>Doze comentários não medem isso. Aqui o
+sistema conta os temas em toda a base.</p></div>
+</div><footer><span>Kevin Barreto da Silva · RM374637</span><span>4 / 4</span></footer></section></body></html>

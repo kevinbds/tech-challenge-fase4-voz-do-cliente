@@ -1,6 +1,5 @@
 """Entende a pergunta: que tipo de resposta ela pede e quais filtros cita."""
 
-import json
 from dataclasses import dataclass
 from datetime import date
 
@@ -90,14 +89,8 @@ def _unique(values: list, allowed) -> tuple:
 
 def plan_question(question: str, categories: list[str], model: ChatModel) -> QuestionPlan:
     topics = "; ".join(f'"{code}" ({TOPICS[code].label})' for code in _TOPICS)
-    answer = json.loads(
-        model.ask(
-            INSTRUCTIONS.format(topics=topics, categories=", ".join(categories)),
-            question,
-            _schema(categories),
-            400,
-        )
-    )
+    instructions = INSTRUCTIONS.format(topics=topics, categories=", ".join(categories))
+    answer = model.ask_json(instructions, question, _schema(categories), 400)
     filters = Filters(
         scores=_unique(answer["scores"], range(1, 6)),
         delivery_status=_unique(answer["delivery_status"], DELIVERY),

@@ -42,7 +42,7 @@ def _label(_: argparse.Namespace) -> None:
     import pandas as pd
 
     from voice_of_customer.llm import ChatModel
-    from voice_of_customer.topics.labeling import label_all
+    from voice_of_customer.topics.labeling import label_all, read_labels
 
     documents = pd.read_parquet(paths.DOCUMENTS).drop_duplicates("duplicate_key")
     texts = documents.sample(frac=1, random_state=42).set_index("duplicate_key")["text"].to_dict()
@@ -51,6 +51,8 @@ def _label(_: argparse.Namespace) -> None:
         done += size
         if done % 1000 < size:
             print(f"{done} comentários lidos agora, de {len(texts)} no total", flush=True)
+    missing = len(texts.keys() - read_labels(paths.TOPIC_LABELS).keys())
+    print(f"Faltam {missing} comentários. Rode de novo." if missing else "Todos têm tema.")
 
 
 def _evaluate(args: argparse.Namespace) -> None:
@@ -95,7 +97,7 @@ def main() -> None:
     label = commands.add_parser("label", help="marca os temas de cada comentário")
     label.set_defaults(func=_label)
     evaluate = commands.add_parser("evaluate", help="mede os temas, a busca ou as respostas")
-    evaluate.add_argument("part", choices=["topics", "search", "answers"])
+    evaluate.add_argument("part", choices=["topics", "search", "limits", "answers"])
     evaluate.set_defaults(func=_evaluate)
     analyze = commands.add_parser("analyze", help="cruza os temas com a entrega e as categorias")
     analyze.set_defaults(func=_analyze)

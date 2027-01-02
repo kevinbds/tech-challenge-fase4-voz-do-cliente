@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from voice_of_customer.filters import Filters
+from voice_of_customer.llm import ChatModel, ModelError
 from voice_of_customer.topics.frequency import add_topics, topic_frequency
 from voice_of_customer.topics.labeling import label_all, read_labels, tidy
 
@@ -15,7 +16,7 @@ LABELS = {
 }
 
 
-class FakeModel:
+class FakeModel(ChatModel):
     """Marca "other" em tudo e conta as chamadas."""
 
     def __init__(self):
@@ -41,6 +42,36 @@ def test_labeling_resumes_where_it_stopped(tmp_path):
     assert sum(label_all(texts, path, model)) == 13
     assert read_labels(path).keys() == texts.keys()
     assert model.calls == 4
+
+
+def test_truncated_answer_splits_the_batch(tmp_path):
+    class Truncated(FakeModel):
+        def ask(self, system, user, schema=None, max_tokens=0):
+            answer = super().ask(system, user, schema, max_tokens)
+            return answer[:5] if "texto 3" in user else answer
+
+    texts, path = {str(i): f"texto {i}" for i in range(10)}, tmp_path / "l.jsonl"
+    assert sum(label_all(texts, path, Truncated())) == 9
+    assert texts.keys() - read_labels(path).keys() == {"3"}
+
+
+def test_model_offline_stops_at_once(tmp_path):
+    class Offline(FakeModel):
+        def ask(self, *args, **kwargs):
+            self.calls += 1
+            raise ModelError("fora do ar")
+
+    model = Offline()
+    with pytest.raises(ModelError):
+        list(label_all({str(i): "x" for i in range(2000)}, tmp_path / "l.jsonl", model))
+    assert model.calls < 50
+
+
+def test_line_cut_by_a_shutdown_is_labeled_again(tmp_path):
+    path = tmp_path / "l.jsonl"
+    path.write_text('{"key": "0", "topics": ["other"]}\n{"key": "1", "to', encoding="utf-8")
+    assert sum(label_all({"0": "a", "1": "b"}, path, FakeModel())) == 1
+    assert read_labels(path).keys() == {"0", "1"}
 
 
 def test_missing_label_stops_the_count(documents):

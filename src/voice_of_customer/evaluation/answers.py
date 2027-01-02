@@ -1,6 +1,5 @@
 """Mede as respostas: leitura da pergunta, recusas e sustentação de cada frase."""
 
-import json
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 
@@ -32,7 +31,7 @@ _GRADE = {
 
 
 def _grade(instructions: str, text: str, model: ChatModel) -> int:
-    return json.loads(model.ask(instructions, text, _GRADE, 20))["grade"]
+    return model.ask_json(instructions, text, _GRADE, 20)["grade"]
 
 
 def to_record(question: EvaluationQuestion, answer: Answer) -> dict:
@@ -80,27 +79,34 @@ def grade_answers(records: list[dict], texts: dict[str, str], model: ChatModel) 
 
 
 def refusal_summary(records: list[dict]) -> dict:
-    """Recusas certas entre as perguntas sem base e recusas por engano entre as outras."""
-    refused = {True: [], False: []}
-    for record in records:
-        refused[record["kind"] in ANSWERABLE].append(record["refusal"] is not None)
+    """Recusas certas, por tipo de pergunta sem base, e recusas por engano nas outras."""
+
+    def refused(kinds: tuple[str, ...]) -> str:
+        chosen = [r["refusal"] is not None for r in records if r["kind"] in kinds]
+        return f"{sum(chosen)}/{len(chosen)}"
+
     return {
-        "correct_refusals": f"{sum(refused[False])}/{len(refused[False])}",
-        "wrong_refusals": f"{sum(refused[True])}/{len(refused[True])}",
+        "refused_no_evidence": refused(("no_evidence",)),
+        "refused_out_of_scope": refused(("out_of_scope",)),
+        "refused_by_mistake": refused(ANSWERABLE),
     }
 
 
 def summarize(records: list[dict]) -> dict:
-    answered = [r for r in records if r["kind"] in ANSWERABLE and not r["refusal"]]
+    """A sustentação considera toda resposta dada, inclusive a perguntas que pediam recusa."""
     readable = [r for r in records if r["kind"] in ANSWERABLE]
-    support = [s["support"] for r in answered for s in r["statements"] if "support" in s]
+    answered = [r for r in readable if not r["refusal"]]
+    support = [[s["support"] for s in r["statements"] if "support" in s] for r in records]
+    support = [grades for grades in support if grades]
     return {
         "questions": len(records),
         "kind_ok": interval([r["plan_kind"] == r["kind"] for r in readable]),
         "filters_ok": interval([r["filters_ok"] for r in readable]),
         **refusal_summary(records),
-        "statements": len(support),
-        "fully_supported": interval([s == 2 for s in support]),
-        "unsupported": sum(s == 0 for s in support),
+        "statements": sum(map(len, support)),
+        "fully_supported": interval(
+            [sum(g == 2 for g in grades) for grades in support], [len(g) for g in support]
+        ),
+        "unsupported": sum(g == 0 for grades in support for g in grades),
         "useful": interval([r["useful"] == 2 for r in answered]),
     }

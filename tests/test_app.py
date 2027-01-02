@@ -7,6 +7,9 @@ from test_assistant import FakeModel, build
 
 from voice_of_customer import paths
 from voice_of_customer.assistant import load
+from voice_of_customer.llm import ModelError
+
+EXAMPLE = "Qual foi o lucro da empresa em 2018?"
 
 
 def open_app(monkeypatch, assistant):
@@ -48,9 +51,30 @@ def test_changed_filters_are_used_again(monkeypatch, documents, vector):
     assert any("filtros: 1." in c.value for c in app.caption)
 
 
+def test_year_before_the_first_purchase_keeps_the_filter(monkeypatch, documents, vector):
+    model = FakeModel({"kind": "frequency", "from": "2016-01-01", "to": "2018-12-31"})
+    app = open_app(monkeypatch, build(documents, vector, model))
+    button(app, EXAMPLE).click()
+    app.run(timeout=20)
+    assert str(app.date_input(key="start").value) == "2016-09-01"
+    assert str(app.date_input(key="end").value) == "2018-10-31"
+
+
+def test_model_offline_shows_a_clear_message(monkeypatch, documents, vector):
+    class Offline(FakeModel):
+        def ask(self, *args, **kwargs):
+            raise ModelError("O modelo de linguagem não respondeu.")
+
+    app = open_app(monkeypatch, build(documents, vector, Offline()))
+    button(app, EXAMPLE).click()
+    app.run(timeout=20)
+    assert not app.exception
+    assert "não respondeu" in app.error[0].value
+
+
 def test_refusal_is_visible(monkeypatch, documents, vector):
     app = open_app(monkeypatch, build(documents, vector, FakeModel({"kind": "out_of_scope"})))
-    button(app, "Qual foi o lucro da empresa em 2018?").click()
+    button(app, EXAMPLE).click()
     app.run(timeout=20)
     assert not app.exception
     assert "não respondem" in app.warning[0].value

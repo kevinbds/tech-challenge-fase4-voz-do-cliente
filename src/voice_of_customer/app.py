@@ -12,6 +12,7 @@ from voice_of_customer.assistant.question import DELIVERY, STATES
 from voice_of_customer.filters import NO_FILTERS, Filters
 from voice_of_customer.formatting import DELIVERY as DELIVERY_NAMES
 from voice_of_customer.formatting import category_name, percent, thousands
+from voice_of_customer.llm import ModelError
 from voice_of_customer.topics.taxonomy import TOPICS
 
 EXAMPLES = [
@@ -41,8 +42,8 @@ def set_filters(filters: Filters) -> None:
     state.delivery = list(filters.delivery_status)
     state.categories = list(filters.categories)
     state.states = list(filters.states)
-    state.start = filters.purchased_from or FIRST_DAY
-    state.end = filters.purchased_to or LAST_DAY
+    state.start = min(max(filters.purchased_from or FIRST_DAY, FIRST_DAY), LAST_DAY)
+    state.end = min(max(filters.purchased_to or LAST_DAY, FIRST_DAY), LAST_DAY)
 
 
 def get_filters() -> Filters:
@@ -142,11 +143,12 @@ def show_evidence(evidence: pd.DataFrame, cited: set[int]) -> None:
             for name, rank in (("palavras", row["word_rank"]), ("significado", row["meaning_rank"]))
             if pd.notna(rank)
         ]
-        found = f"{' · '.join(ranks)} · relevância {row['relevance']:.2f}".replace(".", ",")
+        if pd.notna(row["relevance"]):
+            ranks.append(f"relevância: {row['relevance']:.2f}".replace(".", ","))
         with st.container(key=f"evidence-{number}"):
             st.markdown(f"**[{number}]** {'' if number in cited else '(não citado) '}")
             st.text(row["text"])
-            st.caption(f"{' · '.join(details)}  \nBusca por {found}")
+            st.caption(f"{' · '.join(details)}  \nPosição na busca por {' · '.join(ranks)}")
 
 
 def describe_plan(answer: Answer) -> str:
@@ -197,9 +199,13 @@ def main() -> None:
         if right.form_submit_button("Perguntar", type="primary", width="stretch") and typed.strip():
             state.pending = (typed.strip(), None)
     if pending := state.pop("pending", None):
-        with st.spinner("Lendo os comentários..."):
-            state.answer = assistant.ask(*pending)
-        set_filters(state.answer.plan.filters)
+        state.pop("answer", None)
+        try:
+            with st.spinner("Lendo os comentários..."):
+                state.answer = assistant.ask(*pending)
+            set_filters(state.answer.plan.filters)
+        except ModelError as error:
+            st.error(str(error))
     show_sidebar(assistant.categories)
     if "answer" in state:
         show_answer(state.answer)

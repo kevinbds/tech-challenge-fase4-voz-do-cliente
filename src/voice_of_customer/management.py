@@ -3,6 +3,8 @@
 Os números mostram o que aparece junto, não o que causa o quê.
 """
 
+from statistics import NormalDist
+
 import numpy as np
 import pandas as pd
 
@@ -70,16 +72,35 @@ def by_delivery(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[str, dict]
     }
 
 
-def by_category(documents: pd.DataFrame, flags: pd.DataFrame, topic: str) -> list[dict]:
-    """Categorias em que o tema passa da média da base, já descontada a margem de erro."""
-    average = flags[topic].mean()
-    rows = [
-        {"category": category, **_share(flags.loc[group.index, topic])}
-        for category, group in documents.groupby("category")
-        if len(group) >= MIN_COMMENTS and category != "uncategorized"
-    ]
-    rows = [row for row in rows if row["low"] > average]
-    return sorted(rows, key=lambda row: -row["share"])
+def by_category(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[str, dict]:
+    """Categorias em que um tema de produto passa da média da base.
+
+    São dezenas de comparações, e algumas passariam da média só por acaso. O método de
+    Benjamini-Hochberg limita esses falsos destaques a cerca de 5% da lista.
+    """
+    rows = []
+    for category, group in documents.groupby("category"):
+        if len(group) < MIN_COMMENTS or category == "uncategorized":
+            continue
+        for topic in PRODUCT:
+            average = flags[topic].mean()
+            row = _share(flags.loc[group.index, topic])
+            z = (row["share"] - average) / np.sqrt(average * (1 - average) / row["total"])
+            rows.append({"topic": topic, "category": category, **row, "p": NormalDist().cdf(-z)})
+    rows.sort(key=lambda row: row["p"])
+    passed = [i for i, row in enumerate(rows, 1) if row["p"] <= 0.05 * i / len(rows)]
+    chosen = sorted(rows[: max(passed, default=0)], key=lambda row: -row["share"])
+    return {
+        topic: {
+            "average": round(float(flags[topic].mean()), 4),
+            "above_average": [
+                {k: v for k, v in row.items() if k not in ("topic", "p")}
+                for row in chosen
+                if row["topic"] == topic
+            ],
+        }
+        for topic in PRODUCT
+    }
 
 
 def late_by_state(reviews: pd.DataFrame) -> list[dict]:
@@ -98,13 +119,7 @@ def analyze(documents: pd.DataFrame, reviews: pd.DataFrame) -> dict:
     return {
         "topics": by_topic(documents, reviews, flags),
         "delivery": by_delivery(documents, flags),
-        "categories": {
-            topic: {
-                "average": round(flags[topic].mean(), 4),
-                "above_average": by_category(documents, flags, topic),
-            }
-            for topic in PRODUCT
-        },
+        "categories": by_category(documents, flags),
         "late_by_state": late_by_state(reviews),
         "late_reviews": {
             status: {"reviews": len(rows), "mean_score": round(rows["score"].mean(), 2)}

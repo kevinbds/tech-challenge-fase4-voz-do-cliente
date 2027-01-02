@@ -88,6 +88,11 @@ def by_classifier(
     return _with_other(np.column_stack([*columns, np.zeros(len(test), bool)]))
 
 
+def _score_group(score: int) -> str:
+    """Os grupos de nota usados no sorteio da amostra."""
+    return "low" if score <= 2 else "middle" if score == 3 else "high"
+
+
 def f1_scores(expected: np.ndarray, found: np.ndarray) -> np.ndarray:
     hits = (expected & found).sum(axis=0)
     total = expected.sum(axis=0) + found.sum(axis=0)
@@ -106,9 +111,13 @@ def measure(expected: np.ndarray, found: np.ndarray, rounds: int = 2000) -> dict
     }
 
 
-def by_topic(gold: pd.DataFrame, expected: np.ndarray, found: np.ndarray) -> list[dict]:
-    """Precisão, recall e a frequência estimada, com cada nota no peso que tem na base."""
-    weight = gold["stratum_size"] / gold.groupby("stratum_size")["id"].transform("size")
+def by_topic(
+    gold: pd.DataFrame, expected: np.ndarray, found: np.ndarray, scores: pd.Series
+) -> list[dict]:
+    """Precisão, recall e a frequência estimada, com cada nota no peso que tem nos comentários."""
+    group = gold["score"].map(_score_group)
+    size = scores.map(_score_group).value_counts()
+    weight = group.map(size) / group.groupby(group).transform("size")
     weight = (weight / weight.sum()).to_numpy()
     rows = []
     for i, code in enumerate(CODES):
@@ -147,5 +156,5 @@ def evaluate_topics(
     return {
         "test_size": len(test),
         "methods": {name: measure(expected, found) for name, found in methods.items()},
-        "llm_by_topic": by_topic(test, expected, llm),
+        "llm_by_topic": by_topic(test, expected, llm, documents["score"]),
     }
