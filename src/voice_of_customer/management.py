@@ -12,6 +12,7 @@ from voice_of_customer.topics.frequency import topic_frequency
 from voice_of_customer.topics.taxonomy import TOPICS
 
 COMPLAINTS = [code for code, topic in TOPICS.items() if topic.complaint]
+DELIVERY = ["not_received", "late_delivery"]
 PRODUCT = ["defect_or_quality", "wrong_item", "incomplete_order"]
 MIN_COMMENTS = 300
 
@@ -72,6 +73,41 @@ def by_delivery(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[str, dict]
     }
 
 
+def not_received_timing(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[str, dict]:
+    """Quem diz que não recebeu escreveu antes ou depois da entrega registrada?"""
+    rows = documents[flags["not_received"] & (documents["delivery_status"] != "not_delivered")]
+    return {
+        status: {
+            "comments": len(group),
+            "after_delivery": int(group["written_after_delivery"].sum()),
+            "after_delivery_several_items": int(
+                (group["written_after_delivery"] & (group["item_count"] > 1)).sum()
+            ),
+        }
+        for status, group in rows.groupby("delivery_status")
+    }
+
+
+def low_scores(
+    documents: pd.DataFrame, reviews: pd.DataFrame, flags: pd.DataFrame
+) -> dict[str, float]:
+    """O que está por trás das notas 1 e 2."""
+    flags = flags[documents["score"] <= 2]
+    low = reviews[reviews["score"] <= 2]
+    return {
+        "reviews": len(low),
+        "on_time": round(float((low["delivery_status"] == "on_time").mean()), 4),
+        "comments": len(flags),
+        "delivery_topics": round(float(flags[DELIVERY].any(axis=1).mean()), 4),
+        "product_topics": round(float(flags[PRODUCT].any(axis=1).mean()), 4),
+        "service_topic": round(float(flags["service_or_refund"].mean()), 4),
+        "service_with_other_topic": round(
+            float(flags.loc[flags["service_or_refund"], [*DELIVERY, *PRODUCT]].any(axis=1).mean()),
+            4,
+        ),
+    }
+
+
 def by_category(documents: pd.DataFrame, flags: pd.DataFrame) -> dict[str, dict]:
     """Categorias em que um tema de produto passa da média da base.
 
@@ -118,7 +154,9 @@ def analyze(documents: pd.DataFrame, reviews: pd.DataFrame) -> dict:
     flags = _flags(documents)
     return {
         "topics": by_topic(documents, reviews, flags),
+        "low_scores": low_scores(documents, reviews, flags),
         "delivery": by_delivery(documents, flags),
+        "not_received_timing": not_received_timing(documents, flags),
         "categories": by_category(documents, flags),
         "late_by_state": late_by_state(reviews),
         "late_reviews": {

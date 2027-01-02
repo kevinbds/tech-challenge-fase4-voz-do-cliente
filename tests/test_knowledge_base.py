@@ -47,12 +47,28 @@ def raw(tmp_path):
         ),
         "order_reviews": pd.DataFrame(
             [
-                ("r1", "p1", "5", "10", "Muito bom!", "2018-01-11 00:00:00"),
-                ("r2", "p2", "1", "", "Chegou\r\n\r\natrasado", "2018-01-16 00:00:00"),
-                ("r2", "p3", "1", "", "Chegou\r\n\r\natrasado", "2018-01-16 00:00:00"),
-                ("r3", "p4", "5", "", "muito bom", "2018-01-06 00:00:00"),
-                ("r4", "p4", "4", "", "", "2018-01-06 00:00:00"),
-                ("r5", "p4", "3", "", "👍 10", "2018-01-06 00:00:00"),
+                ("r1", "p1", "5", "10", "Muito bom!", "2018-01-11 00:00:00", "2018-01-11 12:00:00"),
+                (
+                    "r2",
+                    "p2",
+                    "1",
+                    "",
+                    "Chegou\r\n\r\natrasado",
+                    "2018-01-12 00:00:00",
+                    "2018-01-12 12:00:00",
+                ),
+                (
+                    "r2",
+                    "p3",
+                    "1",
+                    "",
+                    "Chegou\r\n\r\natrasado",
+                    "2018-01-12 00:00:00",
+                    "2018-01-12 12:00:00",
+                ),
+                ("r3", "p4", "5", "", "muito bom", "2018-01-06 00:00:00", "2018-01-06 12:00:00"),
+                ("r4", "p4", "4", "", "", "2018-01-06 00:00:00", "2018-01-06 12:00:00"),
+                ("r5", "p4", "3", "", "👍 10", "2018-01-06 00:00:00", "2018-01-06 12:00:00"),
             ],
             columns=[
                 "review_id",
@@ -61,6 +77,7 @@ def raw(tmp_path):
                 "review_comment_title",
                 "review_comment_message",
                 "review_creation_date",
+                "review_answer_timestamp",
             ],
         ),
     }
@@ -108,6 +125,19 @@ def test_delivery_on_estimated_day_is_not_late(raw):
     _, documents, _ = prepare(raw)
     first = documents.set_index("id").loc["r1"]
     assert (first["days_late"], first["delivery_status"]) == (0, "on_time")
+
+
+def test_comment_written_before_delivery_is_marked(raw):
+    reviews = prepare(raw)[0].set_index("id")
+    # r1 e r3 escreveram depois de receber; r2 está ligada a um pedido sem entrega registrada.
+    assert reviews["written_after_delivery"].to_dict() == {
+        "r1": True,
+        "r2": False,
+        "r3": True,
+        "r4": True,
+        "r5": True,
+    }
+    assert reviews["item_count"].to_dict() == {"r1": 2, "r2": 0, "r3": 0, "r4": 0, "r5": 0}
 
 
 def test_counts_add_up(raw):

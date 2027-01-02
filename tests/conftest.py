@@ -26,6 +26,8 @@ def documents():
     columns = ["id", "text", "score", "delivery_status", "category", "state", "purchase_date"]
     table = pd.DataFrame(rows, columns=columns)
     table["purchase_date"] = pd.to_datetime(table["purchase_date"])
+    table["item_count"] = 1
+    table["written_after_delivery"] = [True, True, True, True, False]
     table["duplicate_key"] = table["text"].map(duplicate_key)
     return table
 

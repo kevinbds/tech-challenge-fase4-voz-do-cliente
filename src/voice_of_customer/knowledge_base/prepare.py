@@ -53,15 +53,16 @@ def build_orders(raw: Path) -> pd.DataFrame:
         how="left",
         validate="one_to_one",
     )
-    delivered = pd.to_datetime(
-        orders["order_delivered_customer_date"], errors="coerce"
-    ).dt.normalize()
+    delivered_at = pd.to_datetime(orders["order_delivered_customer_date"], errors="coerce")
+    delivered = delivered_at.dt.normalize()
     estimated = pd.to_datetime(orders["order_estimated_delivery_date"]).dt.normalize()
     delay = (delivered - estimated).dt.days
     status = pd.Series("on_time", index=orders.index)
     status[delay > 0] = "late"
     status[delivered.isna()] = "not_delivered"
-    categories = main_category(_read(raw, "order_items"), _read(raw, "products"))
+    items = _read(raw, "order_items")
+    categories = main_category(items, _read(raw, "products"))
+    item_count = orders["order_id"].map(items["order_id"].value_counts()).fillna(0)
     return pd.DataFrame(
         {
             "order_id": orders["order_id"],
@@ -70,6 +71,8 @@ def build_orders(raw: Path) -> pd.DataFrame:
             "category": orders["order_id"].map(categories).fillna(UNCATEGORIZED),
             "days_late": delay.astype("Int64"),
             "delivery_status": status,
+            "delivered_at": delivered_at,
+            "item_count": item_count.astype("int8"),
         }
     )
 
@@ -107,6 +110,10 @@ def build_reviews(raw: Path) -> pd.DataFrame:
             "delivery_status": reviews["delivery_status"],
             "days_late": reviews["days_late"],
             "order_count": reviews["order_count"].astype("int8"),
+            "item_count": reviews["item_count"],
+            # Escreveu depois da entrega registrada? Sem entrega registrada, fica falso.
+            "written_after_delivery": pd.to_datetime(reviews["review_answer_timestamp"])
+            > reviews["delivered_at"],
         }
     )
 
