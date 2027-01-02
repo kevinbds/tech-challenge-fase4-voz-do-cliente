@@ -1,6 +1,7 @@
 """Roda cada avaliação e grava o resultado em reports/."""
 
 import json
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -8,6 +9,7 @@ import pandas as pd
 from voice_of_customer import paths
 from voice_of_customer.evaluation import answers, retrieval, topics
 from voice_of_customer.evaluation.questions import load_questions
+from voice_of_customer.formatting import describe_filters
 from voice_of_customer.llm import ChatModel
 from voice_of_customer.models import encoder, reranker
 from voice_of_customer.retrieval.lexical import LexicalSearch
@@ -96,10 +98,15 @@ def run_limits() -> None:
         assistant.min_relevance = limit
         results[str(limit)] = measure()
         print(limit, results[str(limit)], flush=True)
-    assistant.min_relevance, assistant.use_rewrite = chosen, False
-    content = {"split": "dev", "chosen": chosen, "limits": results, "without_rewrite": measure()}
-    print("sem reescrita", content["without_rewrite"], flush=True)
-    save("limits", content)
+    assistant.use_rewrite = False
+    without = {}
+    for limit in (0.0, chosen):
+        assistant.min_relevance = limit
+        without[str(limit)] = measure()
+        print("sem reescrita", limit, without[str(limit)], flush=True)
+    save(
+        "limits", {"split": "dev", "chosen": chosen, "limits": results, "without_rewrite": without}
+    )
 
 
 def run_answers() -> None:
@@ -118,9 +125,36 @@ def run_answers() -> None:
     save("answers", {"judge": retrieval.JUDGE, "summary": summary, "answers": records})
 
 
+def run_challenge() -> None:
+    """Responde às perguntas citadas no enunciado, uma por vez, e marca o tempo de cada uma."""
+    from voice_of_customer.assistant.load import load_assistant
+
+    assistant = load_assistant()
+    questions = json.loads(paths.CHALLENGE_QUESTIONS.read_text(encoding="utf-8"))
+    assistant.ask(questions[0])  # a primeira carrega os modelos e ficaria fora da média
+    records = []
+    for question in questions:
+        start = time.perf_counter()
+        answer = assistant.ask(question)
+        seconds = round(time.perf_counter() - start, 1)
+        records.append(
+            {
+                "question": question,
+                "kind": answer.plan.kind,
+                "filters": describe_filters(answer.plan.filters),
+                "seconds": seconds,
+                "answer": answer.text,
+                "evidence": answer.evidence["id"].tolist() if len(answer.evidence) else [],
+            }
+        )
+    times = sorted(r["seconds"] for r in records)
+    save("challenge", {"median_seconds": times[len(times) // 2], "answers": records})
+
+
 EVALUATIONS = {
     "topics": run_topics,
     "search": run_search,
     "limits": run_limits,
     "answers": run_answers,
+    "challenge": run_challenge,
 }

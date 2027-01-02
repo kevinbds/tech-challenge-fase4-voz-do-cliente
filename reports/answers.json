@@ -18,7 +18,7 @@
       "filters_invented": {
         "hits": 0,
         "total": 10,
-        "low": -0.0,
+        "low": 0.0,
         "high": 0.2775
       },
       "refused_no_evidence": {
@@ -36,7 +36,7 @@
       "refused_by_mistake": {
         "hits": 0,
         "total": 15,
-        "low": -0.0,
+        "low": 0.0,
         "high": 0.2039
       },
       "statements": 59,

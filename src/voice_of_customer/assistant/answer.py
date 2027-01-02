@@ -20,7 +20,8 @@ NOT_ENOUGH = "not_enough"
 REFUSALS = {
     OUT_OF_SCOPE: "Os comentários dos clientes não respondem a essa pergunta. Posso ajudar com "
     "o que eles contam sobre entrega, produtos e atendimento.",
-    NO_REPORTS: "Não encontrei comentários sobre esse assunto com os filtros usados.",
+    NO_REPORTS: "Não encontrei comentários sobre esse assunto. Se houver filtros marcados, tente "
+    "tirar algum.",
     NOT_ENOUGH: "Encontrei poucos comentários parecidos, e eles não bastam para responder com "
     "segurança.",
 }

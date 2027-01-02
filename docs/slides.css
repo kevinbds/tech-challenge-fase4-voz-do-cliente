@@ -38,7 +38,7 @@ ul { padding-left: 34px; }
 li { margin-bottom: 16px; }
 .shot { width: 1400px; border: 1px solid #c9d3df; }
 .split { display: grid; grid-template-columns: 1120px 1fr; gap: 64px; align-items: start; }
-.roomy td { padding-top: 24px; padding-bottom: 24px; font-size: 31px; }
+.roomy td { padding-top: 21px; padding-bottom: 21px; font-size: 31px; }
 .roomy td:first-child { width: 420px; }
 .numbers td:not(:first-child), .numbers th:not(:first-child) { text-align: right; width: 330px; }
 .actions td { font-size: 29px; padding-top: 14px; padding-bottom: 14px; }
