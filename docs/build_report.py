@@ -1,11 +1,13 @@
 """Gera docs/relatorio.html com os números de reports/. Depois, build_pdf.py faz o PDF."""
 
+import json
 from html import escape
 from pathlib import Path
 
-from build_slides import counted, decimal, report, seller_part, table
+from build_slides import counted, decimal, heavy_sellers, report, table
 from charts import bars
 
+from voice_of_customer import paths
 from voice_of_customer.assistant.answer import REFUSALS
 from voice_of_customer.formatting import DELIVERY, category_label, percent, thousands
 from voice_of_customer.topics.taxonomy import TOPICS
@@ -31,6 +33,18 @@ def with_interval(value: dict, places: int = 3) -> str:
 
 def percent_interval(value: dict) -> str:
     return f"{percent(value['mean'])} [{percent(value['low'])}; {percent(value['high'])}]"
+
+
+def best_recall() -> tuple[int, int, float]:
+    """Menor e maior número de comentários úteis por pergunta, e o recall máximo com 10 vagas."""
+    questions = json.loads(paths.QUESTIONS.read_text(encoding="utf-8"))
+    grades = json.loads(paths.JUDGMENTS.read_text(encoding="utf-8"))
+    useful = [
+        sum(grade > 0 for grade in grades[q["id"]].values())
+        for q in questions
+        if q["split"] == "test" and q["id"] in grades
+    ]
+    return min(useful), max(useful), sum(min(10, n) / n for n in useful) / len(useful)
 
 
 def summary() -> str:
@@ -110,7 +124,7 @@ def architecture() -> str:
         (
             "Reordenação",
             "BGE Reranker v2-m3",
-            "Lê pergunta e comentário juntos e reordena os 50 primeiros.",
+            "Lê pergunta e comentário juntos (cross-encoder) e reordena os 50 primeiros.",
         ),
         (
             "Resposta",
@@ -125,12 +139,12 @@ def architecture() -> str:
         ),
     ]
     found = report("search")["test"]
-    bge, minilm = (decimal(found[n]["precision"]["mean"], 3) for n in ("bge-m3", "minilm"))
+    bge, minilm = (decimal(found[n]["ndcg"]["mean"], 3) for n in ("bge-m3", "minilm"))
     choices = [
         (
             "BGE-M3 nos embeddings",
-            f"Entende português e acertou mais que o MiniLM, usado na aula: {bge} contra {minilm} "
-            "de precisão. Não testei um modelo só de português, como o BERTimbau.",
+            f"Entende português e ordenou melhor que o MiniLM, usado na aula: nDCG de {bge} contra "
+            f"{minilm}. Não testei um modelo só de português, como o BERTimbau.",
         ),
         (
             "ChromaDB",
@@ -171,13 +185,15 @@ Móveis escritório.<br>[1] (nota 1) Faltando produto. Veio faltando uma cadeira
 {table(["Escolha", "Motivo"], choices)}
 <h3>O que vi na fase e deixei de fora</h3>
 <ul>
-<li><b>LangChain.</b> O caminho é curto e fixo. Com funções simples em Python, eu controlo e testo
-cada etapa.</li>
-<li><b>RAGAS.</b> Medi as mesmas ideias com código próprio: apoio nos comentários, resposta que
-trata da pergunta, precisão e recall da busca.</li>
+<li><b>LangChain e LangGraph.</b> O caminho é curto e fixo. Com funções simples em Python, eu
+controlo e testo cada etapa.</li>
+<li><b>RAGAS.</b> Medi as mesmas ideias com código próprio: apoio nos comentários
+(fidelidade), resposta que trata da pergunta (relevância), precisão e recall da busca.</li>
 <li><b>Divisão com sobreposição.</b> O maior comentário tem 48 palavras. Não há o que dividir.</li>
-<li><b>Memória de conversa.</b> Cada pergunta do gestor vale por si.</li>
-<li><b>LDA e BERTopic.</b> Testei um agrupamento parecido, e ele ficou em último (seção 5).</li>
+<li><b>Memória de conversa.</b> Cada pergunta é respondida sozinha, então não guardei a
+conversa.</li>
+<li><b>BERTopic e LDA.</b> Testei um agrupamento parecido com o BERTopic, e ele ficou em último
+(seção 5). O LDA eu não testei.</li>
 </ul>
 <h3>Perguntas de contagem</h3>
 <p>Cada comentário da base recebeu antes um ou mais temas de uma lista de {len(TOPICS)}. Na hora da
@@ -205,9 +221,11 @@ def search() -> str:
     limits = report("limits")
     minimum = str(limits["chosen"])
     without, chosen = limits["without_rewrite"], limits["limits"][minimum]
+    fewest, most, ceiling = best_recall()
     return f"""<h2>4. Medida da busca</h2>
 <p>Comparei sete formas de buscar com as mesmas 25 perguntas de teste. Um segundo modelo, o Gemma 4
-12B, deu nota a {thousands(data["pairs"])} pares de pergunta e comentário. Antes disso, uma amostra
+12B, deu nota a {thousands(data["pairs"])} pares de pergunta e comentário, contando os das perguntas
+de ajuste. Antes disso, uma amostra
 de {check["pairs"]} pares recebeu notas de outra IA, e {percent(check["same"], 0)} bateram com as do
 Gemma. Descontando o que bateria por sorte, a concordância é {decimal(check["kappa"], 2)}, e o
 máximo é 1 (kappa). Aqui a busca recebe os filtros certos. A leitura dos filtros é medida na seção
@@ -215,9 +233,11 @@ máximo é 1 (kappa). Aqui a busca recebe os filtros certos. A leitura dos filtr
 {table(["Busca", "Precisão@10", "Recall@10", "nDCG@10"], rows, "num")}
 <p class="caption">Precisão@10 é a parte útil entre os 10 primeiros. Recall@10 é a parte dos
 comentários úteis conhecidos que apareceu entre os 10. nDCG@10 também dá valor à ordem. Entre
-colchetes, intervalo de 95%.</p>
+colchetes, intervalo de 95%. O recall parece baixo porque cada pergunta tem de {fewest} a {most}
+comentários úteis e só 10 vagas. O máximo possível seria {decimal(ceiling, 2)}.</p>
 <p>Juntar as buscas e reordenar foi melhor que usar só palavras ou só significado. O ganho da
-reordenação sobre a simples junção é menor e pode ser acaso. A pergunta reescrita não melhorou a
+reordenação sobre a simples junção é menor e pode ser acaso. O da simples junção sobre o BGE-M3
+sozinho também. A pergunta reescrita não melhorou a
 ordem. Nas perguntas de ajuste deu quase igual, e no teste ficou um pouco abaixo (diferença
 de {with_interval(difference)} no nDCG, que pode ser acaso).</p>
 <p>Ela entrou por outro motivo: sem ela, o reordenador dava relevância quase zero a comentários
@@ -267,6 +287,10 @@ def topics() -> str:
         for t in data["llm_by_topic"]
     ]
     head = ["Tema", "Precisão", "Recall", "Na amostra, rótulos", "Na amostra, sistema"]
+    f1 = [
+        2 * t["precision"] * t["recall"] / (t["precision"] + t["recall"])
+        for t in data["llm_by_topic"]
+    ]
     return f"""<h2>5. Medida dos temas</h2>
 <p>Um assistente de IA rotulou 400 comentários, metade para ajuste e metade para teste. Quatro
 formas de marcar
@@ -280,7 +304,10 @@ temas mais comuns nos exemplos dele.</li>
 exemplos resolvidos (zero-shot).</li>
 </ul>
 {bars(rows, "F1 de cada forma de marcar temas")}
-<p class="caption">F1 junta precisão e recall, e 1 é perfeito. O valor é o da amostra, que tem mais
+<p class="caption">F1 junta precisão e recall, e 1 é perfeito. O valor é a média dos nove temas
+(macro-F1), sem o “outro”. Com ele, o do Qwen seria {decimal(sum(f1) / len(f1), 2)}. Em
+{percent(data["methods"]["llm"]["all_equal"]["mean"], 0)} dos comentários, ele acertou todos os
+temas de uma vez. O valor é o da amostra, que tem mais
 comentários de nota baixa do que a base. O traço é o intervalo de 95%.</p>
 {table(head, detail, "num")}
 <p class="caption">As duas últimas colunas servem para comparar o sistema com os rótulos. Elas não
@@ -288,7 +315,8 @@ são a frequência da base, que está na seção 8: a amostra foi sorteada entre
 elogios curtos e repetidos, como “muito bom”, contam uma vez só.</p>
 <p>As duas últimas colunas são próximas em quase todos os temas, e isso importa mais para a contagem
 do que acertar cada comentário. O tema de atendimento é o que mais erra: parte do que ele marca não
-é sobre atendimento. O tema “outro” tem poucos exemplos e serve só para o que sobra.</p>"""
+é sobre atendimento. Por isso, a porcentagem dele tende a sair um pouco alta. O tema “outro” tem
+poucos exemplos e serve só para o que sobra.</p>"""
 
 
 def answers() -> str:
@@ -296,6 +324,7 @@ def answers() -> str:
     final, test = data["summary"]["final"], data["summary"]["test"]
     limits = report("limits")["limits"]
     challenge = report("challenge")
+    hard, counting = report("hard")["summary"]["hard"], report("hard")["summary"]["counting"]
 
     def show(part: dict, key: str) -> str:
         value = part[key]
@@ -328,9 +357,9 @@ def answers() -> str:
     limit_head = ["Relevância mínima", "Sem relato", "Fora dos comentários", "Por engano"]
     return f"""<h2>6. Medida das respostas</h2>
 <p>A medida principal usa {final["questions"]} perguntas que só foram abertas depois que o sistema
-ficou pronto. Algumas repetem assuntos das outras perguntas, com texto novo. Nas
-{test["questions"]} de teste, corrigi uma instrução depois de ver como o sistema lia as perguntas.
-Por isso, elas servem só de comparação.</p>
+ficou pronto. Quem escreveu foi outra IA, que não leu o código nem as outras perguntas. Algumas
+repetem assuntos das outras perguntas, com texto novo. Nas {test["questions"]} de teste, corrigi uma
+instrução depois de ver como o sistema lia as perguntas. Por isso, elas servem só de comparação.</p>
 {table(head, rows, "num")}
 <p class="caption">O Gemma conferiu cada frase contra os comentários que ela cita. Nas
 perguntas inéditas, {final["unsupported"]} de {final["statements"]} frases ficou sem apoio nenhum.
@@ -344,8 +373,19 @@ na tela. Basta marcar “Com atraso” e refazer. Em duas perguntas sobre elogio
 <h3>Perguntas do enunciado e tempo</h3>
 <p>Rodei também as {len(challenge["answers"])} perguntas citadas no enunciado, palavra por palavra.
 O sistema respondeu a todas, e a resposta típica levou {decimal(challenge["median_seconds"])}
-segundos. Elas não têm gabarito, então ficam fora das medidas. Estão em
-<code>reports/challenge.json</code>.</p>
+segundos. Elas não têm gabarito, então ficam fora das medidas. Duas saíram genéricas demais: a de
+“determinadas categorias” não separou nenhuma categoria, e a de “experiências de entrega
+insatisfatórias” contou a base toda. Estão em <code>reports/challenge.json</code>.</p>
+<h3>Perguntas que a contagem não responde</h3>
+<p>Depois das medidas, tentei derrubar o sistema. O ponto mais fraco foi a contagem. Ela só conhece
+os temas da lista. Não compara dois estados, não calcula nota média e não conta frete caro. Nesses
+casos, o sistema mostrava a lista geral de temas, sem dizer que aquilo não era a resposta.</p>
+<p>Corrigi com duas regras, que não mudam as respostas medidas. Pergunta sobre um ano fora da base é
+recusada. E, quando o modelo diz que os exemplos não respondem, a tela mostra um aviso junto da
+contagem. Repeti {hard["total"]} perguntas que enganavam o sistema: ele recusou {hard["refused"]} e
+avisou nas outras {hard["warned"]}. Isso confere a correção, mas não serve de nota, porque foram
+elas que mostraram o problema. Nas {counting["total"]} perguntas de contagem dos testes, o aviso
+apareceu à toa em {counting["warned"]}. Os resultados estão em <code>reports/hard.json</code>.</p>
 <h3>Quando recusar</h3>
 <p>O sistema recusa em três casos: a pergunta foge do que um comentário conta, a busca não acha nada
 relevante, ou o que ela acha não basta. Escolhi a relevância mínima só com as perguntas de
@@ -383,19 +423,37 @@ def findings() -> str:
         data["not_received_timing"],
     )
     peak = data["late_peak"]
-    chairs, all_chairs = seller_part(data, "defect_or_quality", "moveis_escritorio")
-    wrong, all_wrong = seller_part(data, "wrong_item", "eletrodomesticos")
-    without, without_wrong = (
-        next(
-            row["without_top_seller"]
-            for row in data["categories"][topic]["above_average"]
-            if row["category"] == category
+    sellers = [
+        (
+            category_label(category),
+            TOPICS[s["topic"]].label,
+            f"{s['comments']} de {s['total']}",
+            percent(s["share"]),
+            percent(s["others"]),
         )
-        for topic, category in (
-            ("defect_or_quality", "moveis_escritorio"),
-            ("wrong_item", "eletrodomesticos"),
+        for category, s in sorted(
+            heavy_sellers(data).items(), key=lambda item: -item[1]["share"] / item[1]["others"]
         )
+    ]
+    chairs = next(
+        row
+        for row in data["categories"]["defect_or_quality"]["above_average"]
+        if row["category"] == "moveis_escritorio"
     )
+    top_chairs = chairs["top_seller"]["comments"] / chairs["top_seller"]["total"]
+    topics_found = {t["topic"]: t for t in data["topics"]}
+    themes = [
+        (
+            t["label"],
+            thousands(t["comments"]),
+            percent(t["share"]),
+            percent(t["adjusted_share"]),
+            percent(t["share_of_low_scores"]),
+        )
+        for t in data["topics"]
+    ]
+    on_time = low["on_time_topics"]
+    same = [scores[f"same_delay_{when}_arrival"] for when in ("before", "after")]
     names = DELIVERY | {
         "late_before_arrival": "Com atraso, avaliou antes de receber",
         "late_after_arrival": "Com atraso, avaliou depois de receber",
@@ -423,40 +481,63 @@ def findings() -> str:
     ]
     states = [
         (s["state"], percent(s["share"]), thousands(s["comments"]), thousands(s["total"]))
-        for s in data["late_by_state"][:7]
+        for s in data["late_by_state"][:5]
     ]
     sao_paulo = next(s for s in data["late_by_state"] if s["state"] == "SP")
     return f"""<h2>8. O que os clientes contam</h2>
 <p>Os números abaixo mostram o que aparece junto. Eles não provam causa.</p>
+<h3>Elogios e problemas</h3>
+{table(["Tema", "Comentários", "Na base", "Corrigida", "Nas notas 1 e 2"], themes, "num")}
+<p class="caption">Um comentário pode ter mais de um tema. A coluna “corrigida” dá a cada nota o
+peso que ela tem entre todas as avaliações, com ou sem texto.</p>
+<p>O cliente elogia mais do que reclama. Produto, loja e entrega aparecem quase empatados, cada um
+em cerca de 3 de cada 10 comentários. Nas notas 1 e 2, “não recebido” e “atendimento” estão no topo,
+com {percent(topics_found["not_received"]["share_of_low_scores"])} e
+{percent(topics_found["service_or_refund"]["share_of_low_scores"])}. Como o sistema erra mais em
+atendimento, não dá para dizer qual dos dois vem primeiro.</p>
 <h3>Entrega</h3>
 {table(["Situação da entrega", "Avaliações", "Nota média", "Nota 1 ou 2"], delivery, "num")}
 <p>A nota baixa é muito mais comum quando o pedido atrasa. Mesmo assim,
 {percent(low["on_time"], 0)} das notas 1 e 2 são de pedidos entregues no prazo, porque eles são a
-maioria. A entrega sozinha não resolve tudo.</p>
+maioria. Neles, a maior queixa é o atendimento
+({percent(on_time["service_or_refund"]["share"], 0)}), seguido de pedido incompleto
+({percent(on_time["incomplete_order"]["share"], 0)}), defeito
+({percent(on_time["defect_or_quality"]["share"], 0)}) e produto errado
+({percent(on_time["wrong_item"]["share"], 0)}). A entrega sozinha não resolve tudo.</p>
 <p>Nos pedidos atrasados, a pesquisa de avaliação costuma sair antes de o produto chegar. Quem
-responde nessa hora dá nota bem menor. Dos {thousands(timing["late"]["comments"])} comentários de
-“não recebi” nesses pedidos, {thousands(timing["late"]["after_deadline"])} foram escritos com o
+responde nessa hora dá nota bem menor. Não é só porque esperou mais: com os mesmos 4 ou 5 dias de
+atraso, a nota média é {decimal(same[0]["mean_score"], 2)} antes de receber e
+{decimal(same[1]["mean_score"], 2)} depois. Dos {thousands(timing["late"]["comments"])} comentários
+de “não recebi” nesses pedidos, {thousands(timing["late"]["after_deadline"])} foram escritos com o
 prazo já vencido. A loja já podia saber do atraso.</p>
 <p>Já nos pedidos registrados como entregues no prazo,
 {thousands(timing["on_time"]["after_delivery"])} comentários falam em “não recebi” depois da
 entrega. Desses, {thousands(timing["on_time"]["after_delivery_several_items"])} são de pedidos com
-mais de um item, e o cliente pode ter recebido só uma parte. Por isso o número é um teto.</p>
+mais de um item, e o cliente pode ter recebido só uma parte. Outros falam de outro pedido ou de ter
+que buscar nos Correios. Por isso o número é um teto.</p>
 <h3>Categorias acima da média</h3>
 {table(["Tema", "Categoria", "Na categoria", "Média", "Comentários"], categories, "num two")}
 <p class="caption">Só entram categorias com 300 comentários ou mais. Tirei as diferenças que podem
-ser sorte, com o método de Benjamini-Hochberg.</p>
-<p>Em duas categorias, um só vendedor pesa muito. Nos móveis de escritório, ele tem {chairs} dos
-{all_chairs} casos de defeito, e também a maior parte dos comentários. Sem ele, a taxa ainda é alta,
-de {percent(without["share"])}. Nos eletrodomésticos, outro vendedor tem {wrong} dos {all_wrong}
-casos de produto errado. Sem ele, a taxa cai para {percent(without_wrong["share"])}.</p>
+ser sorte, com o método de Benjamini-Hochberg. Esse teste não leva em conta que um só vendedor pode
+pesar muito, e por isso olhei os vendedores à parte.</p>
+<h3>Quando o problema é de um vendedor</h3>
+<p>Em cada linha da tabela acima, comparei o vendedor com mais comentários com os outros da mesma
+categoria. Em quatro casos, a taxa dele é pelo menos o dobro:</p>
+{table(["Categoria", "Tema", "Casos do vendedor", "Taxa dele", "Outros"], sellers, "num two")}
+<p>Em móveis de escritório é diferente. O maior vendedor tem {percent(top_chairs)} de defeito, e os
+outros, {percent(chairs["without_top_seller"]["share"])}. A diferença pode ser acaso, então ali o
+problema é da categoria inteira.</p>
 <h3>Estados com mais atraso</h3>
 {table(["Estado", "Com atraso", "Atrasadas", "Avaliações"], states, "num")}
-<p>São Paulo fica fora da tabela pela taxa baixa, de {percent(sao_paulo["share"])}, mas tem o maior
-número de atrasos: {thousands(sao_paulo["comments"])}. No Rio, o atraso se concentrou em alguns
-meses. Nas compras de novembro de 2017 a março de 2018, {percent(peak["rio_in_peak"]["share"])} das
-entregas atrasaram, contra {percent(peak["others_in_peak"]["share"])} no resto do país. Nos outros
-meses, foram {percent(peak["rio_outside"]["share"])} e
-{percent(peak["others_outside"]["share"])}.</p>"""
+<p>Só entram estados com 300 avaliações ou mais. São Paulo fica fora pela taxa baixa, de
+{percent(sao_paulo["share"])}, mas tem o maior número de atrasos:
+{thousands(sao_paulo["comments"])}. No Rio, o atraso se concentrou em alguns meses. Nas compras de
+novembro de 2017 a março de 2018, {percent(peak["rio_in_peak"]["share"])} das entregas atrasaram,
+contra {percent(peak["others_in_peak"]["share"])} no resto do país. Nos outros meses, foram
+{percent(peak["rio_outside"]["share"])} e {percent(peak["others_outside"]["share"])}. Esse pico só
+aparece uma vez na base. De janeiro a março de 2017, o Rio teve
+{percent(peak["rio_summer_before"]["share"])} de atraso, e o resto do país,
+{percent(peak["others_summer_before"]["share"])}.</p>"""
 
 
 def recommendations() -> str:
@@ -466,13 +547,16 @@ def recommendations() -> str:
     return f"""<h2>9. Recomendações, na ordem</h2>
 <p>Comecei pelo que é mais simples de fazer e atinge mais gente.</p>
 <ol>
-<li><b>Atendimento: avisar o cliente no dia em que o prazo vence.</b> E só pedir a avaliação depois
-que o produto chegar. Nos pedidos atrasados, {thousands(scores["late_before_arrival"]["reviews"])}
-de {thousands(scores["late"]["reviews"])} avaliações foram escritas antes da chegada. Para
-acompanhar: porcentagem dos clientes avisados no dia.</li>
-<li><b>Gestão de vendedores: cobrar um plano dos dois vendedores com mais casos.</b> Um é de móveis
-de escritório, com defeito, e o outro é de eletrodomésticos, com produto errado. Para acompanhar:
-taxa desses casos por vendedor, mês a mês.</li>
+<li><b>Atendimento: avisar o cliente no dia em que o prazo vence.</b> E pedir a avaliação depois que
+o produto chegar. Se ele não chegar, perguntar mesmo assim, alguns dias depois, para ouvir quem teve
+o pior problema. A meta é avisar cedo, e não só subir a nota. Nos pedidos
+atrasados, {thousands(scores["late_before_arrival"]["reviews"])} de
+{thousands(scores["late"]["reviews"])} avaliações foram escritas antes da chegada. Para acompanhar:
+porcentagem dos clientes avisados no dia.</li>
+<li><b>Gestão de vendedores: pedir um plano a quatro vendedores.</b> São os de relógios,
+eletrodomésticos, decoração e ferramentas de jardim, com pelo menos o dobro de queixas dos outros da
+categoria. Em móveis de escritório, rever a categoria toda. Para acompanhar: taxa
+desses casos por vendedor.</li>
 <li><b>Logística: conferir as entregas que o cliente diz não ter recebido.</b> São até
 {thousands(timing["on_time"]["after_delivery"])} comentários em pedidos
 entregues no prazo. Vale começar por uma amostra, com a
@@ -481,9 +565,10 @@ prova de entrega da transportadora. Para acompanhar: porcentagem dos casos confi
 {percent(low["service_topic"])} dos comentários de nota 1 e 2. Em
 {percent(low["service_with_other_topic"], 0)} das vezes ele vem junto de outro problema. O número é
 aproximado, porque esse é o tema que o sistema mais erra. Para acompanhar: dias até a resposta.</li>
-<li><b>Logística: preparar um plano para os meses de pico.</b> O Rio de Janeiro vem primeiro, porque
-chegou a {percent(peak["rio_in_peak"]["share"], 0)} de atraso entre novembro e março. Para
-acompanhar: taxa de atraso no próximo fim de ano.</li>
+<li><b>Logística: descobrir o que travou as entregas entre novembro de 2017 e março de 2018.</b> O
+Rio de Janeiro vem primeiro, porque foi o estado com mais pedidos atrasados nesses meses:
+{thousands(peak["rio_in_peak"]["comments"])}. Para acompanhar: taxa de atraso por mês, com alerta
+quando ela sobe.</li>
 </ol>"""
 
 
@@ -491,19 +576,21 @@ def limits() -> str:
     return f"""<h2>10. Limites e próximos passos</h2>
 <ul>
 <li>Os comentários são de 2016 a 2018 e falam de uma só empresa.</li>
-<li>Os rótulos dos temas e as notas das buscas e das respostas foram feitos por IA. Ainda falta a
-revisão de pessoas.</li>
-<li>O recall da busca considera só os comentários que alguma das buscas trouxe. Pode haver outros
-úteis que ninguém viu.</li>
-<li>As perguntas inéditas são poucas. Por isso os intervalos são largos.</li>
+<li>Os rótulos dos temas e as notas das buscas e das respostas foram feitos por IA. Ninguém revisou
+ainda.</li>
+<li>O sistema só conta os temas da lista. Ele não compara grupos nem períodos. Se a lista mudar, é
+preciso marcar toda a base outra vez, o que levou cerca de uma hora aqui.</li>
+<li>O filtro vai só até o estado. Uma pergunta sobre Curitiba usa o Paraná inteiro. Região, como
+“Nordeste”, e categoria que não existe podem ser lidas errado.</li>
+<li>Os 12 comentários podem mostrar só um lado do assunto. Por isso a resposta não traz
+quantidades.</li>
+<li>O recall só considera comentários que alguma busca trouxe. Pode haver outros úteis.</li>
 <li>O avaliador também erra. Em uma resposta sobre a greve dos Correios, o sistema disse que a loja
 foi avisada do atraso, quando foi o cliente que ligou e recebeu a notícia. O Gemma deu nota máxima à
 frase.</li>
 <li>Alguns comentários trazem telefone do cliente. Por isso tudo roda no computador, e o repositório
 não leva os textos. Em uso real, eu esconderia esses dados antes de montar o índice, como pede a
 LGPD.</li>
-<li>Se a lista de temas mudar, é preciso marcar toda a base outra vez, o que levou cerca de uma hora
-aqui.</li>
 </ul>
 <p>O próximo passo seria testar com gestores de verdade e medir se eles decidem mais rápido.</p>
 <h2>11. Como reproduzir</h2>
