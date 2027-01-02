@@ -3,7 +3,9 @@
 import json
 from pathlib import Path
 
-from voice_of_customer.formatting import thousands
+from charts import bars
+
+from voice_of_customer.formatting import category_name, percent, thousands
 
 HERE = Path(__file__).parent
 REPORTS = HERE.parent / "reports"
@@ -14,69 +16,315 @@ def report(name: str) -> dict:
     return json.loads((REPORTS / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def decimal(value: float, places: int = 1) -> str:
+    return f"{value:.{places}f}".replace(".", ",")
+
+
+def table(head: list[str], rows: list[tuple], style: str = "") -> str:
+    titles = "".join(f"<th>{name}</th>" for name in head)
+    body = "".join(f"<tr>{''.join(f'<td>{cell}</td>' for cell in row)}</tr>" for row in rows)
+    return f'<table class="{style}"><tr>{titles}</tr>{body}</table>'
+
+
 def cover() -> str:
-    return """<h1 style="margin-top:210px">Voz do cliente</h1>
-<p class="lead">Perguntas de gestores respondidas com o que os clientes escreveram, e com a prova
-ao lado.</p>
+    return """<h1 style="margin-top:230px">Voz do cliente</h1>
+<p class="lead">O gestor pergunta em português. A resposta vem do que os clientes escreveram, com
+os comentários ao lado para conferir.</p>
 <p class="muted" style="margin-top:60px">Tech Challenge, fase 4 · FIAP Pós-Tech AI Scientist</p>"""
 
 
 def problem() -> str:
     base = report("knowledge_base")
-    return f"""<h2>A nota diz que o cliente está insatisfeito. O comentário diz por quê.</h2>
-<div class="row">
+    return f"""<h2>A nota mostra que o cliente ficou insatisfeito. O comentário conta o motivo.</h2>
+<div class="row" style="margin-top:70px">
 <div><p class="big">{thousands(base["unique_reviews"])}</p><p>avaliações de compras feitas
 entre 2016 e 2018</p></div>
 <div><p class="big">{thousands(base["documents"])}</p><p>têm um comentário escrito</p></div>
-<div><p class="big">{base["median_words"]:.0f} palavras</p><p>é o tamanho mais comum de um
-comentário</p></div>
+<div><p class="big">{base["median_words"]:.0f} palavras</p><p>ou menos em metade dos
+comentários</p></div>
 </div>
-<div class="clear" style="margin-top:80px"><p>Ninguém lê 42 mil comentários antes de uma reunião.
-O gestor precisa perguntar em português, receber uma resposta curta e poder conferir de onde ela
-veio.</p></div>"""
+<div class="clear" style="margin-top:100px"><p class="lead" style="margin:0">Ninguém lê 42 mil
+comentários antes de uma reunião. O gestor precisa perguntar, receber uma resposta curta e poder
+conferir de onde ela veio.</p></div>"""
 
 
 def knowledge_base() -> str:
     base = report("knowledge_base")
     rows = [
-        (
-            "Seleção",
-            "Entram as avaliações com texto. As outras contam só nas estatísticas por nota.",
-        ),
-        ("Limpeza", "Corrijo espaços e caracteres. Acentos e “não” ficam: mudam o sentido."),
-        ("Ausentes", "Não invento valor. Produto sem categoria fica marcado assim."),
-        ("Documento", "Uma avaliação por documento. Os textos são curtos demais para dividir."),
+        ("Seleção", "Entram as avaliações com texto. As outras contam só nos totais por nota."),
+        ("Limpeza", "Corrijo espaços e caracteres. Acentos e “não” ficam, porque mudam o sentido."),
+        ("Dados ausentes", "Não invento valor. Produto sem categoria fica marcado assim."),
+        ("Divisão", "Uma avaliação é um documento. Os textos são curtos demais para dividir."),
         ("Repetidos", "Contam na frequência, mas aparecem uma vez só entre as provas."),
+        ("Dados do pedido", "Nota, data, categoria, estado e situação da entrega viram filtros."),
     ]
     body = "".join(f"<tr><td><b>{name}</b></td><td>{text}</td></tr>" for name, text in rows)
     return f"""<h2>A base: de {thousands(base["source_rows"])} linhas a
 {thousands(base["documents"])} documentos</h2>
-<table class="clear">{body}</table>
-<p class="clear muted" style="margin-top:36px">Cada documento leva nota, data da compra, categoria,
-estado e situação da entrega.</p>"""
+<table class="clear roomy">{body}</table>"""
 
 
 def architecture() -> str:
     steps = [
-        ("1. Pergunta", "O modelo de linguagem identifica o tipo e os filtros."),
+        ("1. Pergunta", "O modelo de linguagem lê o tipo da pergunta e os filtros."),
         ("2. Duas buscas", "Por palavras (BM25) e por significado (embeddings BGE-M3)."),
-        ("3. Seleção", "Junto as listas e um segundo modelo reordena os 50 melhores."),
+        ("3. Seleção", "Junto as listas, e outro modelo reordena os 50 melhores."),
         ("4. Contexto", "Até 12 comentários diferentes, numerados."),
         ("5. Resposta", "O Qwen escreve e cita o número de cada comentário."),
-        ("6. Conferência", "Frase sem prova válida é descartada. Sem base, o sistema recusa."),
+        ("6. Conferência", "Frase sem comentário válido sai. Sem base, o sistema recusa."),
     ]
     body = "".join(f'<div class="step"><b>{name}</b><p>{text}</p></div>' for name, text in steps)
-    return f"""<h2>Do que o gestor pergunta até a resposta com prova</h2>
+    return f"""<h2>Da pergunta do gestor até a resposta com prova</h2>
 <div class="steps">{body}</div>
-<div class="row clear" style="margin-top:56px">
-<div class="card"><b>“O que dizem sobre...?”</b><p>Segue o caminho acima: busca os comentários do
-assunto.</p></div>
-<div class="card"><b>“Qual o problema mais comum?”</b><p>Doze comentários não medem isso. Aqui o
-sistema conta os temas em toda a base.</p></div>
-</div>"""
+<div class="row clear" style="margin-top:60px">
+<div class="card"><b>“O que dizem sobre a entrega?”</b><p>Pede relatos. Segue o caminho acima e
+traz os comentários do assunto.</p></div>
+<div class="card"><b>“Qual é o problema mais comum?”</b><p>Pede contagem. Doze comentários não
+medem isso, então o sistema conta os temas em toda a base.</p></div>
+</div>
+<p class="clear muted" style="margin-top:36px">Tudo roda no meu computador, sem serviço pago.</p>"""
 
 
-SLIDES = [(cover, "dark"), (problem, ""), (knowledge_base, ""), (architecture, "")]
+def search() -> str:
+    data = report("search")
+    names = {
+        "bm25": "Só palavras (BM25)",
+        "minilm": "Só significado (MiniLM)",
+        "bge-m3": "Só significado (BGE-M3)",
+        "hybrid": "As duas juntas",
+        "hybrid_rerank": "+ reordenação",
+        "hybrid_rerank_rewrite": "+ pergunta reescrita",
+    }
+    rows = [
+        {
+            "label": name,
+            "value": data["test"][code]["precision"]["mean"] * 10,
+            "low": data["test"][code]["precision"]["low"] * 10,
+            "high": data["test"][code]["precision"]["high"] * 10,
+            "text": decimal(data["test"][code]["precision"]["mean"] * 10),
+            "strong": code == "hybrid_rerank_rewrite",
+        }
+        for code, name in names.items()
+    ]
+    filtered = data["test_with_filters"]
+    with_filters = filtered["hybrid_rerank"]["precision"]["mean"] * 10
+    without = filtered["hybrid_rerank_unfiltered"]["precision"]["mean"] * 10
+    return f"""<h2>Juntar as duas buscas e reordenar traz mais comentários úteis</h2>
+<p class="muted">De cada 10 comentários trazidos, quantos ajudam a responder. 25 perguntas de
+teste; o traço é a margem de erro.</p>
+<div class="split" style="margin-top:30px"><div>{bars(rows, "Comentários úteis em cada 10")}</div>
+<div class="card"><b>Os filtros fazem diferença</b><p>Em “reclamações de atraso no Rio”, o estado
+não está no texto. Ele vem do pedido.</p>
+<p style="margin-top:18px"><span class="big">{decimal(without)} → {decimal(with_filters)}</span></p>
+<p>úteis em cada 10, sem e com filtros, nas 7 perguntas que pedem filtro</p></div></div>"""
+
+
+def topics() -> str:
+    data = report("topics")["methods"]
+    names = {
+        "clusters": "Agrupamento automático",
+        "keywords": "Lista de palavras-chave",
+        "classifier": "Classificador treinado",
+        "llm": "Modelo de linguagem (Qwen)",
+    }
+    rows = [
+        {
+            "label": name,
+            "value": data[code]["f1"]["mean"],
+            "low": data[code]["f1"]["low"],
+            "high": data[code]["f1"]["high"],
+            "text": decimal(data[code]["f1"]["mean"], 2),
+            "strong": code == "llm",
+        }
+        for code, name in names.items()
+    ]
+    return f"""<h2>Para contar, o sistema marcou o tema dos 42 mil comentários</h2>
+<p class="muted">Nota F1 em 200 comentários de teste. Ela junta acerto e cobertura, e 1 é
+perfeito.</p>
+<div class="clear" style="margin-top:40px">{bars(rows, "F1 de cada forma de marcar temas")}</div>
+<p class="clear" style="margin-top:44px">Testei quatro formas com os mesmos comentários. Escolhi a
+que mais acertou. O ponto fraco é o tema “atendimento”: de cada 10 marcados, cerca de 7 estão
+certos.</p>"""
+
+
+def demo(title: str, image: str, note: str) -> str:
+    return f"""<h2 class="small">{title}</h2>
+<img class="shot" src="telas/{image}.png" alt="{title}">
+<p class="side">{note}</p>"""
+
+
+def demo_frequency() -> str:
+    return demo(
+        "Demonstração: quais são os principais problemas?",
+        "frequencia",
+        "A conta usa todos os comentários. Os exemplos mostram o que está por trás de cada número.",
+    )
+
+
+def demo_reports() -> str:
+    return demo(
+        "Demonstração: o que relatam sobre a entrega?",
+        "relatos",
+        "Cada frase traz o número dos comentários que a sustentam.",
+    )
+
+
+def demo_refusal() -> str:
+    return demo(
+        "Demonstração: qual foi o lucro?",
+        "recusa",
+        "Comentário de cliente não fala de lucro. O sistema avisa e não inventa.",
+    )
+
+
+def answers() -> str:
+    data = report("answers")["summary"]
+    final, test = data["final"], data["test"]
+
+    def show(part: dict, key: str) -> str:
+        value = part[key]
+        return value.replace("/", " de ") if isinstance(value, str) else percent(value["mean"])
+
+    questions = [
+        ("Entendeu o tipo da pergunta", "kind_ok"),
+        ("Leu os filtros certos", "filters_ok"),
+        ("Recusou quando não havia relato", "refused_no_evidence"),
+        ("Recusou o que foge dos comentários", "refused_out_of_scope"),
+        ("Recusou por engano", "refused_by_mistake"),
+        ("Frases com apoio completo nos comentários", "fully_supported"),
+        ("Respostas que tratam do que foi perguntado", "useful"),
+    ]
+    rows = [(name, f"<b>{show(final, key)}</b>", show(test, key)) for name, key in questions]
+    head = ["", f"{final['questions']} perguntas inéditas", f"{test['questions']} de teste"]
+    return f"""<h2>As respostas em perguntas que o sistema nunca tinha visto</h2>
+<div class="clear">{table(head, rows, "numbers")}</div>"""
+
+
+def findings() -> str:
+    data = report("management")
+    low = data["low_scores"]
+    rows = sorted(
+        (t for t in data["topics"] if t["share_of_low_scores"] > 0.1),
+        key=lambda t: -t["share_of_low_scores"],
+    )
+    chart = [
+        {
+            "label": t["label"],
+            "value": t["share_of_low_scores"],
+            "text": percent(t["share_of_low_scores"]),
+            "strong": t["topic"] in ("not_received", "late_delivery"),
+        }
+        for t in rows
+    ]
+    late = data["late_reviews"]
+    return f"""<h2>Entregar no prazo resolve parte das notas baixas, mas não todas</h2>
+<p class="muted">Temas nos {thousands(low["comments"])} comentários de nota 1 ou 2. Um comentário
+pode ter mais de um tema.</p>
+<div class="split" style="margin-top:30px"><div>{bars(chart, "Temas nas notas 1 e 2")}</div>
+<div><p class="big">{decimal(late["late"]["mean_score"])} e
+{decimal(late["on_time"]["mean_score"])}</p><p>são as notas médias de quem recebeu com atraso e de
+quem recebeu no prazo</p>
+<p class="big" style="margin-top:36px">{percent(low["on_time"], 0)}</p><p>das notas 1 e 2 são de
+pedidos que chegaram no prazo</p></div></div>"""
+
+
+def limits() -> str:
+    data = report("topics")["llm_by_topic"]
+    check = report("search")["judge_check"]
+    service = next(t for t in data if t["topic"] == "service_or_refund")
+    rows = [
+        (
+            "A busca sozinha não sabia contar",
+            "Separei perguntas de contagem e de relato.",
+        ),
+        (
+            "O modelo escrevia “muitos clientes”",
+            "Ele só vê 12 comentários. O número agora vem do código.",
+        ),
+        (
+            "O modelo local às vezes lia mal a categoria",
+            "Passei a enviar a lista das categorias que existem.",
+        ),
+        (
+            "Avaliar à mão levaria semanas",
+            f"Um modelo deu as notas. Em {check['pairs']} delas, outra IA concordou em "
+            f"{percent(check['same'], 0)}.",
+        ),
+    ]
+    return f"""<h2>O que deu trabalho e o que ainda é limite</h2>
+<div class="clear">{table(["Desafio", "Decisão"], rows, "roomy")}</div>
+<p class="clear" style="margin-top:40px"><b>Limites.</b> Os comentários são de 2016 a 2018. Os
+rótulos e as notas dos testes foram feitos por IA, e falta a revisão de pessoas. O tema
+“atendimento” acerta
+{percent(service["precision"], 0)} do que marca. Os números mostram o que anda junto, e não a
+causa.</p>"""
+
+
+def recommendations() -> str:
+    data = report("management")
+    timing, low = data["not_received_timing"], data["low_scores"]
+    before = 1 - timing["late"]["after_delivery"] / timing["late"]["comments"]
+    office = {
+        name: next(c for c in found["above_average"] if c["category"] == "moveis_escritorio")
+        for name, found in data["categories"].items()
+        if name != "wrong_item"
+    }
+    rio = next(s for s in data["late_by_state"] if s["state"] == "RJ")
+    rio_part = rio["comments"] / data["late_reviews"]["late"]["reviews"]
+    rows = [
+        (
+            "1",
+            "Atendimento",
+            "Abrir um chamado quando o comentário diz “não recebi” e o pedido está atrasado.",
+            f"{percent(before, 0)} desses comentários chegaram antes do produto.",
+        ),
+        (
+            "2",
+            "Logística",
+            "Cobrar da transportadora a prova de entrega quando o cliente nega que recebeu.",
+            f"{thousands(timing['on_time']['after_delivery'])} comentários negam uma entrega já "
+            "registrada.",
+        ),
+        (
+            "3",
+            "Logística",
+            "Começar a rever as rotas pelo Rio de Janeiro.",
+            f"{percent(rio['share'], 0)} de atraso e {percent(rio_part, 0)} de todos os atrasos.",
+        ),
+        (
+            "4",
+            "Compras",
+            f"Conferir as peças de {category_name('moveis_escritorio').lower()} antes do envio.",
+            f"Defeito em {percent(office['defect_or_quality']['share'], 0)} dos comentários. A "
+            f"média é {percent(data['categories']['defect_or_quality']['average'], 0)}.",
+        ),
+        (
+            "5",
+            "Atendimento",
+            "Dar prazo de resposta e avisar o cliente até resolver.",
+            f"{percent(low['service_topic'], 0)} das notas 1 e 2 citam atendimento, quase sempre "
+            "junto de outro problema.",
+        ),
+    ]
+    return f"""<h2>O que eu faria primeiro, e com qual prova</h2>
+<div class="clear">{table(["", "Quem", "O que fazer", "Prova"], rows, "actions")}</div>"""
+
+
+SLIDES = [
+    (cover, "dark"),
+    (problem, ""),
+    (knowledge_base, ""),
+    (architecture, ""),
+    (search, ""),
+    (topics, ""),
+    (demo_frequency, ""),
+    (demo_reports, ""),
+    (demo_refusal, ""),
+    (answers, ""),
+    (findings, ""),
+    (limits, ""),
+    (recommendations, ""),
+]
 
 
 def build() -> Path:

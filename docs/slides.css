@@ -37,3 +37,13 @@ td { font-size: 28px; }
 ul { padding-left: 34px; }
 li { margin-bottom: 16px; }
 .shot { width: 1400px; border: 1px solid #c9d3df; }
+.split { display: grid; grid-template-columns: 1120px 1fr; gap: 64px; align-items: start; }
+.roomy td { padding-top: 24px; padding-bottom: 24px; font-size: 31px; }
+.roomy td:first-child { width: 420px; }
+.numbers td:not(:first-child), .numbers th:not(:first-child) { text-align: right; width: 330px; }
+.actions td { font-size: 27px; }
+.actions td:nth-child(1) { font-weight: 700; color: #1c5cab; width: 48px; }
+.actions td:nth-child(2) { font-weight: 600; width: 190px; }
+.actions td:nth-child(4) { width: 480px; }
+h2.small { font-size: 46px; margin-bottom: 28px; }
+.side { position: absolute; left: 1540px; top: 190px; width: 300px; font-size: 29px; }
