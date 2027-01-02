@@ -7,11 +7,11 @@ import pandas as pd
 import streamlit as st
 
 from voice_of_customer.assistant.answer import Answer
-from voice_of_customer.assistant.load import load_assistant
+from voice_of_customer.assistant.load import MissingStep, load_assistant
 from voice_of_customer.assistant.question import DELIVERY, STATES
 from voice_of_customer.filters import NO_FILTERS, Filters
 from voice_of_customer.formatting import DELIVERY as DELIVERY_NAMES
-from voice_of_customer.formatting import category_name, percent, thousands
+from voice_of_customer.formatting import category_label, percent, thousands
 from voice_of_customer.llm import ModelError
 from voice_of_customer.topics.taxonomy import TOPICS
 
@@ -73,7 +73,7 @@ def show_sidebar(categories: list[str]) -> None:
             "Entrega", DELIVERY, key="delivery", format_func=DELIVERY_NAMES.get, **everything
         )
         st.multiselect(
-            "Categoria", categories, key="categories", format_func=category_name, **everything
+            "Categoria", categories, key="categories", format_func=category_label, **everything
         )
         st.multiselect("Estado", STATES, key="states", **everything)
         period = {"min_value": FIRST_DAY, "max_value": LAST_DAY, "format": "DD/MM/YYYY"}
@@ -82,7 +82,7 @@ def show_sidebar(categories: list[str]) -> None:
         st.button(
             "Refazer com estes filtros",
             on_click=lambda: request(st.session_state.question, use_screen_filters=True),
-            disabled=not st.session_state.get("question"),
+            disabled=not st.session_state.get("question", "").strip(),
             width="stretch",
         )
 
@@ -134,26 +134,26 @@ def show_evidence(evidence: pd.DataFrame, cited: set[int]) -> None:
         details = [
             f"nota {row['score']}",
             f"compra em {row['purchase_date']:%d/%m/%Y}",
-            category_name(row["category"]),
+            category_label(row["category"]),
             row["state"],
             DELIVERY_NAMES[row["delivery_status"]].lower(),
         ]
         ranks = [
-            f"{name}: {rank:.0f}º"
+            f"{rank:.0f}º na busca por {name}"
             for name, rank in (("palavras", row["word_rank"]), ("significado", row["meaning_rank"]))
             if pd.notna(rank)
         ]
         if pd.notna(row["relevance"]):
-            ranks.append(f"relevância: {row['relevance']:.2f}".replace(".", ","))
+            ranks.append(f"relevância {row['relevance']:.2f}".replace(".", ","))
         with st.container(key=f"evidence-{number}"):
             st.markdown(f"**[{number}]** {'' if number in cited else '(não citado) '}")
             st.text(row["text"])
-            st.caption(f"{' · '.join(details)}  \nPosição na busca por {' · '.join(ranks)}")
+            st.caption("  \n".join(" · ".join(line) for line in (details, ranks) if line))
 
 
 def describe_plan(answer: Answer) -> str:
     if answer.plan.kind == "frequency":
-        return "Entendi como pergunta de frequência. Contei os temas em todos os comentários."
+        return "Entendi como pergunta de contagem. Contei os temas de cada comentário."
     if answer.plan.kind == "reports":
         return f"Entendi como pedido de relatos. Busquei por “{answer.plan.search}”."
     return "Entendi que os comentários não têm como responder."
@@ -164,15 +164,17 @@ def show_answer(answer: Answer) -> None:
     if answer.refusal:
         st.warning(answer.text)
     for statement in answer.statements:
-        references = " ".join(f"[{n}]" for n in statement.evidence)
+        references = " ".join(f"**[{n}]**" for n in statement.evidence)
         count = f"**{statement.count}** " if statement.count else ""
-        st.markdown(f"- {count}{statement.text} **{references}**")
+        st.markdown(f"- {count}{statement.text} {references}".rstrip())
     if not answer.frequency.empty:
         st.subheader("Temas mais citados")
         st.caption(f"Comentários contados com estes filtros: {thousands(answer.total_comments)}.")
         show_frequency(answer)
     if not answer.evidence.empty:
-        st.subheader("Comentários encontrados" if answer.refusal else "Comentários que sustentam")
+        st.subheader(
+            "Comentários encontrados" if answer.refusal else "Comentários usados na resposta"
+        )
         show_evidence(answer.evidence, {n for s in answer.statements for n in s.evidence})
     if answer.context:
         with st.expander("Ver o texto enviado ao modelo de linguagem"):
@@ -183,10 +185,14 @@ def main() -> None:
     st.set_page_config("Voz do cliente", layout="wide")
     st.html(STYLE)
     st.title("Voz do cliente")
-    assistant = get_assistant()
+    try:
+        assistant = get_assistant()
+    except MissingStep as error:
+        st.error(str(error))
+        return
     st.caption(
-        f"{thousands(len(assistant.documents))} comentários de clientes da Olist, de setembro de "
-        "2016 a outubro de 2018."
+        f"{thousands(len(assistant.documents))} comentários de clientes da Olist, de compras "
+        "feitas entre setembro de 2016 e outubro de 2018."
     )
     state = st.session_state
     if "scores" not in state:

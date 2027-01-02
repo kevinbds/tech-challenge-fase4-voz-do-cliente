@@ -2,6 +2,7 @@ import pytest
 
 pytest.importorskip("streamlit")
 
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 from test_assistant import FakeModel, build
 
@@ -15,8 +16,6 @@ EXAMPLE = "Qual foi o lucro da empresa em 2018?"
 def open_app(monkeypatch, assistant):
     monkeypatch.setattr(load, "load_assistant", lambda: assistant)
     app = AppTest.from_file(str(paths.ROOT / "src" / "voice_of_customer" / "app.py"))
-    import streamlit as st
-
     st.cache_resource.clear()
     return app.run(timeout=20)
 
@@ -78,3 +77,29 @@ def test_refusal_is_visible(monkeypatch, documents, vector):
     app.run(timeout=20)
     assert not app.exception
     assert "não respondem" in app.warning[0].value
+
+
+def test_missing_index_is_explained_on_the_screen(monkeypatch):
+    def fail():
+        raise load.MissingStep("Rode: uv run voc index")
+
+    monkeypatch.setattr(load, "load_assistant", fail)
+    app = AppTest.from_file(str(paths.ROOT / "src" / "voice_of_customer" / "app.py"))
+    st.cache_resource.clear()
+    app.run(timeout=20)
+    assert not app.exception
+    assert "voc index" in app.error[0].value
+
+
+def test_topic_without_its_own_example_has_no_broken_marks(monkeypatch, documents, vector):
+    """Um comentário só, com dois temas: o segundo tema fica sem exemplo para citar."""
+    model = FakeModel(
+        {"kind": "frequency", "scores": [1], "states": ["SP"], "categories": ["bebes"]}
+    )
+    app = open_app(monkeypatch, build(documents, vector, model))
+    button(app, EXAMPLE).click()
+    app.run(timeout=20)
+    assert not app.exception
+    lines = [m.value for m in app.markdown if m.value.startswith("- ")]
+    assert len(lines) == 2
+    assert not any("****" in line for line in lines)

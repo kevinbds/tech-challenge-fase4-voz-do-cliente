@@ -1,6 +1,8 @@
+import pandas as pd
 import pytest
 from test_topics import LABELS
 
+from voice_of_customer import management
 from voice_of_customer.evaluation.metrics import wilson
 from voice_of_customer.evaluation.retrieval import agreement
 from voice_of_customer.management import analyze
@@ -31,3 +33,23 @@ def test_agreement_discounts_chance():
     half = {("q", str(i)): grade for i, grade in enumerate([2, 0, 2, 0])}
     assert agreement(check, same)["kappa"] == 1
     assert agreement(check, half)["kappa"] == 0
+
+
+def test_category_shows_how_much_comes_from_one_seller(monkeypatch):
+    """Em "artes", 30 de 40 têm defeito, e 28 são do mesmo vendedor. Nas outras, só 2 de 160."""
+    monkeypatch.setattr(management, "MIN_COMMENTS", 20)
+    documents = pd.DataFrame(
+        {
+            "category": ["artes"] * 40 + ["bebes"] * 160,
+            "seller": ["v1"] * 28 + ["v2"] * 12 + ["v3"] * 160,
+        }
+    )
+    flags = pd.DataFrame(False, index=documents.index, columns=management.PRODUCT)
+    flags.loc[[*range(30), 50, 51], "defect_or_quality"] = True
+    flags.loc[[0, 60, 61, 62], flags.columns != "defect_or_quality"] = True
+    result = management.by_category(documents, flags)["defect_or_quality"]
+    assert result["average"] == pytest.approx(32 / 200)
+    (row,) = result["above_average"]
+    assert (row["category"], row["comments"], row["total"]) == ("artes", 30, 40)
+    assert row["top_seller"]["comments"] == 28
+    assert row["without_top_seller"]["share"] == pytest.approx(2 / 12, abs=1e-4)

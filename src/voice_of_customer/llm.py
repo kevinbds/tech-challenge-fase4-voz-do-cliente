@@ -64,6 +64,9 @@ class ChatModel:
     def ask_json(self, system: str, user: str, schema: dict, max_tokens: int) -> dict:
         text = self.ask(system, user, schema, max_tokens)
         try:
-            return json.loads(text)
+            answer = json.loads(text)
         except json.JSONDecodeError as error:
             raise InvalidAnswer("O modelo devolveu uma resposta cortada. Tente de novo.") from error
+        if not isinstance(answer, dict) or not set(schema.get("required", ())) <= answer.keys():
+            raise InvalidAnswer("O modelo devolveu uma resposta fora do formato. Tente de novo.")
+        return answer
