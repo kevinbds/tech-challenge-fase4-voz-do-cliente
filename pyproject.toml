@@ -10,6 +10,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
   "bm25s>=0.2,<1",
   "chromadb>=1,<2",
+  "httpx>=0.28,<1",
   "numpy>=2,<3",
   "pandas>=2.2,<3",
   "pyarrow>=26.0.1,<27",
@@ -28,6 +29,7 @@ packages = ["src/voice_of_customer"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]
 addopts = "-ra"
 
 [tool.ruff]
