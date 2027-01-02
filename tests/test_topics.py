@@ -1,0 +1,69 @@
+import json
+
+import pandas as pd
+import pytest
+
+from voice_of_customer.filters import Filters
+from voice_of_customer.topics.frequency import add_topics, topic_frequency
+from voice_of_customer.topics.labeling import label_all, read_labels, tidy
+
+LABELS = {
+    "a entrega atrasou": ["late_delivery"],
+    "produto veio quebrado": ["defect_or_quality"],
+    "muito bom": ["praise_store"],
+    "nao recebi entrega atrasada": ["not_received", "late_delivery"],
+}
+
+
+class FakeModel:
+    """Marca "other" em tudo e conta as chamadas."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def ask(self, system, user, schema=None, max_tokens=0):
+        self.calls += 1
+        return json.dumps({key: ["other"] for key in schema["required"]})
+
+
+def test_tidy_drops_other_next_to_a_real_topic():
+    assert tidy(["other", "praise_store", "praise_store"]) == ["praise_store"]
+    assert tidy(["other"]) == ["other"]
+
+
+def test_labeling_resumes_where_it_stopped(tmp_path):
+    texts, path, model = (
+        {str(i): f"texto {i}" for i in range(25)},
+        tmp_path / "l.jsonl",
+        FakeModel(),
+    )
+    assert sum(label_all(dict(list(texts.items())[:12]), path, model)) == 12
+    assert sum(label_all(texts, path, model)) == 13
+    assert read_labels(path).keys() == texts.keys()
+    assert model.calls == 4
+
+
+def test_missing_label_stops_the_count(documents):
+    with pytest.raises(ValueError, match="voc label"):
+        add_topics(documents, {})
+
+
+def test_duplicates_count_in_frequency(documents):
+    table = topic_frequency(add_topics(documents, LABELS), documents).set_index("topic")
+    assert table.loc["praise_store", "comments"] == 2
+    assert table.loc["late_delivery", "share"] == pytest.approx(2 / 5)
+
+
+def test_adjusted_share_follows_all_reviews(documents):
+    silent = pd.DataFrame({"score": [5] * 95})
+    reviews = pd.concat([documents, silent], ignore_index=True)
+    table = topic_frequency(add_topics(documents, LABELS), reviews).set_index("topic")
+    # 97 das 100 avaliações têm nota 5, e todo comentário com nota 5 é elogio.
+    assert table.loc["praise_store", "adjusted_share"] == pytest.approx(0.97)
+    assert table.loc["late_delivery", "adjusted_share"] == pytest.approx(0.02)
+
+
+def test_frequency_respects_filters(documents):
+    table = topic_frequency(add_topics(documents, LABELS), documents, Filters(scores=(2,)))
+    assert table["topic"].tolist() == ["defect_or_quality"]
+    assert topic_frequency(add_topics(documents, LABELS), documents, Filters(scores=(3,))).empty
